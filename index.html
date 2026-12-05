@@ -1122,6 +1122,38 @@ footer .container {
 .lessons span { color: var(--text-dim); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .hero-eyebrow, .hero h1, .hero-amharic, .hero-tagline, .hero-ctas, .hero-flag { opacity: 1; } }
 
+
+/* ---- compact phase rows ---- */
+.phase { display: block; padding: 0; }
+.phase summary { display: grid; grid-template-columns: 4rem 1fr auto; gap: 0.25rem 1.5rem; align-items: start; padding: 1.5rem 0; cursor: pointer; list-style: none; }
+.phase summary::-webkit-details-marker { display: none; }
+.phase summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.phase summary:hover .phase-name { color: var(--green); }
+.phase-name { transition: color 0.2s; }
+.phase-sum, .phase-goal { display: block; }
+.phase .phase-goal { margin: 0.35rem 0 0; font-size: 0.95rem; }
+.phase-toggle { width: 1.9rem; height: 1.9rem; border: 1px solid var(--border); display: grid; place-items: center; font-family: var(--font-mono); color: var(--text-dim); margin-top: 0.3rem; }
+.phase-toggle::before { content: '+'; }
+.phase[open] .phase-toggle::before { content: '\2212'; }
+.phase[open] .phase-toggle { border-color: var(--green); color: var(--green); }
+.phase-body { padding: 0 0 1.75rem 5.5rem; }
+.filters .expand-all { margin-left: auto; }
+@media (max-width: 600px) {
+  .phase summary { grid-template-columns: 1fr auto; }
+  .phase summary .phase-num { grid-column: 1 / -1; }
+  .phase-body { padding-left: 0; }
+  .filters .expand-all { margin-left: 0; }
+}
+
+/* ---- lab detail tabs ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.tabs button { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); background: transparent; border: 1px solid var(--border); padding: 0.6rem 1.1rem; cursor: pointer; transition: all 0.2s; }
+.tabs button:hover { color: var(--text); border-color: var(--border-hover); }
+.tabs button[aria-selected="true"] { color: #ffffff; background: var(--green); border-color: var(--green); }
+.tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.js-tabs .tab-panel[hidden] { display: none; }
+.tab-panel + .tab-panel { margin-top: 4rem; }
+.js-tabs .tab-panel + .tab-panel { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
@@ -1202,14 +1234,20 @@ footer .container {
       <button type="button" data-f="done" aria-pressed="false">Done</button>
       <button type="button" data-f="prog" aria-pressed="false">In progress</button>
       <button type="button" data-f="plan" aria-pressed="false">Planned</button>
+      <button type="button" id="expandAll" class="expand-all" aria-pressed="false">Expand all</button>
     </div>
     <div class="phases" id="phases" data-f="all">
 
-      <article class="phase done" id="p1">
-        <div class="phase-num">/01</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Network foundation</h3><span class="status done">Done</span></div>
-          <p class="phase-goal">Replace one consumer router doing every job with a separate gateway, managed switch, and access point, then design four VLANs.</p>
+      <details class="phase done" id="p1">
+        <summary>
+          <span class="phase-num">/01</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Network foundation</h3><span class="status done">Done</span></span>
+            <span class="phase-goal">Replace one consumer router doing every job with a separate gateway, managed switch, and access point, then design four VLANs.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Gateway at the edge, switch behind it, old router demoted to an access point</li>
             <li class="y">Fixed two DHCP servers handing out conflicting addresses</li>
@@ -1220,13 +1258,18 @@ footer .container {
           <div class="skill-tags"><span class="skill-tag">VLAN design</span><span class="skill-tag">Subnetting</span><span class="skill-tag">DHCP</span><span class="skill-tag">NAT and double NAT</span><span class="skill-tag">802.1Q trunks</span><span class="skill-tag">Device hardening</span></div>
           <div class="writeup">Writeup: Part 1, "You Cannot Secure a Flat Network". Coming soon.</div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p2">
-        <div class="phase-num">/02</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</p>
+      <details class="phase prog" id="p2">
+        <summary>
+          <span class="phase-num">/02</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Lab ports set as access ports with tagged traffic blocked, to stop VLAN hopping</li>
             <li class="y">Dedicated Homelab firewall zone</li>
@@ -1237,13 +1280,18 @@ footer .container {
           <div class="skill-tags"><span class="skill-tag">Zone-based firewall</span><span class="skill-tag">Stateful policies</span><span class="skill-tag">Access vs trunk ports</span><span class="skill-tag">VLAN hopping</span><span class="skill-tag">Layered troubleshooting</span><span class="skill-tag">netsh</span></div>
           <div class="writeup">Writeup: Part 2, "Walling Off the Lab". In draft.</div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p3">
-        <div class="phase-num">/03</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</p>
+      <details class="phase prog" id="p3">
+        <summary>
+          <span class="phase-num">/03</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">UniFi U6+ adopted on PoE, after the old access point couldn't map wifi networks to VLANs</li>
             <li class="y">Three wifi networks, each tied to its own VLAN</li>
@@ -1255,13 +1303,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">mDNS</span><span class="skill-tag">Least privilege</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p4">
-        <div class="phase-num">/04</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Run the whole lab as virtual machines on one small PC, on the Homelab VLAN.</p>
+      <details class="phase prog" id="p4">
+        <summary>
+          <span class="phase-num">/04</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Run the whole lab as virtual machines on one small PC, on the Homelab VLAN.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Proxmox installed on the HP EliteDesk 800 G5 Mini</li>
             <li class="y">Host IP reserved on the home network</li>
@@ -1271,13 +1324,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Proxmox</span><span class="skill-tag">Type 1 hypervisor</span><span class="skill-tag">VM provisioning</span><span class="skill-tag">Storage planning</span><span class="skill-tag">Building to a budget</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p5">
-        <div class="phase-num">/05</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Active Directory and a Windows domain</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">A domain controller and a joined client, so there is a realistic Windows environment to defend.</p>
+      <details class="phase prog" id="p5">
+        <summary>
+          <span class="phase-num">/05</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Active Directory and a Windows domain</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">A domain controller and a joined client, so there is a realistic Windows environment to defend.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Windows Server VM running Active Directory</li>
             <li class="y">Windows client VM</li>
@@ -1287,13 +1345,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Active Directory</span><span class="skill-tag">DNS</span><span class="skill-tag">Group Policy</span><span class="skill-tag">Windows Server</span><span class="skill-tag">PowerShell</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p6">
-        <div class="phase-num">/06</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Adding the SIEM</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Get logs from the domain machines flowing somewhere they can be searched and alerted on.</p>
+      <details class="phase plan" id="p6">
+        <summary>
+          <span class="phase-num">/06</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Adding the SIEM</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Get logs from the domain machines flowing somewhere they can be searched and alerted on.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Wazuh server on the lab host. Open source, no licence or cloud bill</li>
             <li>Agents on the domain controller and client</li>
@@ -1301,13 +1364,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Wazuh</span><span class="skill-tag">Log ingestion</span><span class="skill-tag">SIEM setup</span><span class="skill-tag">Agent deployment</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p7">
-        <div class="phase-num">/07</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Attack and detect</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Attack the domain from Kali and write the detections that catch it. This is what the network was built for.</p>
+      <details class="phase plan" id="p7">
+        <summary>
+          <span class="phase-num">/07</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Attack and detect</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Attack the domain from Kali and write the detections that catch it. This is what the network was built for.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Kali VM on the Homelab VLAN</li>
             <li>Attacks against the domain</li>
@@ -1316,43 +1384,42 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Detection engineering</span><span class="skill-tag">Wazuh rules</span><span class="skill-tag">MITRE ATT&amp;CK</span><span class="skill-tag">Active response</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p8">
-        <div class="phase-num">/08</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Vulnerability management</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Rebuild my earlier Nessus lab inside this environment and run the full cycle against the domain machines.</p>
+      <details class="phase plan" id="p8">
+        <summary>
+          <span class="phase-num">/08</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Vulnerability management</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Rebuild my earlier Nessus lab inside this environment and run the full cycle against the domain machines.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Nessus scanner in the lab</li>
             <li>Scan, prioritize, remediate, re-scan to verify</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Vulnerability scanning</span><span class="skill-tag">Prioritization</span><span class="skill-tag">Remediation</span></div>
         </div>
-      </article>
+      </details>
 
     </div>
   </div>
 </section>
 
-<!-- ========== OPEN SOURCE ========== -->
-<section class="lab-section" id="open-source">
+<!-- ========== LAB DETAILS (tabs) ========== -->
+<section class="lab-section" id="lab-details">
   <div class="container">
-    <div class="section-label">Home SOC Lab · Why open source</div>
-    <h2 class="section-title">Learning why open source <em>matters.</em></h2>
-    <div class="prose">
-      <p>I'm still early in understanding open source, and building this lab is teaching me why it matters.</p>
-      <p>The software this lab is built around, Proxmox, Wazuh, and Kali, is free to download and free to learn from. That changed how I think about it. I believe everyone deserves the chance to use good software and learn from it, whatever their budget, and open source is what makes that possible. It's free and open to all, so nobody can gatekeep it.</p>
-      <p>I'm not a contributor yet. For now, my part is writing everything up, mistakes included, so anyone can follow along and build the same thing.</p>
+    <div class="section-label">Home SOC Lab · Details</div>
+    <div class="tabs" role="tablist" aria-label="Home SOC Lab details">
+      <button type="button" role="tab" id="tabbtn-network" aria-controls="tab-network" aria-selected="true">The network</button>
+      <button type="button" role="tab" id="tabbtn-hardware" aria-controls="tab-hardware" aria-selected="false">Hardware</button>
+      <button type="button" role="tab" id="tabbtn-timeline" aria-controls="tab-timeline" aria-selected="false">Timeline</button>
+      <button type="button" role="tab" id="tabbtn-lessons" aria-controls="tab-lessons" aria-selected="false">What went wrong</button>
+      <button type="button" role="tab" id="tabbtn-open-source" aria-controls="tab-open-source" aria-selected="false">Why open source</button>
     </div>
-    <div class="skill-tags"><span class="skill-tag">Proxmox VE</span><span class="skill-tag">Wazuh</span><span class="skill-tag">Kali Linux</span></div>
-  </div>
-</section>
-
-<!-- ========== NETWORK ========== -->
-<section class="lab-section" id="network">
-  <div class="container">
-    <div class="section-label">Home SOC Lab · The network today</div>
+    <div class="tab-panel" id="tab-network" role="tabpanel" aria-labelledby="tabbtn-network">
     <h2 class="section-title">Four networks, <em>one-way doors.</em></h2>
     <div class="panel">
       <div class="panel-label">VLANs</div>
@@ -1395,13 +1462,8 @@ footer .container {
         </tbody>
       </table></div>
     </div>
-  </div>
-</section>
-
-<!-- ========== HARDWARE ========== -->
-<section class="lab-section" id="hardware">
-  <div class="container">
-    <div class="section-label">Home SOC Lab · Hardware</div>
+    </div>
+    <div class="tab-panel" id="tab-hardware" role="tabpanel" aria-labelledby="tabbtn-hardware">
     <h2 class="section-title">What it <em>runs on.</em></h2>
     <div class="two">
       <div class="panel">
@@ -1422,13 +1484,8 @@ footer .container {
         </dl>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ========== TIMELINE ========== -->
-<section class="lab-section" id="timeline">
-  <div class="container">
-    <div class="section-label">Home SOC Lab · Timeline</div>
+    </div>
+    <div class="tab-panel" id="tab-timeline" role="tabpanel" aria-labelledby="tabbtn-timeline">
     <h2 class="section-title">Six months, <em>in order.</em></h2>
     <ol class="tl">
       <li><time>June 2026</time><b>Bought the lab machine</b><span>An HP EliteDesk 800 G5 Mini. It ran Windows 11 at first, while I worked on the network around it.</span></li>
@@ -1438,13 +1495,8 @@ footer .container {
       <li><time>Nov 2026</time><b>Windows 11 replaced with Proxmox</b><span>Wiped the EliteDesk and installed the hypervisor, with a reserved IP on the home network.</span></li>
       <li><time>Dec 2026</time><b>RAM upgraded to 32GB</b><span>Enough headroom to run the domain, Kali, and Wazuh side by side.</span></li>
     </ol>
-  </div>
-</section>
-
-<!-- ========== LESSONS ========== -->
-<section class="lab-section" id="lessons">
-  <div class="container">
-    <div class="section-label">Home SOC Lab · What went wrong</div>
+    </div>
+    <div class="tab-panel" id="tab-lessons" role="tabpanel" aria-labelledby="tabbtn-lessons">
     <h2 class="section-title">Mistakes and <em>changes of plan.</em></h2>
     <ul class="lessons">
       <li><b>The firewall rule said allow and the ping still failed.</b><span>The network policy was fine. Windows Firewall on the lab host was dropping ICMP. I added a rule that opens only ping. There are two firewalls in the path, and you have to know which one is blocking you.</span></li>
@@ -1454,6 +1506,16 @@ footer .container {
       <li><b>A RAM upgrade put my old mining rig into a boot loop.</b><span>I pulled the GPUs, booted on onboard graphics, and wrote up the root cause with a step-by-step plan to add the GPUs back.</span></li>
       <li><b>A NAS wasn't in the budget.</b><span>A 1TB SSD on USB handles backups for now. It's a single disk with no redundancy, so nothing lives only there.</span></li>
     </ul>
+    </div>
+    <div class="tab-panel" id="tab-open-source" role="tabpanel" aria-labelledby="tabbtn-open-source">
+    <h2 class="section-title">Learning why open source <em>matters.</em></h2>
+    <div class="prose">
+      <p>I'm still early in understanding open source, and building this lab is teaching me why it matters.</p>
+      <p>The software this lab is built around, Proxmox, Wazuh, and Kali, is free to download and free to learn from. That changed how I think about it. I believe everyone deserves the chance to use good software and learn from it, whatever their budget, and open source is what makes that possible. It's free and open to all, so nobody can gatekeep it.</p>
+      <p>I'm not a contributor yet. For now, my part is writing everything up, mistakes included, so anyone can follow along and build the same thing.</p>
+    </div>
+    <div class="skill-tags"><span class="skill-tag">Proxmox VE</span><span class="skill-tag">Wazuh</span><span class="skill-tag">Kali Linux</span></div>
+    </div>
   </div>
 </section>
 
@@ -1891,13 +1953,42 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // ========== PHASE FILTER ==========
 const phases = document.getElementById('phases');
-const filterButtons = document.querySelectorAll('.filters button');
+const filterButtons = document.querySelectorAll('.filters button[data-f]');
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     phases.setAttribute('data-f', btn.dataset.f);
     filterButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
   });
 });
+
+// ========== EXPAND ALL PHASES ==========
+const expandAll = document.getElementById('expandAll');
+const phaseRows = document.querySelectorAll('details.phase');
+expandAll.addEventListener('click', () => {
+  const open = expandAll.getAttribute('aria-pressed') !== 'true';
+  phaseRows.forEach(d => { d.open = open; });
+  expandAll.setAttribute('aria-pressed', open ? 'true' : 'false');
+  expandAll.textContent = open ? 'Collapse all' : 'Expand all';
+});
+// Progress strip: jump to a phase and open it
+document.querySelectorAll('.strip a').forEach(a => {
+  a.addEventListener('click', () => {
+    const d = document.querySelector(a.getAttribute('href'));
+    if (d) d.open = true;
+  });
+});
+
+// ========== LAB DETAIL TABS ==========
+const labDetails = document.getElementById('lab-details');
+const tabButtons = labDetails.querySelectorAll('.tabs button');
+const tabPanels = labDetails.querySelectorAll('.tab-panel');
+function showTab(btn) {
+  tabButtons.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+  tabPanels.forEach(p => { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
+}
+labDetails.classList.add('js-tabs');
+showTab(tabButtons[0]);
+tabButtons.forEach(b => b.addEventListener('click', () => showTab(b)));
 </script>
 
 </body>
