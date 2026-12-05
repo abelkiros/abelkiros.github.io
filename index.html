@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Projects by Abel Mengesha Kiros, IT support technician and cybersecurity student in Rochester, NY. Home SOC lab build log plus earlier security labs." />
-<title>Abel Mengesha Kiros · Projects</title>
+<title>Abel Mengesha Kiros · Heart of a Lion</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -333,8 +333,163 @@ footer .container {
 .nav-logo a { color: inherit; }
 .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
-.lab-head { padding: 9rem 0 3rem; }
-.lab-head h1 {
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 6rem;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 900px;
+  max-height: 900px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--green-soft) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-inner { position: relative; z-index: 2; width: 100%; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.1s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--green);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.25s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-emphasis);
+}
+.hero-amharic {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: fadeUp 1s 0.45s forwards;
+}
+.hero-tagline {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--text-dim);
+  max-width: 640px;
+  margin-bottom: 3rem;
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeUp 1s 0.6s forwards;
+}
+.hero-tagline strong { color: var(--text); font-weight: 500; }
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s 0.75s forwards;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--green);
+  transform: translateY(-2px);
+}
+.btn-secondary:hover {
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+.btn::after { content: '→'; font-size: 1rem; }
+
+.hero-flag {
+  position: absolute;
+  bottom: 3rem;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeIn 1s 1s forwards;
+}
+.hero-flag .stripes {
+  display: flex;
+  width: 120px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 1px;
+}
+.hero-flag .stripes span { flex: 1; }
+.hero-flag .stripes span:nth-child(1) { background: var(--green); }
+.hero-flag .stripes span:nth-child(2) { background: var(--yellow); }
+.hero-flag .stripes span:nth-child(3) { background: var(--red); }
+@media (max-width: 720px) {
+  .hero-flag { display: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lab-head { padding: 6rem 0 3rem; scroll-margin-top: 1rem; }
+.lab-title {
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3rem, 8vw, 6rem);
@@ -342,7 +497,7 @@ footer .container {
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
 }
-.lab-head h1 em { font-style: italic; color: var(--accent-emphasis); }
+.lab-title em { font-style: italic; color: var(--accent-emphasis); }
 .lab-intro { color: var(--text-dim); max-width: 640px; font-size: 1.1rem; }
 .lab-updated { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); margin-top: 1.5rem; }
 .lab-section { padding: 4rem 0; }
@@ -510,7 +665,7 @@ footer .container {
 .lessons li:last-child { border-bottom: 1px solid var(--border); }
 .lessons b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; line-height: 1.25; margin-bottom: 0.4rem; }
 .lessons span { color: var(--text-dim); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .hero-eyebrow, .hero h1, .hero-amharic, .hero-tagline, .hero-ctas, .hero-flag { opacity: 1; } }
 
 </style>
 </head>
@@ -522,9 +677,10 @@ footer .container {
     <div class="nav-logo"><a href="index.html">abel<span>.</span>kiros</a></div>
     <div class="nav-right">
       <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="about.html#experience">Work</a></li>
-        <li><a href="index.html" aria-current="page">Projects</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="about.html#contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light / dark mode">
@@ -540,11 +696,34 @@ footer .container {
   </div>
 </nav>
 
-<!-- ========== HEADER ========== -->
-<header class="lab-head">
+<!-- ========== HERO ========== -->
+<section class="hero">
   <div class="container">
-    <div class="section-label">Abel Mengesha Kiros · Projects</div>
-    <h1>Home SOC <em>Lab.</em></h1>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Rochester, NY · Customer Tech Support · URMC</div>
+      <h1>Abel <em>Mengesha</em><br>Kiros</h1>
+      <div class="hero-amharic">አቤል ኪሮስ</div>
+      <p class="hero-tagline">
+        IT professional, future security engineer,<br>
+        <strong>first generation everything.</strong>
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="about.html#contact" class="btn btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-flag">
+      <div>አንበሳ · HEART OF A LION</div>
+      <div class="stripes"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS: HOME SOC LAB ========== -->
+<header class="lab-head" id="projects">
+  <div class="container">
+    <div class="section-label">Projects · Home SOC Lab</div>
+    <h2 class="lab-title">Home SOC <em>Lab.</em></h2>
     <p class="lab-intro">A security lab I'm building at home from the network up. Each phase builds on the last in the same environment, and I write up what I built, what broke, and what it taught me. It runs on open source software first (Proxmox, Wazuh, Kali) to keep costs low and so anyone can follow along.</p>
     <div class="strip" aria-label="Phase progress">
       <a class="done" href="#p1" title="Phase 1: done"></a><a class="prog" href="#p2" title="Phase 2: in progress"></a><a class="prog" href="#p3" title="Phase 3: in progress"></a><a class="prog" href="#p4" title="Phase 4: in progress"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
@@ -555,7 +734,6 @@ footer .container {
       <span><span class="dot plan"></span>3 planned</span>
     </div>
     <div class="lab-updated">Started June 2026 · Last updated December 2026</div>
-    <p class="lab-who">I'm an IT support technician at URMC and a cybersecurity student in Rochester, NY. <a href="about.html">About me</a> · <a href="#more-projects">More projects</a></p>
   </div>
 </header>
 
