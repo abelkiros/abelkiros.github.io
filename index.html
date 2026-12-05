@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Projects by Abel Mengesha Kiros, IT support technician and cybersecurity student in Rochester, NY. Home SOC lab build log plus earlier security labs." />
+<meta name="description" content="Abel Mengesha Kiros. IT professional and aspiring cybersecurity engineer based in Rochester, NY. Customer Technology Support Technician at URMC, B.S. Cybersecurity student at WGU." />
 <title>Abel Mengesha Kiros · Heart of a Lion</title>
 
 <!-- Fonts -->
@@ -200,139 +200,8 @@ nav .container {
 }
 
 /* ===================================================================
-   SECTION HEADERS
+   HERO
    =================================================================== */
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  margin-bottom: 1.5rem;
-}
-.section-label::before {
-  content: '';
-  width: 32px;
-  height: 1px;
-  background: var(--green);
-}
-.section-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.5rem, 5vw, 4.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  margin-bottom: 3rem;
-  max-width: 900px;
-}
-.section-title em { font-style: italic; color: var(--accent-emphasis); }
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.skill-tag {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text);
-  transition: all 0.2s;
-}
-.skill-tag:hover {
-  border-color: var(--green);
-  color: var(--green);
-}
-
-/* ===================================================================
-   FOOTER
-   =================================================================== */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 2.5rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-faint);
-}
-footer .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.footer-flag { display: flex; gap: 0.25rem; align-items: center; }
-.footer-flag span { width: 10px; height: 10px; border-radius: 50%; }
-.footer-flag span:nth-child(1) { background: var(--green); }
-.footer-flag span:nth-child(2) { background: var(--yellow); }
-.footer-flag span:nth-child(3) { background: var(--red); }
-
-/* ===================================================================
-   THEME TOGGLE
-   =================================================================== */
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text);
-  cursor: pointer;
-  padding: 0;
-  margin-left: 1.25rem;
-  border-radius: 2px;
-  transition: all 0.25s;
-  position: relative;
-  overflow: hidden;
-}
-.theme-toggle:hover {
-  border-color: var(--green);
-  color: var(--green);
-  transform: translateY(-1px);
-}
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  position: absolute;
-  transition: opacity 0.3s, transform 0.3s;
-}
-.theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
-.theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
-:root[data-theme="light"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
-:root[data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
-
-@media (max-width: 720px) {
-  .theme-toggle { margin-left: auto; }
-  .hero h1 { line-height: 1.0; }
-  .hero { min-height: 100dvh; }
-}
-
-/* ===================================================================
-   SELECTION
-   =================================================================== */
-::selection {
-  background: var(--green);
-  color: #ffffff;
-}
-
-/* ===================================================================
-   HOMELAB PAGE
-   =================================================================== */
-.nav-logo a { color: inherit; }
-.nav-links a[aria-current="page"] { color: var(--text); }
-.nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 .hero {
   min-height: 100vh;
   display: flex;
@@ -479,6 +348,631 @@ footer .container {
   .hero-flag { display: none; }
 }
 
+/* ===================================================================
+   SECTION HEADERS
+   =================================================================== */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+}
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--green);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin-bottom: 3rem;
+  max-width: 900px;
+}
+.section-title em { font-style: italic; color: var(--accent-emphasis); }
+
+/* ===================================================================
+   ABOUT
+   =================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+.about-meta {
+  position: sticky;
+  top: 8rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.about-meta dt {
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  margin-top: 1.5rem;
+}
+.about-meta dt:first-child { margin-top: 0; }
+.about-meta dd { color: var(--text); margin-top: 0.35rem; line-height: 1.5; }
+.about-body p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+  margin-bottom: 1.4rem;
+}
+.about-body p strong { color: var(--text); font-weight: 500; }
+
+/* Mobile override for sticky sidebar — must come AFTER base .about-meta rule */
+@media (max-width: 900px) {
+  .about-meta { position: static; top: auto; }
+}
+
+/* ===================================================================
+   MOTIVATION
+   =================================================================== */
+.motivation {
+  background: linear-gradient(180deg, transparent 0%, var(--bg-elev) 20%, var(--bg-elev) 80%, transparent 100%);
+}
+.motivation-inner {
+  max-width: 780px;
+}
+.motivation-inner p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  margin-bottom: 1.6rem;
+}
+.motivation-inner p strong { color: var(--text); font-weight: 500; }
+
+/* ===================================================================
+   HEART OF A LION
+   =================================================================== */
+.lion {
+  position: relative;
+}
+.lion::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--yellow-soft), transparent);
+  pointer-events: none;
+}
+.lion-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.lion-header h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.lion-header .amharic {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  color: var(--accent-emphasis);
+}
+.lion-body {
+  max-width: 720px;
+  position: relative;
+}
+.lion-body p {
+  font-size: 1.18rem;
+  line-height: 1.85;
+  color: var(--text);
+  margin-bottom: 1.8rem;
+}
+.lion-body p:first-of-type {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 2.5rem;
+  font-style: italic;
+}
+.lion-body .amharic-inline {
+  font-family: var(--font-display);
+  color: var(--accent-emphasis);
+  font-style: italic;
+}
+.lion-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--accent-emphasis);
+  color: var(--accent-emphasis);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.lion-cta:hover {
+  background: var(--accent-emphasis);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+.lion-cta::after { content: '→'; }
+
+/* ===================================================================
+   EXPERIENCE
+   =================================================================== */
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.exp-item:last-child { border-bottom: 1px solid var(--border); }
+.exp-item:hover { background: rgba(7, 137, 48, 0.025); }
+@media (max-width: 800px) {
+  .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+}
+.exp-date {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  letter-spacing: 0.04em;
+  padding-top: 0.4rem;
+}
+.exp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+.exp-company {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--green);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+.exp-company:last-child { margin-bottom: 0; }
+.exp-note { display: block; margin-top: 0.4rem; font-size: 0.78rem; color: var(--text-dim); }
+.exp-bullets {
+  list-style: none;
+}
+.exp-bullets li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.exp-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  width: 8px;
+  height: 1px;
+  background: var(--text-faint);
+}
+.exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+/* ===================================================================
+   CERTIFICATIONS
+   =================================================================== */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.cert-card {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.cert-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.cert-card:hover::before { transform: scaleX(1); }
+.cert-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.6rem;
+}
+.cert-status.in-progress { color: var(--accent-emphasis); }
+.cert-status.planned { color: var(--text-faint); }
+.cert-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* ===================================================================
+   PROJECTS
+   =================================================================== */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.project {
+  padding: 2.75rem 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2.5rem;
+  align-items: start;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.project:last-child { border-bottom: 1px solid var(--border); }
+.project:hover {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.project:hover .project-number { color: var(--green); }
+.project:hover .project-name { color: var(--green); }
+@media (max-width: 800px) {
+  .project { grid-template-columns: auto 1fr; gap: 1.5rem; }
+  .project-link { grid-column: 1 / -1; }
+}
+.project-number {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-faint);
+  padding-top: 0.5rem;
+  transition: color 0.3s;
+}
+.project-main { min-width: 0; }
+.project-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: 0.6rem;
+  transition: color 0.3s;
+}
+.project-tools {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+.project-desc {
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 620px;
+}
+.project-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding-top: 0.6rem;
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.project:hover .project-link { color: var(--green); }
+.project-link::after { content: ' →'; }
+
+/* ===================================================================
+   SKILLS
+   =================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+.skill-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.9rem;
+}
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.skill-tag {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  transition: all 0.2s;
+}
+.skill-tag:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* ===================================================================
+   EDUCATION
+   =================================================================== */
+.edu-list { display: flex; flex-direction: column; gap: 2rem; }
+.edu-item {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  transition: border-color 0.25s;
+}
+.edu-item:hover { border-color: var(--green); }
+@media (max-width: 600px) {
+  .edu-item { grid-template-columns: 1fr; }
+}
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.25;
+  margin-bottom: 0.3rem;
+}
+.edu-school {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--green);
+  margin-bottom: 0.4rem;
+}
+.edu-detail { color: var(--text-dim); font-size: 0.95rem; }
+.edu-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ===================================================================
+   LEARNING EXTRAS (podcasts)
+   =================================================================== */
+.learning-extras {
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+.learning-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+}
+.learning-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 640px;
+  margin-bottom: 2rem;
+}
+.podcast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.podcast-card {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.podcast-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--green);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s;
+}
+.podcast-card:hover {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+.podcast-card:hover::before { transform: scaleY(1); }
+.podcast-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+.podcast-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* ===================================================================
+   CONTACT
+   =================================================================== */
+.contact {
+  text-align: center;
+  padding: calc(var(--section-gap) * 1.2) 0;
+  position: relative;
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle, var(--green-soft) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+.contact > .container { position: relative; z-index: 2; }
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.contact-title em { font-style: italic; color: var(--accent-emphasis); }
+.contact-text {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.8rem;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.25s;
+}
+.contact-link:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-2px);
+}
+.contact-link svg { width: 16px; height: 16px; }
+
+/* ===================================================================
+   FOOTER
+   =================================================================== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-flag { display: flex; gap: 0.25rem; align-items: center; }
+.footer-flag span { width: 10px; height: 10px; border-radius: 50%; }
+.footer-flag span:nth-child(1) { background: var(--green); }
+.footer-flag span:nth-child(2) { background: var(--yellow); }
+.footer-flag span:nth-child(3) { background: var(--red); }
+
+/* ===================================================================
+   THEME TOGGLE
+   =================================================================== */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 1.25rem;
+  border-radius: 2px;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.theme-toggle:hover {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  position: absolute;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+:root[data-theme="light"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
+:root[data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+@media (max-width: 720px) {
+  .theme-toggle { margin-left: auto; }
+  .hero h1 { line-height: 1.0; }
+  .hero { min-height: 100dvh; }
+}
+
+/* ===================================================================
+   ANIMATIONS
+   =================================================================== */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -487,6 +981,32 @@ footer .container {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================================================================
+   SELECTION
+   =================================================================== */
+::selection {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.nav-logo a { color: inherit; }
+/* ===================================================================
+   HOMELAB PAGE
+   =================================================================== */
+.nav-logo a { color: inherit; }
+.nav-links a[aria-current="page"] { color: var(--text); }
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 
 .lab-head { padding: 6rem 0 3rem; scroll-margin-top: 1rem; }
 .lab-title {
@@ -560,71 +1080,6 @@ footer .container {
 .lab-who a { color: var(--text); border-bottom: 1px solid var(--green); transition: color 0.2s; }
 .lab-who a:hover { color: var(--green); }
 
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.project {
-  padding: 2.75rem 0;
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 2.5rem;
-  align-items: start;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-.project:last-child { border-bottom: 1px solid var(--border); }
-.project:hover {
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-.project:hover .project-number { color: var(--green); }
-.project:hover .project-name { color: var(--green); }
-@media (max-width: 800px) {
-  .project { grid-template-columns: auto 1fr; gap: 1.5rem; }
-  .project-link { grid-column: 1 / -1; }
-}
-.project-number {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  color: var(--text-faint);
-  padding-top: 0.5rem;
-  transition: color 0.3s;
-}
-.project-main { min-width: 0; }
-.project-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-  line-height: 1.2;
-  margin-bottom: 0.6rem;
-  transition: color 0.3s;
-}
-.project-tools {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-dim);
-  margin-bottom: 1rem;
-  letter-spacing: 0.02em;
-}
-.project-desc {
-  color: var(--text-dim);
-  line-height: 1.7;
-  max-width: 620px;
-}
-.project-link {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-faint);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding-top: 0.6rem;
-  white-space: nowrap;
-  transition: color 0.3s;
-}
-.project:hover .project-link { color: var(--green); }
-.project-link::after { content: ' →'; }
 
 .panel { border: 1px solid var(--border); background: var(--bg-card); padding: 1.75rem; }
 .panel + .panel { margin-top: 1rem; }
@@ -667,6 +1122,39 @@ footer .container {
 .lessons span { color: var(--text-dim); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .hero-eyebrow, .hero h1, .hero-amharic, .hero-tagline, .hero-ctas, .hero-flag { opacity: 1; } }
 
+
+/* ---- compact phase rows ---- */
+.phase { display: block; padding: 0; }
+.phase summary { display: grid; grid-template-columns: 4rem 1fr auto; gap: 0.25rem 1.5rem; align-items: start; padding: 1.5rem 0; cursor: pointer; list-style: none; }
+.phase summary::-webkit-details-marker { display: none; }
+.phase summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.phase summary:hover .phase-name { color: var(--green); }
+.phase-name { transition: color 0.2s; }
+.phase-sum, .phase-goal { display: block; }
+.phase .phase-goal { margin: 0.35rem 0 0; font-size: 0.95rem; }
+.phase-toggle { width: 1.9rem; height: 1.9rem; border: 1px solid var(--border); display: grid; place-items: center; font-family: var(--font-mono); color: var(--text-dim); margin-top: 0.3rem; }
+.phase-toggle::before { content: '+'; }
+.phase[open] .phase-toggle::before { content: '\2212'; }
+.phase[open] .phase-toggle { border-color: var(--green); color: var(--green); }
+.phase-body { padding: 0 0 1.75rem 5.5rem; }
+.filters .expand-all { margin-left: auto; }
+@media (max-width: 600px) {
+  .phase summary { grid-template-columns: 1fr auto; }
+  .phase summary .phase-num { grid-column: 1 / -1; }
+  .phase-body { padding-left: 0; }
+  .filters .expand-all { margin-left: 0; }
+}
+
+/* ---- lab detail tabs ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.tabs button { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-dim); background: transparent; border: 1px solid var(--border); padding: 0.6rem 1.1rem; cursor: pointer; transition: all 0.2s; }
+.tabs button:hover { color: var(--text); border-color: var(--border-hover); }
+.tabs button[aria-selected="true"] { color: #ffffff; background: var(--green); border-color: var(--green); }
+.tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.js-tabs .tab-panel[hidden] { display: none; }
+.tab-panel + .tab-panel { margin-top: 4rem; }
+.js-tabs .tab-panel + .tab-panel { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -674,13 +1162,13 @@ footer .container {
 <!-- ========== NAV ========== -->
 <nav id="nav">
   <div class="container">
-    <div class="nav-logo"><a href="index.html">abel<span>.</span>kiros</a></div>
+    <div class="nav-logo"><a href="#top">abel<span>.</span>kiros</a></div>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html#experience">Experience</a></li>
+        <li><a href="#top">Home</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="about.html#contact">Contact</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light / dark mode">
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
@@ -696,7 +1184,7 @@ footer .container {
 </nav>
 
 <!-- ========== HERO ========== -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="container">
     <div class="hero-inner">
       <div class="hero-eyebrow">Rochester, NY · Customer Tech Support · URMC</div>
@@ -708,7 +1196,7 @@ footer .container {
       </p>
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="about.html#contact" class="btn btn-secondary">Get In Touch</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
       </div>
     </div>
     <div class="hero-flag">
@@ -721,7 +1209,7 @@ footer .container {
 <!-- ========== PROJECTS: HOME SOC LAB ========== -->
 <header class="lab-head" id="projects">
   <div class="container">
-    <div class="section-label">Projects · Home SOC Lab</div>
+    <div class="section-label">01 · Projects</div>
     <h2 class="lab-title">Home SOC <em>Lab.</em></h2>
     <p class="lab-intro">A security lab I'm building at home from the network up. Each phase builds on the last in the same environment, and I write up what I built, what broke, and what it taught me. It runs on open source software first (Proxmox, Wazuh, Kali) to keep costs low and so anyone can follow along.</p>
     <div class="strip" aria-label="Phase progress">
@@ -739,21 +1227,27 @@ footer .container {
 <!-- ========== PHASES ========== -->
 <section class="lab-section" id="phases-section">
   <div class="container">
-    <div class="section-label">01 · Phases</div>
+    <div class="section-label">Home SOC Lab · Phases</div>
     <h2 class="section-title">What's built, and <em>what's next.</em></h2>
     <div class="filters" role="group" aria-label="Filter phases by status">
       <button type="button" data-f="all" aria-pressed="true">All 8</button>
       <button type="button" data-f="done" aria-pressed="false">Done</button>
       <button type="button" data-f="prog" aria-pressed="false">In progress</button>
       <button type="button" data-f="plan" aria-pressed="false">Planned</button>
+      <button type="button" id="expandAll" class="expand-all" aria-pressed="false">Expand all</button>
     </div>
     <div class="phases" id="phases" data-f="all">
 
-      <article class="phase done" id="p1">
-        <div class="phase-num">/01</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Network foundation</h3><span class="status done">Done</span></div>
-          <p class="phase-goal">Replace one consumer router doing every job with a separate gateway, managed switch, and access point, then design four VLANs.</p>
+      <details class="phase done" id="p1">
+        <summary>
+          <span class="phase-num">/01</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Network foundation</h3><span class="status done">Done</span></span>
+            <span class="phase-goal">Replace one consumer router doing every job with a separate gateway, managed switch, and access point, then design four VLANs.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Gateway at the edge, switch behind it, old router demoted to an access point</li>
             <li class="y">Fixed two DHCP servers handing out conflicting addresses</li>
@@ -764,13 +1258,18 @@ footer .container {
           <div class="skill-tags"><span class="skill-tag">VLAN design</span><span class="skill-tag">Subnetting</span><span class="skill-tag">DHCP</span><span class="skill-tag">NAT and double NAT</span><span class="skill-tag">802.1Q trunks</span><span class="skill-tag">Device hardening</span></div>
           <div class="writeup">Writeup: Part 1, "You Cannot Secure a Flat Network". Coming soon.</div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p2">
-        <div class="phase-num">/02</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</p>
+      <details class="phase prog" id="p2">
+        <summary>
+          <span class="phase-num">/02</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Lab ports set as access ports with tagged traffic blocked, to stop VLAN hopping</li>
             <li class="y">Dedicated Homelab firewall zone</li>
@@ -781,13 +1280,18 @@ footer .container {
           <div class="skill-tags"><span class="skill-tag">Zone-based firewall</span><span class="skill-tag">Stateful policies</span><span class="skill-tag">Access vs trunk ports</span><span class="skill-tag">VLAN hopping</span><span class="skill-tag">Layered troubleshooting</span><span class="skill-tag">netsh</span></div>
           <div class="writeup">Writeup: Part 2, "Walling Off the Lab". In draft.</div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p3">
-        <div class="phase-num">/03</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</p>
+      <details class="phase prog" id="p3">
+        <summary>
+          <span class="phase-num">/03</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">UniFi U6+ adopted on PoE, after the old access point couldn't map wifi networks to VLANs</li>
             <li class="y">Three wifi networks, each tied to its own VLAN</li>
@@ -799,13 +1303,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">mDNS</span><span class="skill-tag">Least privilege</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p4">
-        <div class="phase-num">/04</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">Run the whole lab as virtual machines on one small PC, on the Homelab VLAN.</p>
+      <details class="phase prog" id="p4">
+        <summary>
+          <span class="phase-num">/04</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">Run the whole lab as virtual machines on one small PC, on the Homelab VLAN.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Proxmox installed on the HP EliteDesk 800 G5 Mini</li>
             <li class="y">Host IP reserved on the home network</li>
@@ -815,13 +1324,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Proxmox</span><span class="skill-tag">Type 1 hypervisor</span><span class="skill-tag">VM provisioning</span><span class="skill-tag">Storage planning</span><span class="skill-tag">Building to a budget</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase prog" id="p5">
-        <div class="phase-num">/05</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Active Directory and a Windows domain</h3><span class="status prog">In progress</span></div>
-          <p class="phase-goal">A domain controller and a joined client, so there is a realistic Windows environment to defend.</p>
+      <details class="phase prog" id="p5">
+        <summary>
+          <span class="phase-num">/05</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Active Directory and a Windows domain</h3><span class="status prog">In progress</span></span>
+            <span class="phase-goal">A domain controller and a joined client, so there is a realistic Windows environment to defend.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li class="y">Windows Server VM running Active Directory</li>
             <li class="y">Windows client VM</li>
@@ -831,13 +1345,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Active Directory</span><span class="skill-tag">DNS</span><span class="skill-tag">Group Policy</span><span class="skill-tag">Windows Server</span><span class="skill-tag">PowerShell</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p6">
-        <div class="phase-num">/06</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Adding the SIEM</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Get logs from the domain machines flowing somewhere they can be searched and alerted on.</p>
+      <details class="phase plan" id="p6">
+        <summary>
+          <span class="phase-num">/06</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Adding the SIEM</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Get logs from the domain machines flowing somewhere they can be searched and alerted on.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Wazuh server on the lab host. Open source, no licence or cloud bill</li>
             <li>Agents on the domain controller and client</li>
@@ -845,13 +1364,18 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Wazuh</span><span class="skill-tag">Log ingestion</span><span class="skill-tag">SIEM setup</span><span class="skill-tag">Agent deployment</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p7">
-        <div class="phase-num">/07</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Attack and detect</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Attack the domain from Kali and write the detections that catch it. This is what the network was built for.</p>
+      <details class="phase plan" id="p7">
+        <summary>
+          <span class="phase-num">/07</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Attack and detect</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Attack the domain from Kali and write the detections that catch it. This is what the network was built for.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Kali VM on the Homelab VLAN</li>
             <li>Attacks against the domain</li>
@@ -860,43 +1384,42 @@ footer .container {
           </ul>
           <div class="skill-tags"><span class="skill-tag">Detection engineering</span><span class="skill-tag">Wazuh rules</span><span class="skill-tag">MITRE ATT&amp;CK</span><span class="skill-tag">Active response</span></div>
         </div>
-      </article>
+      </details>
 
-      <article class="phase plan" id="p8">
-        <div class="phase-num">/08</div>
-        <div>
-          <div class="phase-top"><h3 class="phase-name">Vulnerability management</h3><span class="status plan">Planned</span></div>
-          <p class="phase-goal">Rebuild my earlier Nessus lab inside this environment and run the full cycle against the domain machines.</p>
+      <details class="phase plan" id="p8">
+        <summary>
+          <span class="phase-num">/08</span>
+          <span class="phase-sum">
+            <span class="phase-top"><h3 class="phase-name">Vulnerability management</h3><span class="status plan">Planned</span></span>
+            <span class="phase-goal">Rebuild my earlier Nessus lab inside this environment and run the full cycle against the domain machines.</span>
+          </span>
+          <span class="phase-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="phase-body">
           <ul class="checks">
             <li>Nessus scanner in the lab</li>
             <li>Scan, prioritize, remediate, re-scan to verify</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Vulnerability scanning</span><span class="skill-tag">Prioritization</span><span class="skill-tag">Remediation</span></div>
         </div>
-      </article>
+      </details>
 
     </div>
   </div>
 </section>
 
-<!-- ========== OPEN SOURCE ========== -->
-<section class="lab-section" id="open-source">
+<!-- ========== LAB DETAILS (tabs) ========== -->
+<section class="lab-section" id="lab-details">
   <div class="container">
-    <div class="section-label">02 · Why open source</div>
-    <h2 class="section-title">Learning why open source <em>matters.</em></h2>
-    <div class="prose">
-      <p>I'm still early in understanding open source, and building this lab is teaching me why it matters.</p>
-      <p>The software this lab is built around, Proxmox, Wazuh, and Kali, is free to download and free to learn from. That changed how I think about it. I believe everyone deserves the chance to use good software and learn from it, whatever their budget, and open source is what makes that possible. It's free and open to all, so nobody can gatekeep it.</p>
-      <p>I'm not a contributor yet. For now, my part is writing everything up, mistakes included, so anyone can follow along and build the same thing.</p>
+    <div class="section-label">Home SOC Lab · Details</div>
+    <div class="tabs" role="tablist" aria-label="Home SOC Lab details">
+      <button type="button" role="tab" id="tabbtn-network" aria-controls="tab-network" aria-selected="true">The network</button>
+      <button type="button" role="tab" id="tabbtn-hardware" aria-controls="tab-hardware" aria-selected="false">Hardware</button>
+      <button type="button" role="tab" id="tabbtn-timeline" aria-controls="tab-timeline" aria-selected="false">Timeline</button>
+      <button type="button" role="tab" id="tabbtn-lessons" aria-controls="tab-lessons" aria-selected="false">What went wrong</button>
+      <button type="button" role="tab" id="tabbtn-open-source" aria-controls="tab-open-source" aria-selected="false">Why open source</button>
     </div>
-    <div class="skill-tags"><span class="skill-tag">Proxmox VE</span><span class="skill-tag">Wazuh</span><span class="skill-tag">Kali Linux</span></div>
-  </div>
-</section>
-
-<!-- ========== NETWORK ========== -->
-<section class="lab-section" id="network">
-  <div class="container">
-    <div class="section-label">03 · The network today</div>
+    <div class="tab-panel" id="tab-network" role="tabpanel" aria-labelledby="tabbtn-network">
     <h2 class="section-title">Four networks, <em>one-way doors.</em></h2>
     <div class="panel">
       <div class="panel-label">VLANs</div>
@@ -939,13 +1462,8 @@ footer .container {
         </tbody>
       </table></div>
     </div>
-  </div>
-</section>
-
-<!-- ========== HARDWARE ========== -->
-<section class="lab-section" id="hardware">
-  <div class="container">
-    <div class="section-label">04 · Hardware</div>
+    </div>
+    <div class="tab-panel" id="tab-hardware" role="tabpanel" aria-labelledby="tabbtn-hardware">
     <h2 class="section-title">What it <em>runs on.</em></h2>
     <div class="two">
       <div class="panel">
@@ -966,13 +1484,8 @@ footer .container {
         </dl>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ========== TIMELINE ========== -->
-<section class="lab-section" id="timeline">
-  <div class="container">
-    <div class="section-label">05 · Timeline</div>
+    </div>
+    <div class="tab-panel" id="tab-timeline" role="tabpanel" aria-labelledby="tabbtn-timeline">
     <h2 class="section-title">Six months, <em>in order.</em></h2>
     <ol class="tl">
       <li><time>June 2026</time><b>Bought the lab machine</b><span>An HP EliteDesk 800 G5 Mini. It ran Windows 11 at first, while I worked on the network around it.</span></li>
@@ -982,13 +1495,8 @@ footer .container {
       <li><time>Nov 2026</time><b>Windows 11 replaced with Proxmox</b><span>Wiped the EliteDesk and installed the hypervisor, with a reserved IP on the home network.</span></li>
       <li><time>Dec 2026</time><b>RAM upgraded to 32GB</b><span>Enough headroom to run the domain, Kali, and Wazuh side by side.</span></li>
     </ol>
-  </div>
-</section>
-
-<!-- ========== LESSONS ========== -->
-<section class="lab-section" id="lessons">
-  <div class="container">
-    <div class="section-label">06 · What went wrong</div>
+    </div>
+    <div class="tab-panel" id="tab-lessons" role="tabpanel" aria-labelledby="tabbtn-lessons">
     <h2 class="section-title">Mistakes and <em>changes of plan.</em></h2>
     <ul class="lessons">
       <li><b>The firewall rule said allow and the ping still failed.</b><span>The network policy was fine. Windows Firewall on the lab host was dropping ICMP. I added a rule that opens only ping. There are two firewalls in the path, and you have to know which one is blocking you.</span></li>
@@ -998,13 +1506,23 @@ footer .container {
       <li><b>A RAM upgrade put my old mining rig into a boot loop.</b><span>I pulled the GPUs, booted on onboard graphics, and wrote up the root cause with a step-by-step plan to add the GPUs back.</span></li>
       <li><b>A NAS wasn't in the budget.</b><span>A 1TB SSD on USB handles backups for now. It's a single disk with no redundancy, so nothing lives only there.</span></li>
     </ul>
+    </div>
+    <div class="tab-panel" id="tab-open-source" role="tabpanel" aria-labelledby="tabbtn-open-source">
+    <h2 class="section-title">Learning why open source <em>matters.</em></h2>
+    <div class="prose">
+      <p>I'm still early in understanding open source, and building this lab is teaching me why it matters.</p>
+      <p>The software this lab is built around, Proxmox, Wazuh, and Kali, is free to download and free to learn from. That changed how I think about it. I believe everyone deserves the chance to use good software and learn from it, whatever their budget, and open source is what makes that possible. It's free and open to all, so nobody can gatekeep it.</p>
+      <p>I'm not a contributor yet. For now, my part is writing everything up, mistakes included, so anyone can follow along and build the same thing.</p>
+    </div>
+    <div class="skill-tags"><span class="skill-tag">Proxmox VE</span><span class="skill-tag">Wazuh</span><span class="skill-tag">Kali Linux</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ========== MORE PROJECTS ========== -->
 <section class="lab-section" id="more-projects">
   <div class="container">
-    <div class="section-label">07 · More projects</div>
+    <div class="section-label">Projects · Earlier work</div>
     <h2 class="section-title">Earlier <em>labs</em> and projects.</h2>
     <div class="project-list">
       <a href="https://medium.com/@abelkiros/sentinel-siem-honeypot-lab-w-microsoft-azure-62ddbf96a06e" target="_blank" rel="noopener" class="project">
@@ -1060,6 +1578,326 @@ footer .container {
   </div>
 </section>
 
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">02 · About</div>
+    <h2 class="section-title"><em>IT Support technician </em> and cyber security student.</h2>
+
+    <div class="about-grid">
+      <aside class="about-meta">
+        <dl>
+          <dt>Currently</dt>
+          <dd>Customer Technology Support Technician I<br>URMC, Strong Memorial and Highland</dd>
+          <dt>Studying</dt>
+          <dd>B.S. Cybersecurity and Information Assurance<br>Western Governors University</dd>
+          <dt>Based in</dt>
+          <dd>Rochester, New York</dd>
+          <dt>Focus</dt>
+          <dd>Cybersecurity engineering, blue team, systems engineering, cloud security</dd>
+        </dl>
+      </aside>
+
+      <div class="about-body reveal">
+        <p>I'm a <strong>Customer Technology Support Technician</strong> at the University of Rochester Medical Center, working overnight on the Tier 2 support team across Strong Memorial and Highland Hospitals. Day to day, I troubleshoot hardware, software, and networking issues for clinical and executive staff, and help keep a 24/7 healthcare environment running.</p>
+
+        <p>I'm also a full-time student at Western Governors University working on my <strong>B.S. in Cybersecurity and Information Assurance</strong> while stacking industry certifications. My long-term goal is to move into a cybersecurity engineer role. I'm also drawn to systems administration, because I want to really understand how systems run from the inside. The better I understand how something works, the better I can defend it.</p>
+
+        <p>Before URMC, I came up through TEKsystems as a PC installer for the Saunders Orthopedics Center launch. Before that, I worked help desk for Onity (Carrier Corporation), where I handled high-priority escalations on legacy encoder systems and RFID hardware. Every one of those jobs taught me something different about how real production systems actually break.</p>
+
+        <p>I'm comfortable in the terminal and I'm not afraid of code. I treat scripting as a tool for automating the boring stuff, speeding up troubleshooting, and making day-to-day work better. Being able to actually read code and logs instead of just Googling the error message makes a real difference in IT and security work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MOTIVATION ========== -->
+<section class="motivation" id="motivation">
+  <div class="container">
+    <div class="section-label">03 · What drives me</div>
+    <h2 class="section-title">Just <em>do the thing.</em></h2>
+
+    <div class="motivation-inner reveal">
+      <p>I'm highly motivated and constantly striving for self-improvement in my health, my skills, my relationships, and my craft. I take pride in my work and I'm obsessive about learning. I believe we should be learning every single day. It's a privilege, and to me the moment we stop learning is the moment we kind of stop living. Planning matters, but in IT and security I've learned that the most valuable thing is often to just take action and <strong>do the thing</strong>. That approach builds confidence, exposes what you actually don't know yet, and helps you contribute real value instead of waiting to feel ready.</p>
+
+      <p>That's why I work on labs and personal projects outside of work. It's how I refine my craft and sharpen my skills. I approach it the same way I approach training: a little better each day, stacked consistently over time. I have a strong interest in cybersecurity, cloud infrastructure, and the intersection where both meet enterprise systems.</p>
+
+      <p>One thing I've been focused on lately is integrating <strong>AI and prompt engineering</strong> into my workflow. Not as a replacement for thinking, but as a force multiplier. Knowing how to actually use these tools well, while understanding where they fall short, is becoming one of the most valuable skills in tech. I'd rather be ahead of that curve than behind it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERIENCE ========== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label">04 · Experience</div>
+    <h2 class="section-title">Where I've <em>put in</em> the work.</h2>
+
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-date">AUG 2023<br>TO PRESENT</div>
+        <div>
+          <h3 class="exp-title">Customer Technology Support Technician I</h3>
+          <div class="exp-company">University of Rochester Medical Center, ISD CTS<span class="exp-note">Contract-to-hire. Started as a PC Installer through TEKsystems (Aug 2023 to Mar 2024), hired full-time Apr 2024.</span></div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">NOV 2022<br>TO MAY 2023</div>
+        <div>
+          <h3 class="exp-title">Level 1 Help Desk Support</h3>
+          <div class="exp-company">Onity, Carrier Corporation (Remote)</div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">AUG 2017</div>
+        <div>
+          <h3 class="exp-title">Scientific Computing Intern</h3>
+          <div class="exp-company">Brookhaven National Laboratory, Upton NY</div>
+          <ul class="exp-bullets">
+            <li>Selected for a one-month summer research program funded by the <strong>Collegiate Science and Technology Entry Program (CSTEP)</strong> at Brookhaven, a U.S. Department of Energy national lab.</li>
+            <li>Learned how to apply computer science fundamentals to real-world data analysis across biology, mathematics, and earth science research problems.</li>
+            <li>My first hands-on exposure to scientific computing in a federal research environment, and a big part of why I chose to keep going in tech.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-date">JAN 2016<br>TO DEC 2019</div>
+        <div>
+          <h3 class="exp-title">Peer Tutor</h3>
+          <div class="exp-company">Monroe Community College, Rochester NY</div>
+          <ul class="exp-bullets">
+            <li>Advised and mentored students one-on-one and in small groups across <strong>Calculus I, II, and III, General Chemistry, and Computer Programming</strong>.</li>
+            <li>Reinforced concepts from lectures, built review sheets and flash cards, and tracked each student's progress across subjects.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CERTIFICATIONS ========== -->
+<section id="certifications">
+  <div class="container">
+    <div class="section-label">05 · Certifications</div>
+    <h2 class="section-title">Certifications <em>earned and in progress.</em></h2>
+
+
+    <!----------------------------- Earned ---------------------------------------->
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">CompTIA A+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">Google IT Support</div>
+        <div class="cert-issuer">Google Professional Certificate</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">Google Cybersecurity</div>
+        <div class="cert-issuer">Google Professional Certificate</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">Scientific Computing</div>
+        <div class="cert-issuer">Brookhaven National Laboratory</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">CompTIA Network+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status in-progress">In Progress</div>
+        <div class="cert-name">CompTIA Project+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status in-progress">In Progress</div>
+        <div class="cert-name">CompTIA Data+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status in-progress">In Progress</div>
+        <div class="cert-name">CompTIA CySA+</div>
+        <div class="cert-issuer">CompTIA · Studying now</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status planned">Planned</div>
+        <div class="cert-name">CompTIA PenTest+</div>
+        <div class="cert-issuer">CompTIA</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">ITIL 4 Foundation</div>
+        <div class="cert-issuer">PeopleCert</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status">Earned</div>
+        <div class="cert-name">LPI Linux Essentials</div>
+        <div class="cert-issuer">Linux Professional Institute</div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-status planned">Planned</div>
+        <div class="cert-name">Azure Fundamentals (AZ-900)</div>
+        <div class="cert-issuer">Microsoft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">06 · Toolbox</div>
+    <h2 class="section-title">What I work with.</h2>
+
+    <div class="skills-grid reveal">
+      <div>
+        <div class="skill-group-label">Languages & Scripting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">PowerShell</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-label">Cloud & Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Azure</span>
+          <span class="skill-tag">Sentinel</span>
+          <span class="skill-tag">Nessus</span>
+          <span class="skill-tag">SentinelOne</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-label">Systems & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">Windows Server 2019</span>
+          <span class="skill-tag">VMware</span>
+          <span class="skill-tag">VirtualBox</span>
+          <span class="skill-tag">SCCM</span>
+          <span class="skill-tag">Microsoft 365</span>
+          <span class="skill-tag">Imprivata MAM</span>
+          <span class="skill-tag">GlobalProtect VPN</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-label">Ticketing & ITSM</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ServiceNow</span>
+          <span class="skill-tag">Salesforce</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="skill-group-label">Foundations</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Data Structures</span>
+          <span class="skill-tag">OOP</span>
+          <span class="skill-tag">Discrete Math</span>
+          <span class="skill-tag">Networking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education">
+  <div class="container">
+    <div class="section-label">07 · Education</div>
+    <h2 class="section-title">Always <em>learning and adapting.</em></h2>
+
+    <div class="edu-list">
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">B.S. Cybersecurity & Information Assurance</div>
+          <div class="edu-school">Western Governors University</div>
+          <div class="edu-detail">In progress · Full-time while working</div>
+        </div>
+        <div class="edu-date">2025 TO PRESENT</div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">Computer Science Coursework</div>
+          <div class="edu-school">Rochester Institute of Technology</div>
+          <div class="edu-detail">Data structures, OOP, discrete math, calculus, software development</div>
+        </div>
+        <div class="edu-date">2017 TO 2019</div>
+      </div>
+
+      <div class="edu-item reveal">
+        <div>
+          <div class="edu-degree">A.S. Individualized Studies</div>
+          <div class="edu-school">Monroe Community College</div>
+          <div class="edu-detail">Associate of Science degree, completed</div>
+        </div>
+        <div class="edu-date">2014 TO 2016</div>
+      </div>
+    </div>
+
+    <div class="learning-extras reveal">
+      <div class="learning-label">What I listen to</div>
+      <p class="learning-intro">School and certs are the structured side. Podcasts are how I stay plugged into what's actually happening in security every day.</p>
+      <div class="podcast-list">
+        <a href="https://darknetdiaries.com/" target="_blank" rel="noopener" class="podcast-card">
+          <div class="podcast-name">Darknet Diaries</div>
+          <div class="podcast-desc">Jack Rhysider's deep-dive stories on real-world hacks, breaches, and the people behind them.</div>
+        </a>
+        <a href="https://thecyberwire.com/podcasts/daily-podcast" target="_blank" rel="noopener" class="podcast-card">
+          <div class="podcast-name">CyberWire Daily</div>
+          <div class="podcast-desc">Daily rundown of security news, threats, and industry developments. My morning scroll replacement.</div>
+        </a>
+        <a href="https://www.grc.com/securitynow.htm" target="_blank" rel="noopener" class="podcast-card">
+          <div class="podcast-name">Security Now</div>
+          <div class="podcast-desc">Steve Gibson's long-running deep dive into how security actually works at the protocol and system level. Where the fundamentals live.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-label" style="justify-content: center;">08 · Let's Connect</div>
+    <h2 class="contact-title">Let's <em>work together.</em></h2>
+    <p class="contact-text">
+      Always open to connecting with people in IT, systems, and cybersecurity. If you're hiring for a security, sysadmin, or systems engineering role and want someone with real production healthcare IT experience, the CompTIA stack, and a work ethic to match, let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/abelkiros/" target="_blank" rel="noopener" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/abelkiros" target="_blank" rel="noopener" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        GitHub
+      </a>
+      <a href="https://medium.com/@abelkiros" target="_blank" rel="noopener" class="contact-link">
+        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+        Medium
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ========== FOOTER ========== -->
 <footer>
   <div class="container">
@@ -1079,18 +1917,17 @@ if (!window.location.hash) {
 }
 
 // ========== THEME TOGGLE ==========
+// Initial theme is set in <head> to avoid flash. This handles click-to-toggle.
 const themeToggle = document.getElementById('themeToggle');
 themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
-  try {
-    if (current === 'light') {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('abel-theme', 'dark');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'light');
-      localStorage.setItem('abel-theme', 'light');
-    }
-  } catch (e) {}
+  if (current === 'light') {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.setItem('abel-theme', 'dark');
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('abel-theme', 'light');
+  }
 });
 
 // ========== NAV SCROLL STATE ==========
@@ -1102,15 +1939,56 @@ window.addEventListener('scroll', () => {
 // ========== YEAR ==========
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// ========== REVEAL ON SCROLL ==========
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
 // ========== PHASE FILTER ==========
 const phases = document.getElementById('phases');
-const filterButtons = document.querySelectorAll('.filters button');
+const filterButtons = document.querySelectorAll('.filters button[data-f]');
 filterButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     phases.setAttribute('data-f', btn.dataset.f);
     filterButtons.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
   });
 });
+
+// ========== EXPAND ALL PHASES ==========
+const expandAll = document.getElementById('expandAll');
+const phaseRows = document.querySelectorAll('details.phase');
+expandAll.addEventListener('click', () => {
+  const open = expandAll.getAttribute('aria-pressed') !== 'true';
+  phaseRows.forEach(d => { d.open = open; });
+  expandAll.setAttribute('aria-pressed', open ? 'true' : 'false');
+  expandAll.textContent = open ? 'Collapse all' : 'Expand all';
+});
+// Progress strip: jump to a phase and open it
+document.querySelectorAll('.strip a').forEach(a => {
+  a.addEventListener('click', () => {
+    const d = document.querySelector(a.getAttribute('href'));
+    if (d) d.open = true;
+  });
+});
+
+// ========== LAB DETAIL TABS ==========
+const labDetails = document.getElementById('lab-details');
+const tabButtons = labDetails.querySelectorAll('.tabs button');
+const tabPanels = labDetails.querySelectorAll('.tab-panel');
+function showTab(btn) {
+  tabButtons.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+  tabPanels.forEach(p => { p.hidden = p.id !== btn.getAttribute('aria-controls'); });
+}
+labDetails.classList.add('js-tabs');
+showTab(tabButtons[0]);
+tabButtons.forEach(b => b.addEventListener('click', () => showTab(b)));
 </script>
 
 </body>
