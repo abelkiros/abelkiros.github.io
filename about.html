@@ -1383,6 +1383,13 @@ footer .container {
 </footer>
 
 <script>
+// ========== START AT TOP ON LOAD ==========
+// Without this, a refresh restores the old scroll position. Links to a section (#name) still work.
+if (!window.location.hash) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
 // ========== THEME TOGGLE ==========
 // Initial theme is set in <head> to avoid flash. This handles click-to-toggle.
 const themeToggle = document.getElementById('themeToggle');
