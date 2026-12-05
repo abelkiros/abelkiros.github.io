@@ -522,7 +522,7 @@ footer .container {
     <div class="nav-logo"><a href="index.html">abel<span>.</span>kiros</a></div>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="about.html#about">About</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="about.html#experience">Work</a></li>
         <li><a href="index.html" aria-current="page">Projects</a></li>
         <li><a href="about.html#contact">Contact</a></li>
@@ -894,6 +894,13 @@ footer .container {
 </footer>
 
 <script>
+// ========== START AT TOP ON LOAD ==========
+// Without this, a refresh restores the old scroll position. Links to a section (#name) still work.
+if (!window.location.hash) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
 // ========== THEME TOGGLE ==========
 const themeToggle = document.getElementById('themeToggle');
 themeToggle.addEventListener('click', () => {

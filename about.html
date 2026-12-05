@@ -1119,7 +1119,7 @@ footer .container {
       <div class="exp-item reveal">
         <div class="exp-date">NOV 2022<br>TO MAY 2023</div>
         <div>
-          <h3 class="exp-title">Help Desk Specialist</h3>
+          <h3 class="exp-title">Level 1 Help Desk Support</h3>
           <div class="exp-company">Onity, Carrier Corporation (Remote)</div>
         </div>
       </div>
@@ -1383,6 +1383,13 @@ footer .container {
 </footer>
 
 <script>
+// ========== START AT TOP ON LOAD ==========
+// Without this, a refresh restores the old scroll position. Links to a section (#name) still work.
+if (!window.location.hash) {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+}
+
 // ========== THEME TOGGLE ==========
 // Initial theme is set in <head> to avoid flash. This handles click-to-toggle.
 const themeToggle = document.getElementById('themeToggle');
