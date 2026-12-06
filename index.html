@@ -1213,11 +1213,11 @@ footer .container {
     <h2 class="lab-title">Home SOC <em>Lab.</em></h2>
     <p class="lab-intro">A security lab I'm building at home from the network up. Each phase builds on the last in the same environment, and I write up what I built, what broke, and what it taught me. It runs on open source software first (Proxmox, Wazuh, Kali) to keep costs low and so anyone can follow along.</p>
     <div class="strip" aria-label="Phase progress">
-      <a class="done" href="#p1" title="Phase 1: done"></a><a class="prog" href="#p2" title="Phase 2: in progress"></a><a class="prog" href="#p3" title="Phase 3: in progress"></a><a class="prog" href="#p4" title="Phase 4: in progress"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
+      <a class="done" href="#p1" title="Phase 1: done"></a><a class="done" href="#p2" title="Phase 2: done"></a><a class="prog" href="#p3" title="Phase 3: in progress"></a><a class="prog" href="#p4" title="Phase 4: in progress"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
     </div>
     <div class="tally">
-      <span><span class="dot done"></span>1 done</span>
-      <span><span class="dot prog"></span>4 in progress</span>
+      <span><span class="dot done"></span>2 done</span>
+      <span><span class="dot prog"></span>3 in progress</span>
       <span><span class="dot plan"></span>3 planned</span>
     </div>
     <div class="lab-updated">Started June 2026 · Last updated December 2026</div>
@@ -1260,11 +1260,11 @@ footer .container {
         </div>
       </details>
 
-      <details class="phase prog" id="p2">
+      <details class="phase done" id="p2">
         <summary>
           <span class="phase-num">/02</span>
           <span class="phase-sum">
-            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></span>
+            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status done">Done</span></span>
             <span class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
@@ -1276,7 +1276,7 @@ footer .container {
             <li class="y">One-way policy: my PC can reach the lab, the lab can't reach back</li>
             <li class="y">First connectivity test passed, after tracing a failure to Windows Firewall on the lab host</li>
             <li class="y">Port test passed: Proxmox can't be reached when the cable is in a port outside the Homelab VLAN</li>
-            <li class="w">Outbound isolation tests: lab can't reach the main network, lab still has internet</li>
+            <li class="y">Isolation tests passed: a ping from the lab to the main network fails, and the lab still reaches the internet</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Zone-based firewall</span><span class="skill-tag">Stateful policies</span><span class="skill-tag">Access vs trunk ports</span><span class="skill-tag">VLAN hopping</span><span class="skill-tag">Layered troubleshooting</span><span class="skill-tag">netsh</span></div>
           <div class="writeup">Writeup: Part 2, "Walling Off the Lab". In draft.</div>
