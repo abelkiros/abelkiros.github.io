@@ -1275,7 +1275,8 @@ footer .container {
             <li class="y">Dedicated Homelab firewall zone</li>
             <li class="y">One-way policy: my PC can reach the lab, the lab can't reach back</li>
             <li class="y">First connectivity test passed, after tracing a failure to Windows Firewall on the lab host</li>
-            <li class="w">Remaining isolation tests</li>
+            <li class="y">Port test passed: Proxmox can't be reached when the cable is in a port outside the Homelab VLAN</li>
+            <li class="w">Outbound isolation tests: lab can't reach the main network, lab still has internet</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Zone-based firewall</span><span class="skill-tag">Stateful policies</span><span class="skill-tag">Access vs trunk ports</span><span class="skill-tag">VLAN hopping</span><span class="skill-tag">Layered troubleshooting</span><span class="skill-tag">netsh</span></div>
           <div class="writeup">Writeup: Part 2, "Walling Off the Lab". In draft.</div>
