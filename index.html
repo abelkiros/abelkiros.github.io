@@ -1330,7 +1330,7 @@ footer .container {
           <span class="phase-num">/05</span>
           <span class="phase-sum">
             <span class="phase-top"><h3 class="phase-name">Active Directory and a Windows domain</h3><span class="status prog">In progress</span></span>
-            <span class="phase-goal">A domain controller and a joined client, so there is a realistic Windows environment to defend.</span>
+            <span class="phase-goal">A domain controller and a joined client, organized like a small company and set up to produce the logs the SIEM will need.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
         </summary>
@@ -1339,10 +1339,15 @@ footer .container {
             <li class="y">Windows Server VM running Active Directory</li>
             <li class="y">Windows client VM</li>
             <li>Client joined to the domain</li>
-            <li>Users, groups, and Group Policy</li>
-            <li>Bulk user creation with PowerShell</li>
+            <li>Organizational units by department, with separate ones for admins, servers, and workstations</li>
+            <li>Role-based groups, and an admin account kept separate from the daily account</li>
+            <li>Group Policy: password and lockout policy, screen lock, no local admin for standard users</li>
+            <li>Logging turned on for the SIEM: audit policy, PowerShell logging, command-line logging</li>
+            <li>A few intentionally weak accounts for the attack phase, labelled lab-only</li>
+            <li>Python script: bulk user creation from a CSV file</li>
+            <li>Python script: read-only audit report of stale accounts, non-expiring passwords, and admin group members</li>
           </ul>
-          <div class="skill-tags"><span class="skill-tag">Active Directory</span><span class="skill-tag">DNS</span><span class="skill-tag">Group Policy</span><span class="skill-tag">Windows Server</span><span class="skill-tag">PowerShell</span></div>
+          <div class="skill-tags"><span class="skill-tag">Active Directory</span><span class="skill-tag">DNS</span><span class="skill-tag">Group Policy</span><span class="skill-tag">Windows Server</span><span class="skill-tag">Audit policy</span><span class="skill-tag">Python</span></div>
         </div>
       </details>
 
