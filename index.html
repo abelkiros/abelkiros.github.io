@@ -1213,11 +1213,11 @@ footer .container {
     <h2 class="lab-title">Home SOC <em>Lab.</em></h2>
     <p class="lab-intro">A security lab I'm building at home from the network up. Each phase builds on the last in the same environment, and I write up what I built, what broke, and what it taught me. It runs on open source software first (Proxmox, Wazuh, Kali) to keep costs low and so anyone can follow along.</p>
     <div class="strip" aria-label="Phase progress">
-      <a class="done" href="#p1" title="Phase 1: done"></a><a class="done" href="#p2" title="Phase 2: done"></a><a class="prog" href="#p3" title="Phase 3: in progress"></a><a class="done" href="#p4" title="Phase 4: done"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
+      <a class="done" href="#p1" title="Phase 1: done"></a><a class="done" href="#p2" title="Phase 2: done"></a><a class="done" href="#p3" title="Phase 3: done"></a><a class="done" href="#p4" title="Phase 4: done"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
     </div>
     <div class="tally">
-      <span><span class="dot done"></span>3 done</span>
-      <span><span class="dot prog"></span>2 in progress</span>
+      <span><span class="dot done"></span>4 done</span>
+      <span><span class="dot prog"></span>1 in progress</span>
       <span><span class="dot plan"></span>3 planned</span>
     </div>
     <div class="lab-updated">Started June 2026 · Last updated December 2026</div>
@@ -1283,12 +1283,12 @@ footer .container {
         </div>
       </details>
 
-      <details class="phase prog" id="p3">
+      <details class="phase done" id="p3">
         <summary>
           <span class="phase-num">/03</span>
           <span class="phase-sum">
-            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></span>
-            <span class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</span>
+            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status done">Done</span></span>
+            <span class="phase-goal">Give smart devices and visitors their own wifi networks, each tied to its own VLAN.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
         </summary>
@@ -1299,10 +1299,9 @@ footer .container {
             <li class="y">Access point port trunked for IoT and Guest only</li>
             <li class="y">PMF (802.11w) set to Optional, client isolation on Guest</li>
             <li class="y">Guest wifi tested: internet only, nothing else reachable</li>
-            <li class="w">mDNS so phones can still cast across VLANs</li>
             <li class="y">Smart devices moved onto the IoT network</li>
           </ul>
-          <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">mDNS</span><span class="skill-tag">Least privilege</span></div>
+          <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">Least privilege</span></div>
         </div>
       </details>
 
