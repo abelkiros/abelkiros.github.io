@@ -1213,11 +1213,11 @@ footer .container {
     <h2 class="lab-title">Home SOC <em>Lab.</em></h2>
     <p class="lab-intro">A security lab I'm building at home from the network up. Each phase builds on the last in the same environment, and I write up what I built, what broke, and what it taught me. It runs on open source software first (Proxmox, Wazuh, Kali) to keep costs low and so anyone can follow along.</p>
     <div class="strip" aria-label="Phase progress">
-      <a class="done" href="#p1" title="Phase 1: done"></a><a class="prog" href="#p2" title="Phase 2: in progress"></a><a class="prog" href="#p3" title="Phase 3: in progress"></a><a class="prog" href="#p4" title="Phase 4: in progress"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
+      <a class="done" href="#p1" title="Phase 1: done"></a><a class="done" href="#p2" title="Phase 2: done"></a><a class="done" href="#p3" title="Phase 3: done"></a><a class="done" href="#p4" title="Phase 4: done"></a><a class="prog" href="#p5" title="Phase 5: in progress"></a><a href="#p6" title="Phase 6: planned"></a><a href="#p7" title="Phase 7: planned"></a><a href="#p8" title="Phase 8: planned"></a>
     </div>
     <div class="tally">
-      <span><span class="dot done"></span>1 done</span>
-      <span><span class="dot prog"></span>4 in progress</span>
+      <span><span class="dot done"></span>4 done</span>
+      <span><span class="dot prog"></span>1 in progress</span>
       <span><span class="dot plan"></span>3 planned</span>
     </div>
     <div class="lab-updated">Started June 2026 · Last updated December 2026</div>
@@ -1260,11 +1260,11 @@ footer .container {
         </div>
       </details>
 
-      <details class="phase prog" id="p2">
+      <details class="phase done" id="p2">
         <summary>
           <span class="phase-num">/02</span>
           <span class="phase-sum">
-            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status prog">In progress</span></span>
+            <span class="phase-top"><h3 class="phase-name">Walling off the lab</h3><span class="status done">Done</span></span>
             <span class="phase-goal">Put the lab machine on its own VLAN and make sure nothing in the lab can start a connection to the rest of the house.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
@@ -1275,19 +1275,20 @@ footer .container {
             <li class="y">Dedicated Homelab firewall zone</li>
             <li class="y">One-way policy: my PC can reach the lab, the lab can't reach back</li>
             <li class="y">First connectivity test passed, after tracing a failure to Windows Firewall on the lab host</li>
-            <li class="w">Remaining isolation tests</li>
+            <li class="y">Port test passed: Proxmox can't be reached when the cable is in a port outside the Homelab VLAN</li>
+            <li class="y">Isolation tests passed: a ping from the lab to the main network fails, and the lab still reaches the internet</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Zone-based firewall</span><span class="skill-tag">Stateful policies</span><span class="skill-tag">Access vs trunk ports</span><span class="skill-tag">VLAN hopping</span><span class="skill-tag">Layered troubleshooting</span><span class="skill-tag">netsh</span></div>
           <div class="writeup">Writeup: Part 2, "Walling Off the Lab". In draft.</div>
         </div>
       </details>
 
-      <details class="phase prog" id="p3">
+      <details class="phase done" id="p3">
         <summary>
           <span class="phase-num">/03</span>
           <span class="phase-sum">
-            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status prog">In progress</span></span>
-            <span class="phase-goal">Give smart devices and visitors their own wifi networks tied to their own VLANs, without breaking casting.</span>
+            <span class="phase-top"><h3 class="phase-name">Isolating IoT and guest wifi</h3><span class="status done">Done</span></span>
+            <span class="phase-goal">Give smart devices and visitors their own wifi networks, each tied to its own VLAN.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
         </summary>
@@ -1297,19 +1298,18 @@ footer .container {
             <li class="y">Three wifi networks, each tied to its own VLAN</li>
             <li class="y">Access point port trunked for IoT and Guest only</li>
             <li class="y">PMF (802.11w) set to Optional, client isolation on Guest</li>
-            <li class="w">Guest wifi test</li>
-            <li class="w">mDNS so phones can still cast across VLANs</li>
-            <li class="w">Moving devices onto the IoT network</li>
+            <li class="y">Guest wifi tested: internet only, nothing else reachable</li>
+            <li class="y">Smart devices moved onto the IoT network</li>
           </ul>
-          <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">mDNS</span><span class="skill-tag">Least privilege</span></div>
+          <div class="skill-tags"><span class="skill-tag">SSID-to-VLAN mapping</span><span class="skill-tag">PMF / 802.11w</span><span class="skill-tag">WPA2 vs WPA3</span><span class="skill-tag">Client isolation</span><span class="skill-tag">Least privilege</span></div>
         </div>
       </details>
 
-      <details class="phase prog" id="p4">
+      <details class="phase done" id="p4">
         <summary>
           <span class="phase-num">/04</span>
           <span class="phase-sum">
-            <span class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status prog">In progress</span></span>
+            <span class="phase-top"><h3 class="phase-name">Standing up the hypervisor</h3><span class="status done">Done</span></span>
             <span class="phase-goal">Run the whole lab as virtual machines on one small PC, on the Homelab VLAN.</span>
           </span>
           <span class="phase-toggle" aria-hidden="true"></span>
@@ -1319,8 +1319,7 @@ footer .container {
             <li class="y">Proxmox installed on the HP EliteDesk 800 G5 Mini</li>
             <li class="y">Host IP reserved on the home network</li>
             <li class="y">RAM upgraded from 16GB to 32GB</li>
-            <li>Second 250GB NVMe installed internally for VM storage</li>
-            <li>VM backups to a 1TB USB SSD, in place of a NAS</li>
+            <li class="y">VM backups running to a 1TB USB SSD, in place of a NAS</li>
           </ul>
           <div class="skill-tags"><span class="skill-tag">Proxmox</span><span class="skill-tag">Type 1 hypervisor</span><span class="skill-tag">VM provisioning</span><span class="skill-tag">Storage planning</span><span class="skill-tag">Building to a budget</span></div>
         </div>
@@ -1478,7 +1477,6 @@ footer .container {
         <div class="panel-label">Compute and storage</div>
         <dl class="gear">
           <div><dt>HP EliteDesk 800 G5 Mini</dt><dd>Lab host running Proxmox · 32GB RAM · 250GB NVMe</dd></div>
-          <div><dt>250GB NVMe, second drive</dt><dd>Going in the spare M.2 slot for VM storage</dd></div>
           <div><dt>1TB SSD over USB 3.0</dt><dd>Backups and file storage, in place of a NAS</dd></div>
           <div><dt>2-GPU box from my old mining rig</dt><dd>32GB RAM · Intel Celeron · not assigned yet</dd></div>
         </dl>
