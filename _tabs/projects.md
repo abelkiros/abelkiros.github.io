@@ -22,6 +22,12 @@ Building a segmented home infrastructure for systems administration and security
 
 [Read the build journal](/posts/building-my-home-soc/) for the network design, isolation tests and hardware changes.
 
+## TrueNAS storage · In progress
+
+I installed TrueNAS on Proxmox with 8 GB of RAM and attached a 1 TB external drive. The web interface is working. A duplicate disk serial-number error is blocking ZFS pool creation.
+
+[Read the deployment and troubleshooting notes](/posts/truenas-on-proxmox/)
+
 ## Windows domain · In progress
 
 The Windows Server VM is running Active Directory, and the Windows client VM is ready. Next I'll join the client to the domain, organize departments, servers, admins and workstations into organizational units, and separate daily accounts from administrative ones.
