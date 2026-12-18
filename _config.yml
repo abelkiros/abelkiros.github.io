@@ -18,7 +18,6 @@ social:
     - https://medium.com/@abelkiros
     - https://x.com/abellcodes
 theme_mode:
-paginate: 10
 collections:
   tabs:
     output: true
@@ -29,6 +28,7 @@ defaults:
       type: posts
     values:
       layout: post
+      permalink: /posts/:title/
       toc: true
   - scope:
       path: ''
@@ -45,3 +45,12 @@ jekyll-archives:
   permalinks:
     category: /categories/:name/
     tag: /tags/:name/
+
+plugins:
+  - jekyll-archives
+  - jekyll-include-cache
+  - jekyll-seo-tag
+  - jekyll-sitemap
+toc: true
+avatar: /assets/ak.svg
+exclude: [legacy, README.md, LICENSE.txt, Gemfile, Gemfile.lock, vendor]

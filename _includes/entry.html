@@ -1,0 +1,6 @@
+{% assign level = 2 %}{% if page.layout == "home" %}{% assign level = 3 %}{% endif %}
+<section class="entry">
+  <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+  <h{{ level }}><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h{{ level }}>
+  <p>{% include post-summary.html %}</p>
+</section>
