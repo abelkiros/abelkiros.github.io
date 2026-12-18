@@ -14,7 +14,13 @@ order: 3
 - LPI Linux Essentials
 - Google IT Support Professional Certificate
 - Google Cybersecurity Professional Certificate
+- Scientific Computing — Brookhaven National Laboratory
 
-## Continuous development
+## In progress
 
-Building practical skills through university coursework, technical labs and ongoing certification study.
+I'm studying for CompTIA CySA+. CompTIA Project+ and Data+ are also in progress.
+
+## Planned
+
+- CompTIA PenTest+
+- Microsoft Azure Fundamentals (AZ-900)

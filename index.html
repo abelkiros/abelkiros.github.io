@@ -1,3 +1,15 @@
 ---
 layout: home
 ---
+<article class="content welcome">
+  <p class="kicker">Systems engineering · Infrastructure · Security</p>
+  <h1>Always learning. Always building.</h1>
+  <p class="mission">{{ site.description }}</p>
+  <p>I'm Abel Kiros. I work in healthcare IT in Rochester, New York, and study cybersecurity at Western Governors University.</p>
+  <p><a href="/projects/">Projects and Homelab</a> · <a href="/experience/">Experience</a> · <a href="/about/">About me</a></p>
+  <h2>From the technical journal</h2>
+  {% for post in site.posts limit:3 %}
+    {% include entry.html %}
+  {% endfor %}
+  <a href="/journal/">Browse the journal</a>
+</article>

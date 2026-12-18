@@ -1,6 +1,7 @@
 - type: github
   icon: 'fab fa-github'
-- type: twitter
+- type: X
+  url: https://x.com/abellcodes
   icon: 'fa-brands fa-x-twitter'
 - type: linkedin
   icon: 'fab fa-linkedin'
