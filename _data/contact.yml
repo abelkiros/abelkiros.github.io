@@ -1,0 +1,10 @@
+- type: github
+  icon: 'fab fa-github'
+- type: twitter
+  icon: 'fa-brands fa-x-twitter'
+- type: linkedin
+  icon: 'fab fa-linkedin'
+  url: 'https://www.linkedin.com/in/abelkiros/'
+- type: medium
+  icon: 'fab fa-medium'
+  url: 'https://medium.com/@abelkiros'
