@@ -5,6 +5,21 @@ icon: fas fa-server
 order: 1
 ---
 
+## Home SOC Lab
+
+Building a segmented home infrastructure for systems administration and security practice.
+
+| Phase | Status |
+| --- | --- |
+| Network foundation | Complete |
+| Lab isolation and firewall policies | Complete |
+| IoT and guest Wi-Fi isolation | Complete |
+| Proxmox hypervisor | Complete |
+| Active Directory | In progress |
+| Wazuh SIEM | Planned |
+| Attack simulation and detection | Planned |
+| Vulnerability management | Planned |
+
 ## Technical projects
 
 - [Azure Sentinel SIEM honeypot](https://medium.com/@abelkiros/sentinel-siem-honeypot-lab-w-microsoft-azure-62ddbf96a06e)
