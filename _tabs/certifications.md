@@ -3,6 +3,7 @@ layout: page
 title: Certifications
 icon: fas fa-certificate
 order: 3
+description: "Abel Kiros's IT and security certifications: earned, in progress and planned."
 ---
 
 ## Earned credentials

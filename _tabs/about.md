@@ -3,6 +3,7 @@ layout: page
 title: About
 icon: fas fa-user
 order: 9
+description: "About Abel Kiros, an IT support technician in Rochester, New York, studying cybersecurity at Western Governors University."
 ---
 
 ## Always learning. Always building.

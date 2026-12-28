@@ -3,6 +3,7 @@ layout: page
 title: Projects and Homelab
 icon: fas fa-server
 order: 1
+description: "Abel Kiros's Home SOC Lab roadmap, current homelab builds and earlier security projects."
 ---
 
 ## Home SOC Lab

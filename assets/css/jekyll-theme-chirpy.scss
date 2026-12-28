@@ -43,6 +43,12 @@ html:root, html:root[data-bs-theme] {
 .entry h2, .entry h3 { margin: .3rem 0; font-size: 1.45rem; }
 .entry p { margin-bottom: 0; }
 :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
+/* Let table text wrap on phones so the last column isn't cut off. */
+@media (max-width: 576px) {
+  .content .table-wrapper > table {
+    thead th, tbody tr td { padding: .4rem .6rem; font-size: .95rem; white-space: normal; overflow-wrap: normal; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

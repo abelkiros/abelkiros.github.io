@@ -3,6 +3,7 @@ layout: page
 title: Experience
 icon: fas fa-briefcase
 order: 2
+description: "Abel Kiros's work in healthcare IT and help desk support, with education and technical skills."
 ---
 
 ## University of Rochester Medical Center

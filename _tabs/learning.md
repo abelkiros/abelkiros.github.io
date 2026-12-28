@@ -3,6 +3,7 @@ layout: page
 title: Continuous Learning
 icon: fas fa-book-open
 order: 4
+description: "The podcasts, topics and open source tools Abel Kiros is learning from."
 ---
 
 ## Podcasts
