@@ -22,7 +22,7 @@ flowchart TD
   S --> V[Guest]
 ```
 
-*Logical VLANs. The lines show network membership, not permission to connect between segments.*
+_Logical VLANs. The lines show network membership, not permission to connect between segments._
 
 ## Testing the boundary
 

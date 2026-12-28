@@ -12,17 +12,17 @@ The site covers my experience, certifications, projects, and the personal journe
 
 ## Where things are
 
-| Path | What it holds |
-| --- | --- |
-| `index.html` | Home page |
-| `_tabs/` | Sidebar pages: journal, projects, experience, certifications, learning, about |
-| `_posts/` | Journal posts, named `YYYY-MM-DD-title.md` |
-| `_config.yml` | Site name, tagline, social links and page addresses |
-| `_data/` | Sidebar icons and labels |
-| `_includes/`, `_layouts/` | Changes to the theme's own templates |
-| `assets/` | Logo, icons and the site's styles |
-| `about.html` | Redirect from the old site's About page |
-| `legacy/` | The previous single-page site, kept for reference and not published |
+| Path                      | What it holds                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `index.html`              | Home page                                                                     |
+| `_tabs/`                  | Sidebar pages: journal, projects, experience, certifications, learning, about |
+| `_posts/`                 | Journal posts, named `YYYY-MM-DD-title.md`                                    |
+| `_config.yml`             | Site name, tagline, social links and page addresses                           |
+| `_data/`                  | Sidebar icons and labels                                                      |
+| `_includes/`, `_layouts/` | Changes to the theme's own templates                                          |
+| `assets/`                 | Logo, icons and the site's styles                                             |
+| `about.html`              | Redirect from the old site's About page                                       |
+| `legacy/`                 | The previous single-page site, kept for reference and not published           |
 
 ## Making a change
 

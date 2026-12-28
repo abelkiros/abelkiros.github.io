@@ -14,13 +14,13 @@ I want a central place for files and backups in my [Proxmox lab](/posts/building
 
 ## What I deployed
 
-| Component | Configuration |
-| --- | --- |
-| Hypervisor | Proxmox VE |
-| Guest | TrueNAS, installed with web access configured |
-| Memory | 8 GB |
-| Boot disk | 32 GB |
-| Data disk | 1 TB WD My Passport, external USB drive |
+| Component  | Configuration                                 |
+| ---------- | --------------------------------------------- |
+| Hypervisor | Proxmox VE                                    |
+| Guest      | TrueNAS, installed with web access configured |
+| Memory     | 8 GB                                          |
+| Boot disk  | 32 GB                                         |
+| Data disk  | 1 TB WD My Passport, external USB drive       |
 
 The 8 GB allocation is one reason I wanted to [work out a memory budget](/posts/homelab-vm-capacity/). This VM alone takes two of the 4 GB slots in that estimate.
 
@@ -57,11 +57,11 @@ My working hypothesis is that the VM is presenting both disks without distinct s
 I selected **Stripe** for the test because I have one data drive. The 32 GB boot disk doesn't count as a second copy of my data. If the external drive fails, this layout has no redundancy.
 
 | Layout I'm studying | Disk failures tolerated |
-| --- | --- |
-| Single-disk stripe | None |
-| Two-disk mirror | One |
-| RAIDZ1 | One per vdev |
-| RAIDZ2 | Two per vdev |
+| ------------------- | ----------------------- |
+| Single-disk stripe  | None                    |
+| Two-disk mirror     | One                     |
+| RAIDZ1              | One per vdev            |
+| RAIDZ2              | Two per vdev            |
 
 Only the single-drive layout is part of this attempt. The others are options I want to explore as the lab grows.
 

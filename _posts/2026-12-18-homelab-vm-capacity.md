@@ -19,9 +19,13 @@ That leaves 24 GB for guests. Dividing by 4 gives me **six VM allocations**. If 
 <figure aria-labelledby="capacity-caption">
   <figcaption id="capacity-caption">Estimated VM slots at 4 GB each</figcaption>
   <div class="mt-3"><strong>32 GB</strong> · 6 VMs</div>
-  <div aria-hidden="true" class="rounded overflow-hidden" style="background:var(--sidebar-hover-bg)"><div style="background:var(--accent);width:42.857%;height:1rem"></div></div>
+  <div aria-hidden="true" class="rounded overflow-hidden" style="background:var(--sidebar-hover-bg)">
+    <div style="background:var(--accent);width:42.857%;height:1rem"></div>
+  </div>
   <div class="mt-3"><strong>64 GB</strong> · 14 VMs</div>
-  <div aria-hidden="true" class="rounded overflow-hidden" style="background:var(--sidebar-hover-bg)"><div style="background:var(--accent);width:100%;height:1rem"></div></div>
+  <div aria-hidden="true" class="rounded overflow-hidden" style="background:var(--sidebar-hover-bg)">
+    <div style="background:var(--accent);width:100%;height:1rem"></div>
+  </div>
 </figure>
 
 The extra 32 GB buys eight more slots in this model because I'm only reserving 8 GB once per host.
@@ -29,11 +33,11 @@ The extra 32 GB buys eight more slots in this model because I'm only reserving 8
 ## Would an i7 or DDR5 change the count?
 
 | Example configuration | RAM available to guests | 4 GB slots |
-| --- | ---: | ---: |
-| Core i5, 32 GB DDR4 | 24 GB | 6 |
-| Core i7, 32 GB DDR4 | 24 GB | 6 |
-| Core i7, 32 GB DDR5 | 24 GB | 6 |
-| Core i5, 64 GB DDR4 | 56 GB | 14 |
+| --------------------- | ----------------------: | ---------: |
+| Core i5, 32 GB DDR4   |                   24 GB |          6 |
+| Core i7, 32 GB DDR4   |                   24 GB |          6 |
+| Core i7, 32 GB DDR5   |                   24 GB |          6 |
+| Core i5, 64 GB DDR4   |                   56 GB |         14 |
 
 These are hypothetical systems. The table counts memory allocations only. It can't tell me how responsive six busy VMs would feel.
 

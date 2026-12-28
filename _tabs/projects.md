@@ -10,16 +10,16 @@ description: "Abel Kiros's Home SOC Lab roadmap, current homelab builds and earl
 
 Building a segmented home infrastructure for systems administration and security practice.
 
-| Phase | Status |
-| --- | --- |
-| Network foundation | Complete |
-| Lab isolation and firewall policies | Complete |
-| IoT and guest Wi-Fi isolation | Complete |
-| Proxmox hypervisor | Complete |
-| Active Directory | In progress |
-| Wazuh SIEM | Planned |
-| Attack simulation and detection | Planned |
-| Vulnerability management | Planned |
+| Phase                               | Status      |
+| ----------------------------------- | ----------- |
+| Network foundation                  | Complete    |
+| Lab isolation and firewall policies | Complete    |
+| IoT and guest Wi-Fi isolation       | Complete    |
+| Proxmox hypervisor                  | Complete    |
+| Active Directory                    | In progress |
+| Wazuh SIEM                          | Planned     |
+| Attack simulation and detection     | Planned     |
+| Vulnerability management            | Planned     |
 
 [Read the build journal](/posts/building-my-home-soc/) for the network design, isolation tests and hardware changes.
 
