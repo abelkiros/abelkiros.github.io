@@ -73,3 +73,5 @@ Only the single-drive layout is part of this attempt. The others are options I w
 4. Test a restore and document the final storage architecture.
 
 I'll consider the backup portion complete once I can recover a file and verify its contents.
+
+**Update (Dec 30, 2026):** I fixed it. See [Part 2](/posts/truenas-on-proxmox-fixed/).
