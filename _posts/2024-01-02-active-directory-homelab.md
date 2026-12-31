@@ -48,11 +48,17 @@ Without AD, each PC keeps its own local accounts. With AD, one account like `jsm
 
 For example, a client in `ad.example.test` looks up `_ldap._tcp.dc._msdcs.ad.example.test`, and the domain's DNS server answers with the name of a domain controller. A public DNS server doesn't know about my private domain, which is why clients need to use the domain's own DNS.
 
+![DNS sequence: the domain controller publishes SRV records, the client queries DNS for the SRV record, receives the domain controller name and port, looks up its IP address, and contacts it over LDAP](/assets/img/posts/active-directory-homelab/11-dns-srv-lookup.png)
+*The client uses DNS to find the domain controller before contacting it over LDAP.*
+
 ### DHCP
 
 **DHCP** automatically gives devices their network settings. A **scope** is the pool of addresses it can hand out.
 
 For example, in `10.10.10.0/24`, the server could keep a fixed address while DHCP hands `10.10.10.100` through `10.10.10.200` to clients. DHCP can also send the **default gateway** (where traffic for other networks goes) and the **DNS server**.
+
+![DHCP DORA sequence between the client and domain controller: broadcast Discover, Offer, Request, and Acknowledge](/assets/img/posts/active-directory-homelab/12-dhcp-dora.png)
+*DORA gives the new client an address and the network settings it needs.*
 
 ### OUs, users and groups
 
@@ -73,6 +79,9 @@ I don't have any custom GPOs documented from this lab. They're planned for my ne
 **Routing and Remote Access Service (RRAS)** is the Windows Server remote access service I used for routing and **NAT** (network address translation). NAT rewrites a private source address as the address of an outside interface. **PAT** (port address translation) lets many internal devices share one outside address by tracking different port numbers.
 
 Example: a client sends a packet from `10.10.10.100`, port `51500`. The DC changes the source to its own outside address and a new port, and remembers the mapping. When the reply returns, the DC uses that mapping to send it back to the client.
+
+![NAT and PAT diagram: the domain controller translates the client source from 10.10.10.100 port 51500 to its outside address and a new port, stores the mapping, and restores the destination when the reply returns](/assets/img/posts/active-directory-homelab/13-nat-pat.png)
+*The domain controller remembers the mapping so the reply gets back to the right client.*
 
 ## Lab topology
 
