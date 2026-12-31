@@ -16,7 +16,7 @@ In [Part 1](/posts/active-directory-homelab/), I built a Windows Server 2019 dom
 > - **Part 2:** Creating Users with PowerShell and Joining a Client (you are here)
 {: .prompt-info }
 
-> **TL;DR**
+> **Summary**
 >
 > - **Provisioning:** a PowerShell script read a text file of names and created 1,000 users in the `_USERS` OU.
 > - **Client:** the Windows 10 client sat only on the internal network and got its address from DHCP.

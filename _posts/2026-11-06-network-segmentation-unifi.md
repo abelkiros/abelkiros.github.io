@@ -20,7 +20,7 @@ This is **Phase 1, section 1** of my homelab, and Part 2 of this series. The bas
 > - **Part 3:** [Network Segmentation Under the Hood](/posts/network-segmentation-under-the-hood/)
 {: .prompt-info }
 
-> **TL;DR**
+> **Summary**
 >
 > - **The problem:** my old network was flat. A hacked smart plug or a vulnerable lab VM could reach my laptop directly.
 > - **What I built:** four VLANs (Main, IoT, Homelab, Guest) on a UniFi Cloud Gateway Ultra, a Switch Ultra 60W and a U6+ access point, with firewall zones that only allow one-way access from Main.
