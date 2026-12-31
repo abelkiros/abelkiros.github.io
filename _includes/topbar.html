@@ -37,27 +37,6 @@
         <i class="fas fa-search fa-fw"></i>
       </button>
 
-      {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-        <button
-          type="button"
-          class="btn btn-link"
-          aria-label="Switch Mode"
-          id="mode-toggle"
-        >
-          <i class="fa-regular fa-moon" aria-hidden="true"></i>
-          <i class="fa-regular fa-sun" aria-hidden="true"></i>
-        </button>
-        <script>
-          (() => {
-            const button = document.getElementById('mode-toggle');
-            if (!button || !window.Theme || !Theme.isToggleable) return;
-            button.addEventListener('click', () => {
-              Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
-            });
-          })();
-        </script>
-      {% endunless %}
-
       <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
         {{- site.data.locales[include.lang].search.cancel -}}
       </button>
