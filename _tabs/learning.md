@@ -13,7 +13,7 @@ order: 4
 
 ## What I'm learning
 
-Finishing my degree comes first. I use the [technical journal](/journal/) to record what I tried, how I checked it and what I still need to understand.
+Finishing my degree comes first. I use the [Homelab Journey](/journal/) to record what I tried, how I checked it and what I still need to understand.
 
 - **Linux and systems administration** — How do permissions, services and logs explain what a machine is doing?
 - **Networking and cybersecurity** — How can I tell whether a connection failed at the gateway or on the host? [My first lab example](/posts/building-my-home-soc/).
