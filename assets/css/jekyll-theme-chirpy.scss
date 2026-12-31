@@ -43,12 +43,7 @@ html:root, html:root[data-bs-theme] {
 .entry h2, .entry h3 { margin: .3rem 0; font-size: 1.45rem; }
 .entry p { margin-bottom: 0; }
 #topbar .topbar-tools { gap: 0.15rem; margin-left: auto; }
-#topbar #mode-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-@media (max-width: 991.98px) {
+@media (max-width: 849.98px) {
   #topbar #search-trigger,
   #topbar #sidebar-trigger {
     display: inline-flex;
@@ -56,17 +51,17 @@ html:root, html:root[data-bs-theme] {
     justify-content: center;
   }
 }
-@media (min-width: 992px) {
+@media (min-width: 850px) {
   #topbar {
     display: grid !important;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr minmax(12rem, 45%) 1fr;
     align-items: center;
   }
   #topbar #search {
     grid-column: 2;
     justify-self: center;
     width: 100%;
-    max-width: 200px;
+    max-width: 36rem;
     margin: 0;
   }
   #topbar .topbar-tools {
@@ -75,24 +70,17 @@ html:root, html:root[data-bs-theme] {
     margin-left: 0;
   }
 }
-#topbar #mode-toggle {
-  width: 2rem;
-  height: 2rem;
+#sidebar .sidebar-bottom #mode-toggle {
   padding: 0;
-  color: #999999;
-  text-decoration: none;
+  border: 0;
+  appearance: none;
 }
-#topbar #mode-toggle i { color: inherit; }
-#topbar #mode-toggle > i { display: none; }
-:root[data-bs-theme='light'] #topbar #mode-toggle > .fa-moon,
-:root[data-bs-theme='dark'] #topbar #mode-toggle > .fa-sun {
+#sidebar .sidebar-bottom #mode-toggle > i { display: none; }
+:root[data-bs-theme='light'] #sidebar .sidebar-bottom #mode-toggle > .fa-moon,
+:root[data-bs-theme='dark'] #sidebar .sidebar-bottom #mode-toggle > .fa-sun {
   display: block;
 }
-#topbar #mode-toggle:hover,
-#topbar #mode-toggle:hover i {
-  color: var(--accent);
-}
-@media (max-width: 991.98px) {
+@media (max-width: 849.98px) {
   #topbar { flex-wrap: nowrap; }
   #topbar-title {
     width: auto;
@@ -103,8 +91,7 @@ html:root, html:root[data-bs-theme] {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  #topbar #search.d-flex { flex: 1 1 auto; min-width: 0; margin-left: 0; }
-  #topbar #search.d-flex ~ .topbar-tools #mode-toggle { display: none; }
+  #topbar #search.d-flex { flex: 1 1 auto; min-width: 0; margin-left: 0; max-width: none; }
 }
 :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
