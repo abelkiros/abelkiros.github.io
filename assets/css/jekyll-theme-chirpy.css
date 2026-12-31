@@ -5798,38 +5798,21 @@ header h1 + .post-meta {
 }
 
 html:root, html:root[data-bs-theme=light] {
-  --accent: #8a6a00;
-  --accent-hover: #6e5500;
-  --accent-fill: #e5b300;
-  --accent-fill-text: #111111;
-  --sidebar-hover-bg: rgba(229, 179, 0, 0.22);
-  --tag-hover: rgba(229, 179, 0, 0.22);
-  --toc-highlight: #8a6a00;
+  --accent: #08674e;
+  --sidebar-hover-bg: #dcefe7;
   --text-muted-color: #555f60;
-  --avatar-border-color: #e5b300;
-}
-
-html:root[data-bs-theme=light] {
-  --btn-share-hover-color: #8a6a00;
 }
 
 html:root[data-bs-theme=dark] {
-  --accent: #e5b300;
-  --accent-hover: #f2c230;
-  --accent-fill: #e5b300;
-  --accent-fill-text: #111111;
-  --sidebar-hover-bg: rgba(229, 179, 0, 0.12);
-  --tag-hover: rgba(229, 179, 0, 0.12);
-  --toc-highlight: #e5b300;
+  --accent: #75d6b2;
+  --sidebar-hover-bg: #193c33;
   --text-muted-color: #afbaba;
-  --avatar-border-color: #e5b300;
 }
 
 html:root, html:root[data-bs-theme] {
   --link-color: var(--accent);
-  --sidebar-active-color: var(--accent-fill-text);
+  --sidebar-active-color: var(--accent);
   --link-underline-color: var(--accent);
-  --checkbox-checked-color: var(--accent);
 }
 
 #sidebar .profile-wrapper {
@@ -6001,77 +5984,6 @@ html:root, html:root[data-bs-theme] {
     display: none;
   }
 }
-#sidebar ul li.nav-item.active .nav-link,
-#sidebar ul li.nav-item.active .nav-link:hover {
-  color: var(--accent-fill-text);
-  background-color: var(--accent-fill);
-}
-
-#sidebar ul li.nav-item .nav-link:hover {
-  color: var(--accent);
-}
-
-#sidebar .site-title {
-  -webkit-user-select: text;
-  user-select: text;
-}
-
-#sidebar .site-title:hover,
-#sidebar .site-title:focus,
-#sidebar .site-title:focus-visible,
-#sidebar .site-title:active {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
-
-#sidebar #avatar:hover,
-#sidebar #avatar:focus-visible,
-#sidebar #avatar:active {
-  box-shadow: var(--accent) 0 0 0 2px;
-}
-
-::selection {
-  background: rgba(229, 179, 0, 0.25);
-  color: inherit;
-}
-
-::-moz-selection {
-  background: rgba(229, 179, 0, 0.25);
-  color: inherit;
-}
-
-#page-category a:hover,
-#page-tag a:hover,
-#access-lastmod a:hover,
-.post-tail-wrapper .license-wrapper > a:hover,
-.post-edit > a:hover,
-#search-results a:hover,
-footer a:hover,
-.post-meta a:not([class]):hover,
-.content a:not(.img-link):hover {
-  color: var(--accent-hover) !important;
-  border-bottom-color: var(--accent-hover);
-}
-
-.post-tag,
-.tag {
-  color: var(--accent);
-  border-color: var(--accent);
-  background-color: var(--sidebar-hover-bg);
-}
-
-.post-tag:hover,
-.post-tags .post-tag:hover,
-.tag:hover {
-  color: var(--accent-fill-text) !important;
-  background-color: var(--accent-fill);
-  border-color: var(--accent-fill);
-}
-
-#search-cancel {
-  color: var(--accent);
-}
-
 :focus-visible {
   outline: 3px solid var(--accent) !important;
   outline-offset: 2px;
