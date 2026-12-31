@@ -5960,60 +5960,21 @@ html:root, html:root[data-bs-theme] {
 }
 
 #topbar #mode-toggle i {
-  color: #999999;
+  color: inherit;
 }
 
 #topbar #mode-toggle > i {
   display: none;
 }
 
-:root[data-bs-theme=light][data-theme-persisted] #topbar #mode-toggle > i[data-theme-mode=light],
-:root[data-bs-theme=dark][data-theme-persisted] #topbar #mode-toggle > i[data-theme-mode=dark],
-:root:not([data-theme-persisted]) #topbar #mode-toggle > i[data-theme-mode=system] {
+:root[data-bs-theme=light] #topbar #mode-toggle > .fa-moon,
+:root[data-bs-theme=dark] #topbar #mode-toggle > .fa-sun {
   display: block;
 }
 
-#topbar #mode-toggle + .dropdown-menu {
-  background-color: var(--menu-bg);
-  border-color: var(--menu-border-color);
-  box-shadow: var(--menu-shadow-color) 0 1px 4px;
-  min-width: 9rem;
-}
-
-#topbar #mode-toggle + .dropdown-menu.show {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-#topbar #mode-toggle + .dropdown-menu .dropdown-item {
-  border-radius: 0.5rem;
-  color: var(--text-muted-color);
-  font-size: 90%;
-}
-
-#topbar #mode-toggle + .dropdown-menu .dropdown-item.active {
-  font-weight: 600;
-  color: var(--heading-color);
-}
-
-#topbar #mode-toggle + .dropdown-menu .dropdown-item.active::after {
-  content: "\f00c";
-  font: var(--fa-font-solid);
-  font-size: 0.75rem;
-  margin-left: auto;
-  padding-left: 1rem;
-}
-
-#topbar #mode-toggle + .dropdown-menu .dropdown-item:hover,
-#topbar #mode-toggle + .dropdown-menu .dropdown-item:active,
-#topbar #mode-toggle + .dropdown-menu .dropdown-item.active {
-  background-color: var(--sidebar-hover-bg);
-}
-
-#topbar #mode-toggle + .dropdown-menu .dropdown-item > i {
-  color: #999999;
-  margin-right: 0.5rem;
+#topbar #mode-toggle:hover,
+#topbar #mode-toggle:hover i {
+  color: var(--accent);
 }
 
 @media (max-width: 991.98px) {
@@ -6034,7 +5995,7 @@ html:root, html:root[data-bs-theme] {
     min-width: 0;
     margin-left: 0;
   }
-  #topbar #search.d-flex ~ .topbar-tools .btn-group {
+  #topbar #search.d-flex ~ .topbar-tools #mode-toggle {
     display: none;
   }
 }
