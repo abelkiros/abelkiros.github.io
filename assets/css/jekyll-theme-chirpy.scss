@@ -154,6 +154,12 @@ html:root, html:root[data-bs-theme] {
     grid-column: 2;
   }
 }
+/* At 1650px Chirpy adds 4.5rem right padding on main, which moves the article 24px left of the column box. */
+@media (min-width: 1650px) {
+  #topbar #search {
+    transform: translateX(-24px);
+  }
+}
 #sidebar .sidebar-bottom {
   gap: 0.8rem;
 }
