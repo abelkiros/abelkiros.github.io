@@ -41,6 +41,13 @@
   </nav>
 
   <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+      <button type="button" id="mode-toggle" aria-label="Switch Mode">
+        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+      </button>
+    {% endunless %}
+
     {% for entry in site.data.contact %}
       {%- assign url = null -%}
 
@@ -91,10 +98,6 @@
     {% endfor %}
 
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-      <button type="button" id="mode-toggle" aria-label="Switch Mode">
-        <i class="fa-regular fa-moon" aria-hidden="true"></i>
-        <i class="fa-regular fa-sun" aria-hidden="true"></i>
-      </button>
       <script>
         (() => {
           const button = document.getElementById('mode-toggle');

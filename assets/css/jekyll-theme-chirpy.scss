@@ -74,11 +74,15 @@ html:root, html:root[data-bs-theme] {
   padding: 0;
   border: 0;
   appearance: none;
+  margin-right: 0.8rem;
 }
-#sidebar .sidebar-bottom #mode-toggle > i { display: none; }
-:root[data-bs-theme='light'] #sidebar .sidebar-bottom #mode-toggle > .fa-moon,
-:root[data-bs-theme='dark'] #sidebar .sidebar-bottom #mode-toggle > .fa-sun {
-  display: block;
+@media (min-width: 1650px) {
+  #sidebar .sidebar-bottom #mode-toggle { margin-right: 1rem; }
+}
+#sidebar .sidebar-bottom #mode-toggle > i { display: none !important; }
+:root[data-bs-theme='light'] #sidebar .sidebar-bottom #mode-toggle > .fa-sun,
+:root[data-bs-theme='dark'] #sidebar .sidebar-bottom #mode-toggle > .fa-moon {
+  display: block !important;
 }
 @media (max-width: 849.98px) {
   #topbar { flex-wrap: nowrap; }
