@@ -42,7 +42,7 @@ I plan to use role-based groups and Group Policy for password and lockout rules,
 
 ## Earlier lab
 
-### Active Directory and PowerShell automation
+### [Active Directory and PowerShell automation](/posts/active-directory-homelab/)
 
 Configured a Domain Controller on a Windows Server 2019 VM, performed AD administration with PowerShell scripts to automate provisioning and deprovisioning of user accounts, and set up Remote Access Server (RAS) features for NAT/PAT alongside Windows DNS/DHCP services.
 
