@@ -18,6 +18,15 @@ Before I split my home network into separate VLANs, I had to really understand t
 > - **Part 3:** [Network Segmentation Under the Hood](/posts/network-segmentation-under-the-hood/)
 {: .prompt-info }
 
+> **Skills demonstrated in this homelab**
+>
+> - **IPv4 addressing:** explained private address ranges and planned a consistent address layout inside each /24.
+> - **Subnetting:** worked through a /24 example, from 256 total addresses to 254 usable host addresses.
+> - **VLANs:** compared a flat network with segmented networks and explained access ports, trunk ports, and 802.1Q tags.
+> - **Network fundamentals:** explained DHCP, DNS, and NAT using the jobs my UniFi gateway does for each VLAN.
+> - **OSI model and technical writing:** traced an IoT device's packet across three layers to show where my network would drop it.
+{: .prompt-tip }
+
 ## Key concepts
 
 - **Flat network.** One network where every device can reach every other device. If one gets compromised, nothing stops it reaching the rest.

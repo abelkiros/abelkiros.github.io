@@ -119,6 +119,18 @@ html:root, html:root[data-bs-theme] {
     justify-content: center;
   }
 }
+#topbar .btn-link,
+#topbar .btn-link:hover,
+#topbar .btn-link:focus,
+#topbar .btn-link:focus-visible {
+  text-decoration: none;
+}
+#topbar .btn-link i,
+#topbar .btn-link:hover i,
+#topbar .btn-link:focus i {
+  text-decoration: none;
+  border-bottom: 0;
+}
 @media (min-width: 850px) {
   #topbar {
     display: grid !important;

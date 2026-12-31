@@ -14,6 +14,23 @@ Disks have duplicate serial numbers: None (sda, sdb)
 
 My working hypothesis was that the VM was presenting both disks without distinct serial numbers. Today I confirmed it, fixed it, and went all the way from an empty drive to a working network share.
 
+> **Summary**
+>
+> - **The problem:** neither disk in my TrueNAS VM had a serial number, so TrueNAS couldn't create a ZFS pool.
+> - **The fix:** I assigned a unique serial to each disk in Proxmox.
+> - **The result:** a ZFS pool and an SMB share for a user with no admin, shell, or SSH access.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Root cause analysis:** traced a ZFS error to Proxmox presenting both virtual disks without serial numbers.
+> - **Proxmox administration:** checked the VM configuration, copied the existing boot disk settings, and assigned unique serials.
+> - **ZFS storage:** created a single-disk pool and a dataset for backups.
+> - **SMB file sharing:** shared the dataset, set SMB to start automatically, and connected from Windows.
+> - **Least privilege:** created a share-only user and confirmed it couldn't log in to the TrueNAS admin UI.
+> - **Authentication troubleshooting:** used the Windows login prompt to separate network problems from account problems.
+{: .prompt-tip }
+
 ## The setup
 
 - **Host:** Proxmox VE node `<proxmox-node>`
@@ -120,7 +137,7 @@ Rather than connecting with the admin account, I created a dedicated user under 
 
 | Setting | Value |
 |---|---|
-| Username | `abel` |
+| Username | `shareuser` |
 | SMB Access | ✅ Enabled |
 | TrueNAS Access (web UI admin) | ❌ Disabled |
 | Shell Access | ❌ Disabled |
@@ -128,7 +145,7 @@ Rather than connecting with the admin account, I created a dedicated user under 
 | Password | Generated and stored in my password manager |
 
 ![TrueNAS Add User form with only SMB Access checked](/assets/img/posts/truenas-on-proxmox-fixed/truenas-add-user-least-privilege.png)
-_The abel user: SMB Access only. No web UI, shell, or SSH._
+_The shareuser account: SMB Access only. No web UI, shell, or SSH._
 
 > **Key concept: least privilege.** Every account should have exactly the access it needs and nothing more. This user exists to read and write files over SMB, so that's the only thing it can do. If its password ever leaks, an attacker gets a file share, not a shell on my NAS or control of the admin UI. It's the same principle I'd apply to service accounts in a production environment, and the kind of thing a threat hunter checks first after a compromise: what could this account actually reach?
 
@@ -147,10 +164,10 @@ It didn't work on the first try, and the troubleshooting taught me more than the
    ![Windows network credentials prompt showing password error](/assets/img/posts/truenas-on-proxmox-fixed/windows-smb-password-error.png)
    _The prompt itself proved the network path worked. The account just didn't exist yet._
 
-2. **Windows sends the wrong account by default.** Windows can send the username as a user on the *local PC* instead of the server. Entering it as `<truenas-ip>\abel` (via **More choices > Use a different account**) points it at the TrueNAS account.
-3. **The browser login rejected `abel`.** Typing `http://<truenas-ip>` opens the TrueNAS **admin** web UI, not the share. `abel` has no TrueNAS Access by design, so "Wrong username or password" there was least privilege working exactly as intended. SMB shares open in File Explorer (or Finder with `smb://`), not a browser.
+2. **Windows sends the wrong account by default.** Windows can send the username as a user on the *local PC* instead of the server. Entering it as `<truenas-ip>\shareuser` (via **More choices > Use a different account**) points it at the TrueNAS account.
+3. **The browser login rejected `shareuser`.** Typing `http://<truenas-ip>` opens the TrueNAS **admin** web UI, not the share. `shareuser` has no TrueNAS Access by design, so "Wrong username or password" there was least privilege working exactly as intended. SMB shares open in File Explorer (or Finder with `smb://`), not a browser.
 
-![TrueNAS web login rejecting the abel user](/assets/img/posts/truenas-on-proxmox-fixed/truenas-webui-rejects-abel.png)
+![TrueNAS web login rejecting the shareuser account](/assets/img/posts/truenas-on-proxmox-fixed/truenas-webui-rejects-abel.png)
 _Least privilege in action: the share-only account can't log in to the admin UI._
 
 ![Windows Run dialog with the UNC path to the share](/assets/img/posts/truenas-on-proxmox-fixed/windows-run-unc-path.png)

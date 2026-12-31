@@ -18,6 +18,24 @@ It runs in Azure. The VM is the honeypot, and Microsoft Sentinel is the SIEM I u
 > **2026 note:** I did this lab in January 2025. Microsoft retired the legacy Log Analytics agent (MMA) on **August 31, 2024**, and MMA-based custom logs went with it. The agent kept working for a while after that, but Microsoft says that after **March 2, 2026**, data upload from it can stop at any time. Today you'd collect a text log like `failed_rdp.log` with the **Azure Monitor Agent** and a **Data Collection Rule** (custom text logs), or send it through the **Logs Ingestion API**. The PowerShell script, the KQL, and the map all still apply; only the way the log gets into the workspace has changed. See [Sources](#sources).
 {: .prompt-warning }
 
+> **Summary**
+>
+> - **What I built:** an Azure Windows VM used as a honeypot, sending its logs to Microsoft Sentinel.
+> - **What I collected:** failed RDP logins with location data added by a PowerShell script.
+> - **What I found:** thousands of brute-force attempts, almost all from one IP address in the first five minutes.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Cloud deployment:** created an Azure VM, network security group, Log Analytics workspace, and Microsoft Sentinel in one resource group.
+> - **SIEM log collection:** collected Windows security events and ingested a custom log into Log Analytics.
+> - **Windows security logs:** found failed RDP logins (Event ID 4625) in Event Viewer.
+> - **Log enrichment:** ran a PowerShell script that used a geolocation API to add location data to failed logins.
+> - **KQL:** parsed raw log lines with `extract()` and counted failed logins with `summarize`.
+> - **Data visualization:** built a Sentinel workbook that maps where the login attempts came from.
+> - **MITRE ATT&CK mapping:** identified the repeated login attempts as brute force (T1110).
+{: .prompt-tip }
+
 ## Why this lab
 
 SOC analysts spend a lot of their day watching a SIEM for brute-force attacks: someone trying password after password until one works. It's easy to read about that in a textbook. It's different when you watch it happen to a machine you built. This lab shows how fast an exposed machine gets found and attacked, and it walks through the whole pipeline a SOC uses to see it: collect the logs, enrich them, query them, and visualize them.

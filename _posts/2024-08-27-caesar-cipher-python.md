@@ -10,6 +10,22 @@ Julius Caesar reportedly used the Caesar cipher to send messages to his generals
 
 I reran the script from my original post. A few parts didn't work the way I'd described, so I fixed those and listed the changes below.
 
+> **Summary**
+>
+> - **What I built:** a Python script that reads a text file, encrypts it with a Caesar cipher, and decrypts it without the key.
+> - **How it breaks the cipher:** brute force tries the possible shifts, and letter frequency gives a more educated guess.
+> - **The lesson:** a small key space and visible patterns make this cipher useless for protecting real data.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Python:** wrote separate functions to read a text file, encrypt its contents, and decrypt them.
+> - **Cryptography fundamentals:** implemented a substitution cipher with ASCII values and modular arithmetic.
+> - **Cryptanalysis:** tried each possible shift and also guessed the shift from letter frequencies.
+> - **Edge-case handling:** preserved uppercase letters, spaces, and punctuation, and supported shifts outside 0 to 25.
+> - **Debugging:** fixed indentation and frequency-analysis bugs when I reran my original code.
+{: .prompt-tip }
+
 ## Why this lab
 
 This is an easy way to see why some encryption fails. You build the cipher first, then you attack your own message without using the key.
