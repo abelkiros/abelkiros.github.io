@@ -9,8 +9,10 @@ layout:
 
 # The tabs of sidebar
 tabs:
-  technical journal: Technical Journal
-  projects and homelab: Projects and Homelab
+  journal: Homelab Journey
+  projects: Projects
+  technical journal: Homelab Journey
+  projects and homelab: Projects
   experience: Experience
   certifications: Certifications
   continuous learning: Continuous Learning
