@@ -6,11 +6,15 @@ html:root, html:root[data-bs-theme='light'] {
   --accent: #08674e;
   --sidebar-hover-bg: #dcefe7;
   --text-muted-color: #555f60;
+  --search-border: rgba(8, 103, 78, 0.7);
+  --search-fill: #f1f3f5;
 }
 html:root[data-bs-theme='dark'] {
   --accent: #75d6b2;
   --sidebar-hover-bg: #193c33;
   --text-muted-color: #afbaba;
+  --search-border: rgba(117, 214, 178, 0.7);
+  --search-fill: #26282c;
 }
 html:root, html:root[data-bs-theme] {
   --link-color: var(--accent);
@@ -42,7 +46,71 @@ html:root, html:root[data-bs-theme] {
 .entry time { color: var(--text-muted-color); font-size: .9rem; }
 .entry h2, .entry h3 { margin: .3rem 0; font-size: 1.45rem; }
 .entry p { margin-bottom: 0; }
+#topbar-wrapper,
+#topbar {
+  height: 4rem;
+}
+#topbar {
+  align-items: center;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  box-sizing: border-box;
+}
+#toc-bar { height: 4rem; }
+#toc-bar.invisible { top: -4rem; }
 #topbar .topbar-tools { gap: 0.15rem; margin-left: auto; }
+#topbar #search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  box-sizing: border-box;
+  border: 0;
+  /* Chrome rounds a 1.5px border down to 1px, so the stroke is a 1.5px ring. */
+  box-shadow: 0 0 0 1.5px var(--search-border);
+  background: var(--search-fill);
+  border-radius: 999px;
+  padding: 0;
+}
+#topbar #search > i {
+  position: absolute;
+  left: 0.85rem;
+  z-index: 2;
+  color: var(--text-muted-color);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+#topbar #search-input,
+#topbar #search-input.form-control,
+#topbar #search-input:focus,
+#topbar #search-input:focus-visible {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 0.9rem 0 2.35rem;
+  border: 0 !important;
+  border-radius: 999px;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: 0.95rem;
+  color: var(--heading-color, var(--text-color));
+  appearance: none;
+}
+#topbar #search-input::placeholder {
+  color: var(--text-muted-color);
+  opacity: 1;
+}
+#topbar #search:focus-within,
+#topbar #search.input-focus {
+  border-color: var(--accent) !important;
+  background: var(--search-fill) !important;
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 0 0 4.5px color-mix(in srgb, var(--accent) 25%, transparent);
+}
 @media (max-width: 849.98px) {
   #topbar #search-trigger,
   #topbar #sidebar-trigger {
@@ -70,14 +138,37 @@ html:root, html:root[data-bs-theme] {
     margin-left: 0;
   }
 }
+/* Panel is visible from xl, so the article column is the left 75% of the top bar. */
+@media (min-width: 1200px) {
+  #topbar {
+    grid-template-columns: 75% 25%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #topbar #search {
+    grid-column: 1;
+    width: min(36rem, 60%);
+    max-width: none;
+  }
+  #topbar .topbar-tools {
+    grid-column: 2;
+  }
+}
+#sidebar .sidebar-bottom {
+  gap: 0.8rem;
+}
+@media (min-width: 1650px) {
+  #sidebar .sidebar-bottom { gap: 1rem; }
+}
+#sidebar .sidebar-bottom > a,
+#sidebar .sidebar-bottom > a:not(:last-child),
+#sidebar .sidebar-bottom #mode-toggle {
+  margin-right: 0;
+}
 #sidebar .sidebar-bottom #mode-toggle {
   padding: 0;
   border: 0;
   appearance: none;
-  margin-right: 0.8rem;
-}
-@media (min-width: 1650px) {
-  #sidebar .sidebar-bottom #mode-toggle { margin-right: 1rem; }
 }
 #sidebar .sidebar-bottom #mode-toggle > i { display: none !important; }
 :root[data-bs-theme='light'] #sidebar .sidebar-bottom #mode-toggle > .fa-sun,
@@ -85,6 +176,11 @@ html:root, html:root[data-bs-theme] {
   display: block !important;
 }
 @media (max-width: 849.98px) {
+  #topbar #search { display: none; }
+  #topbar #search.d-flex {
+    display: flex !important;
+    margin: 0 0.35rem 0 0.15rem;
+  }
   #topbar { flex-wrap: nowrap; }
   #topbar-title {
     width: auto;
@@ -95,9 +191,13 @@ html:root, html:root[data-bs-theme] {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  #topbar #search.d-flex { flex: 1 1 auto; min-width: 0; margin-left: 0; max-width: none; }
+  #topbar #search.d-flex { flex: 1 1 auto; min-width: 0; margin-left: 0.4rem; margin-right: 0.35rem; max-width: none; }
 }
 :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
+#topbar #search-input:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
