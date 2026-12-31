@@ -115,7 +115,7 @@ The VLANs and subnets took me about a day, and the zones and policies took more 
     | Lab ports (server) | Homelab | Block All |
     | Uplink to gateway | Trunk carrying the VLANs | All |
 
-    *Port numbers are left out on purpose.*
+    *I've left out the actual port numbers. I'd rather not publish my exact switch layout.*
 
     > **Don't touch the uplink.** If the uplink port is misconfigured, everything behind the switch goes dark, including your way back into the settings.
     {: .prompt-warning }
