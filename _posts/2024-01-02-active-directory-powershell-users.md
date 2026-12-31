@@ -248,6 +248,9 @@ Add-Computer -DomainName "ad.example.test" -Credential $adminCredential -Restart
 
 This is a simplified view of what happens when a Windows computer connects to the network and joins a domain.
 
+![Domain join flow from DHCP to DNS, LDAP and creation of a computer account, followed by later Kerberos user sign-in and service access](/assets/img/posts/active-directory-powershell-users/14-domain-join.png)
+*The client needs network settings and the location of a domain controller before it can join.*
+
 ### 1. DHCP gives the client its network settings
 
 DHCP uses four messages, known as **DORA**:
@@ -256,6 +259,9 @@ DHCP uses four messages, known as **DORA**:
 2. **Offer:** the domain controller offers an available address from its scope.
 3. **Request:** the client asks to use the offered address.
 4. **Acknowledge:** the server confirms the lease and includes options such as the subnet mask, default gateway and DNS server.
+
+![DHCP DORA sequence between the client and domain controller: broadcast Discover, Offer, Request, and Acknowledge](/assets/img/posts/active-directory-powershell-users/12-dhcp-dora.png)
+*DORA gives the new client an address and the network settings it needs.*
 
 ### 2. DNS locates the domain controller
 
@@ -268,6 +274,9 @@ Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.example.test
 
 DNS returns the domain controller's name and port, and another lookup gives its IP address. The client then contacts that server over LDAP to confirm it's a suitable domain controller.
 
+![DNS sequence: the domain controller publishes SRV records, the client queries DNS for the SRV record, receives the domain controller name and port, looks up its IP address, and contacts it over LDAP](/assets/img/posts/active-directory-powershell-users/11-dns-srv-lookup.png)
+*The client uses DNS to find the domain controller before contacting it over LDAP.*
+
 ### 3. The domain creates a computer account
 
 The domain controller creates a **computer account** during the join. The computer and the domain share a secret for that account, which the computer uses later to authenticate itself.
@@ -279,6 +288,9 @@ The domain controller creates a **computer account** during the join. The comput
 3. The KDC checks it and returns a **ticket-granting ticket (TGT)**.
 4. When the user needs a service, such as a file share, the client presents the TGT and requests a **service ticket**.
 5. The client shows that service ticket to the server, which checks it and decides whether to allow access.
+
+![Kerberos sequence: AS-REQ and AS-REP provide a ticket-granting ticket, TGS-REQ and TGS-REP provide a service ticket, and the client presents that ticket to the service](/assets/img/posts/active-directory-powershell-users/15-kerberos-login.png)
+*The client first gets a ticket-granting ticket, then uses it to request a ticket for a specific service.*
 
 DNS and time both matter here. If the client can't find the domain controller, or if their clocks differ by too much (the default Kerberos tolerance is 5 minutes), authentication fails.
 
@@ -302,6 +314,9 @@ I'd disable the account first and remove its group memberships before deleting a
 ## Troubleshooting and lessons learned
 
 The missing default gateway was the most useful troubleshooting moment. The client had a local address and DNS settings, but it didn't know where to send traffic for outside networks. Checking every field in `ipconfig /all` tells you more than just checking whether a machine has an IP address.
+
+![Comparison of client traffic without and with a default gateway: local traffic to the domain controller works in both cases, while internet traffic only works after DHCP provides the domain controller as the gateway](/assets/img/posts/active-directory-powershell-users/16-missing-default-gateway.png)
+*Without a default gateway, the client could still reach the local network but not the internet.*
 
 Other things I'd note:
 
