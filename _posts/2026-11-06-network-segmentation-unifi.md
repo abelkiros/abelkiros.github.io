@@ -104,16 +104,18 @@ The VLANs and subnets took me about a day, and the zones and policies took more 
 3. **Assign switch ports to VLANs.**
 
     - Opened **UniFi Devices › switch › Port Manager**.
-    - Set the lab ports (ports x to x) as access ports: **Native VLAN = Homelab**, **Tagged VLAN Management = Block All**. My lab machine was on port x.
-    - Left port x, the uplink to the gateway, alone.
-    - Left the spare ports (2 to 4) on Default for now.
+    - Set the lab ports as access ports: **Native VLAN = Homelab**, **Tagged VLAN Management = Block All**. My lab machine plugs into one of them.
+    - Left the uplink port to the gateway alone.
+    - Left the spare ports on Default for now.
 
-    | Port | Connected device | Native VLAN | Tagged VLANs |
-    | --- | --- | --- | --- |
-    | 1 | Access point | Default | Block All at first, later a trunk for the U6+ |
-    | 2 to 4 | Spare | Default | Block All |
-    | 5 to 7 | Lab (server on 5) | Homelab | Block All |
-    | 8 | Uplink to gateway | Trunk carrying the VLANs | |
+    | Connected device | Native VLAN | Tagged VLANs |
+    | --- | --- | --- |
+    | Access point | Default | Block All at first, later a trunk for the U6+ |
+    | Spare ports | Default | Block All |
+    | Lab ports (server) | Homelab | Block All |
+    | Uplink to gateway | Trunk carrying the VLANs | All |
+
+    *Port numbers are left out on purpose.*
 
     > **Don't touch the uplink.** If the uplink port is misconfigured, everything behind the switch goes dark, including your way back into the settings.
     {: .prompt-warning }
