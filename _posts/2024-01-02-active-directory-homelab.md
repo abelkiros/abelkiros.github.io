@@ -18,7 +18,7 @@ Access to the right systems is a big part of security, especially in healthcare,
 > - **Part 2:** [Creating Users with PowerShell and Joining a Client](/posts/active-directory-powershell-users/)
 {: .prompt-info }
 
-> **TL;DR**
+> **Summary**
 >
 > - **What I built:** a Windows Server 2019 domain controller in VirtualBox with two network adapters, one facing the internet and one on a private internal network.
 > - **Services on it:** Active Directory Domain Services, DNS, Routing and Remote Access (NAT/PAT), and DHCP.
