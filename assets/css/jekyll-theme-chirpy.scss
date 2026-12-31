@@ -42,6 +42,66 @@ html:root, html:root[data-bs-theme] {
 .entry time { color: var(--text-muted-color); font-size: .9rem; }
 .entry h2, .entry h3 { margin: .3rem 0; font-size: 1.45rem; }
 .entry p { margin-bottom: 0; }
+#topbar .topbar-tools { gap: 0.15rem; }
+@media (min-width: 1200px) {
+  #topbar search { margin-right: 0.35rem; }
+}
+#topbar #mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: #999999;
+  text-decoration: none;
+}
+#topbar #mode-toggle > i { display: none; }
+:root[data-bs-theme='light'][data-theme-persisted] #topbar #mode-toggle > i[data-theme-mode='light'],
+:root[data-bs-theme='dark'][data-theme-persisted] #topbar #mode-toggle > i[data-theme-mode='dark'],
+:root:not([data-theme-persisted]) #topbar #mode-toggle > i[data-theme-mode='system'] {
+  display: block;
+}
+#topbar #mode-toggle + .dropdown-menu {
+  background-color: var(--menu-bg);
+  border-color: var(--menu-border-color);
+  box-shadow: var(--menu-shadow-color) 0 1px 4px;
+  min-width: 9rem;
+}
+#topbar #mode-toggle + .dropdown-menu.show {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+#topbar #mode-toggle + .dropdown-menu .dropdown-item {
+  border-radius: 0.5rem;
+  color: var(--text-muted-color);
+  font-size: 90%;
+}
+#topbar #mode-toggle + .dropdown-menu .dropdown-item.active {
+  font-weight: 600;
+  color: var(--heading-color);
+}
+#topbar #mode-toggle + .dropdown-menu .dropdown-item.active::after {
+  content: '\f00c';
+  font: var(--fa-font-solid);
+  font-size: 0.75rem;
+  margin-left: auto;
+  padding-left: 1rem;
+}
+#topbar #mode-toggle + .dropdown-menu .dropdown-item:hover,
+#topbar #mode-toggle + .dropdown-menu .dropdown-item:active,
+#topbar #mode-toggle + .dropdown-menu .dropdown-item.active {
+  background-color: var(--sidebar-hover-bg);
+}
+#topbar #mode-toggle + .dropdown-menu .dropdown-item > i {
+  color: #999999;
+  margin-right: 0.5rem;
+}
+@media (max-width: 991.98px) {
+  #topbar-title { width: auto; flex: 1 1 auto; min-width: 0; padding: 0 0.4rem; }
+  #search.d-flex ~ .btn-group { display: none; }
+}
 :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
