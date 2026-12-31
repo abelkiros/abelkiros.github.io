@@ -104,8 +104,8 @@ The VLANs and subnets took me about a day, and the zones and policies took more 
 3. **Assign switch ports to VLANs.**
 
     - Opened **UniFi Devices › switch › Port Manager**.
-    - Set the lab ports (ports 5 to 7) as access ports: **Native VLAN = Homelab**, **Tagged VLAN Management = Block All**. My lab machine was on port 5.
-    - Left port 8, the uplink to the gateway, alone.
+    - Set the lab ports (ports x to x) as access ports: **Native VLAN = Homelab**, **Tagged VLAN Management = Block All**. My lab machine was on port x.
+    - Left port x, the uplink to the gateway, alone.
     - Left the spare ports (2 to 4) on Default for now.
 
     | Port | Connected device | Native VLAN | Tagged VLANs |
@@ -115,12 +115,12 @@ The VLANs and subnets took me about a day, and the zones and policies took more 
     | 5 to 7 | Lab (server on 5) | Homelab | Block All |
     | 8 | Uplink to gateway | Trunk carrying the VLANs | |
 
-    > **Don't touch the uplink.** If port 8 is misconfigured, everything behind the switch goes dark, including your way back into the settings.
+    > **Don't touch the uplink.** If the uplink port is misconfigured, everything behind the switch goes dark, including your way back into the settings.
     {: .prompt-warning }
 
 4. **Check the lab landed on the right network.**
 
-    - Plugged the lab machine into port 5 and opened **Client Devices**.
+    - Plugged the lab machine into its lab port and opened **Client Devices**.
     - It got a 10.0.30.x address from the VLAN 30 DHCP server, while my main PC stayed on 10.0.1.x. Port, VLAN, DHCP scope, address: the whole chain worked.
     - Stuck on an old address? Unplug for ten seconds or run `ipconfig /renew`.
 

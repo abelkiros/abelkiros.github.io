@@ -28,7 +28,7 @@ Take a smart plug on the IoT Wi-Fi:
 
 1. The plug sends a normal, untagged frame.
 2. The U6+ knows that SSID is VLAN 20, adds an 802.1Q tag with VLAN ID 20, and sends the frame to the switch.
-3. The switch reads the tag, keeps the frame in VLAN 20, and forwards it out the uplink (port 8), still tagged.
+3. The switch reads the tag, keeps the frame in VLAN 20, and forwards it out the uplink port, still tagged.
 4. The gateway reads the tag and applies the IoT zone's firewall policies.
 5. Going the other way, the switch removes the tag before a frame reaches an ordinary device on an access port.
 
