@@ -38,52 +38,24 @@
       </button>
 
       {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
-        {%- capture icon_system -%}
-          <i class="fa-solid fa-display" data-theme-mode="system"></i>
-        {%- endcapture -%}
-
-        {%- capture icon_light -%}
-          <i class="fa-regular fa-sun" data-theme-mode="light"></i>
-        {%- endcapture -%}
-
-        {%- capture icon_dark -%}
-          <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
-        {%- endcapture -%}
-
-        <div class="btn-group dropdown">
-          <button
-            type="button"
-            class="btn btn-link"
-            aria-label="Switch Mode"
-            id="mode-toggle"
-            data-bs-toggle="dropdown"
-            data-bs-display="static"
-          >
-            {{- icon_light -}}
-            {{- icon_dark -}}
-            {{- icon_system -}}
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end rounded-3 mt-1 p-1">
-            <li>
-              <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="light">
-                {{- icon_light -}}
-                {{- site.data.locales[include.lang].theme.light -}}
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="dark">
-                {{- icon_dark -}}
-                {{- site.data.locales[include.lang].theme.dark -}}
-              </button>
-            </li>
-            <li>
-              <button class="dropdown-item d-flex align-items-center" type="button" data-theme-mode="system">
-                {{- icon_system -}}
-                {{- site.data.locales[include.lang].theme.system -}}
-              </button>
-            </li>
-          </ul>
-        </div>
+        <button
+          type="button"
+          class="btn btn-link"
+          aria-label="Switch Mode"
+          id="mode-toggle"
+        >
+          <i class="fa-regular fa-moon" aria-hidden="true"></i>
+          <i class="fa-regular fa-sun" aria-hidden="true"></i>
+        </button>
+        <script>
+          (() => {
+            const button = document.getElementById('mode-toggle');
+            if (!button || !window.Theme || !Theme.isToggleable) return;
+            button.addEventListener('click', () => {
+              Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
+            });
+          })();
+        </script>
       {% endunless %}
 
       <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
