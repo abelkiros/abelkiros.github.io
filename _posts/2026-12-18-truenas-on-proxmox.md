@@ -12,6 +12,14 @@ I could log in to TrueNAS and see two disks. But when I tried to create my first
 
 I want a central place for files and backups in my [Proxmox lab](/posts/building-my-home-soc/). My longer-term goal is to practice recovering data, including what happens when a disk fails.
 
+> **Skills demonstrated in this homelab**
+>
+> - **Proxmox administration:** installed a TrueNAS VM, gave it 8 GB of memory and a 32 GB boot disk, and configured web access.
+> - **Linux storage management:** found persistent disk identifiers in `/dev/disk/by-id/` and attached a USB drive as a SCSI disk.
+> - **Troubleshooting:** tested two disk identifiers and used the error message to form a hypothesis about missing serial numbers.
+> - **Capacity planning:** documented the VM's memory use and the lack of redundancy in a single-disk stripe.
+{: .prompt-tip }
+
 ## What I deployed
 
 | Component | Configuration |

@@ -14,6 +14,22 @@ I built a mining rig with four NVIDIA graphics cards: three RTX 3070s and one RT
 > **2026 note:** Ethereum stopped using mining on **September 15, 2022**, when it moved to proof-of-stake. Instead of miners competing to add blocks, validators lock up ETH as collateral and take turns proposing and checking blocks. NiceHash moved QuickMiner's default algorithm from Ethereum's DaggerHashimoto to Ethereum Classic's ETChash at that point. That change had already happened when I published the original write-up in January 2024. The GPU settings below are a record of my earlier setup, so check current numbers before spending money on a rig like this.
 {: .prompt-warning }
 
+> **Summary**
+>
+> - **What I built:** an open-frame mining rig with four NVIDIA GPUs, running Windows and NiceHash.
+> - **How I tuned it:** recorded a separate power, clock, and fan profile for each GPU model.
+> - **What I learned:** running machines around the clock means watching power, temperature, and stability, along with costs.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Hardware assembly:** built a four-GPU rig with PCIe risers, a modular power supply, and open-frame cooling.
+> - **Windows setup:** installed Windows and NVIDIA drivers and confirmed all four GPUs appeared in Device Manager.
+> - **Performance tuning:** recorded different power limits and clock settings for the RTX 3070s and RTX 3080.
+> - **System maintenance:** cleaned the rig monthly and tracked hashrate, temperature, and power.
+> - **Cost analysis:** converted GPU power draw into monthly kWh and compared estimated electricity costs with mining revenue.
+{: .prompt-tip }
+
 ## Why this lab
 
 A mining rig is a good way to learn what happens when hardware runs at a steady load around the clock. You have to size the power supply, connect several GPUs, keep them cool, and watch for faults. The same skills carry over to running servers and GPU machines. They're also useful in security work. Attackers install hidden miners on compromised machines, which is called cryptojacking, and a sudden jump in CPU or GPU use is one of the things a defender looks for.
