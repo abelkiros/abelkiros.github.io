@@ -1,6 +1,6 @@
 ---
 title: "TrueNAS on Proxmox, Part 2: Fixing the Duplicate Serial Error and Sharing My First Dataset"
-date: 2026-12-30 15:00:00 -0500
+date: 2026-12-29 15:00:00 -0500
 categories: [Homelab, Storage]
 tags: [proxmox, truenas, zfs, smb, storage, least-privilege]
 description: I assigned unique serial numbers to the TrueNAS VM disks, created the Lion pool, and opened an SMB share with a least-privilege user.
