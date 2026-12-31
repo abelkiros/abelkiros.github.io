@@ -3,27 +3,29 @@
 @use 'main.bundle';
 
 html:root, html:root[data-bs-theme='light'] {
-  --accent: #8a6e00;
-  --accent-hover: #6f5800;
-  --accent-fill: #ffd400;
+  --accent: #8a6a00;
+  --accent-hover: #6e5500;
+  --accent-fill: #e5b300;
   --accent-fill-text: #111111;
-  --sidebar-hover-bg: rgba(255, 212, 0, 0.22);
-  --tag-hover: rgba(255, 212, 0, 0.22);
-  --toc-highlight: #8a6e00;
+  --sidebar-hover-bg: rgba(229, 179, 0, 0.22);
+  --tag-hover: rgba(229, 179, 0, 0.22);
+  --toc-highlight: #8a6a00;
   --text-muted-color: #555f60;
+  --avatar-border-color: #e5b300;
 }
 html:root[data-bs-theme='light'] {
-  --btn-share-hover-color: #8a6e00;
+  --btn-share-hover-color: #8a6a00;
 }
 html:root[data-bs-theme='dark'] {
-  --accent: #ffd400;
-  --accent-hover: #ffe04d;
-  --accent-fill: #ffd400;
+  --accent: #e5b300;
+  --accent-hover: #f2c230;
+  --accent-fill: #e5b300;
   --accent-fill-text: #111111;
-  --sidebar-hover-bg: rgba(255, 212, 0, 0.12);
-  --tag-hover: rgba(255, 212, 0, 0.12);
-  --toc-highlight: #ffd400;
+  --sidebar-hover-bg: rgba(229, 179, 0, 0.12);
+  --tag-hover: rgba(229, 179, 0, 0.12);
+  --toc-highlight: #e5b300;
   --text-muted-color: #afbaba;
+  --avatar-border-color: #e5b300;
 }
 html:root, html:root[data-bs-theme] {
   --link-color: var(--accent);
@@ -126,6 +128,30 @@ html:root, html:root[data-bs-theme] {
   background-color: var(--accent-fill);
 }
 #sidebar ul li.nav-item .nav-link:hover { color: var(--accent); }
+#sidebar .site-title {
+  -webkit-user-select: text;
+  user-select: text;
+}
+#sidebar .site-title:hover,
+#sidebar .site-title:focus,
+#sidebar .site-title:focus-visible,
+#sidebar .site-title:active {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+#sidebar #avatar:hover,
+#sidebar #avatar:focus-visible,
+#sidebar #avatar:active {
+  box-shadow: var(--accent) 0 0 0 2px;
+}
+::selection {
+  background: rgba(229, 179, 0, 0.25);
+  color: inherit;
+}
+::-moz-selection {
+  background: rgba(229, 179, 0, 0.25);
+  color: inherit;
+}
 #page-category a:hover,
 #page-tag a:hover,
 #access-lastmod a:hover,
