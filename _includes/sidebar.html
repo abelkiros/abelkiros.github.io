@@ -89,6 +89,22 @@
         </a>
       {% endif %}
     {% endfor %}
+
+    {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+      <button type="button" id="mode-toggle" aria-label="Switch Mode">
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+      </button>
+      <script>
+        (() => {
+          const button = document.getElementById('mode-toggle');
+          if (!button || !window.Theme || !Theme.isToggleable) return;
+          button.addEventListener('click', () => {
+            Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
+          });
+        })();
+      </script>
+    {% endunless %}
   </div>
   <!-- .sidebar-bottom -->
 </aside>
