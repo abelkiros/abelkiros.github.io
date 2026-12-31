@@ -54,3 +54,9 @@ plugins:
 toc: true
 avatar: /assets/ak.svg
 exclude: [legacy, README.md, LICENSE.txt, Gemfile, Gemfile.lock, vendor]
+
+# Chirpy strips the <pre> around highlighted code, so HTML compression would
+# collapse the line breaks inside multi-line code blocks. Keep compression off.
+compress_html:
+  ignore:
+    envs: all

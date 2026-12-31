@@ -174,9 +174,9 @@ cat /etc/resolv.conf
 
 The rest of Phase 1 builds on this network:
 
-- **Proxmox**, the hypervisor on the lab server: [Building my home SOC lab](https://abelkiros.github.io/posts/building-my-home-soc/)
-- **TrueNAS** for storage and file sharing: [Running TrueNAS on Proxmox](https://abelkiros.github.io/posts/truenas-on-proxmox/) and [the TrueNAS fix follow-up](https://abelkiros.github.io/posts/truenas-on-proxmox-fixed/)
-- **Tailscale** for remote access without opening ports: [Tailscale in a Proxmox LXC](https://abelkiros.github.io/posts/tailscale-lxc-proxmox/)
+- **Proxmox**, the hypervisor on the lab server: [Building my home SOC lab](/posts/building-my-home-soc/)
+- **TrueNAS** for storage and file sharing: [Running TrueNAS on Proxmox](/posts/truenas-on-proxmox/) and [the TrueNAS fix follow-up](/posts/truenas-on-proxmox-fixed/)
+- **Tailscale** for remote access without opening ports: [Tailscale in a Proxmox LXC](/posts/tailscale-lxc-proxmox/)
 
 Next up is Phase 2, Windows Server and Active Directory, then Wazuh for monitoring.
 

@@ -219,3 +219,9 @@ html:root, html:root[data-bs-theme] {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Code blocks are rendered without <pre>, so keep their line breaks and indentation. */
+.highlight > code {
+  display: block;
+  white-space: pre;
+}

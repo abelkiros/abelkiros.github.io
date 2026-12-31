@@ -22,11 +22,11 @@ Building a segmented home infrastructure for systems administration and security
 
 [Read the build notes](/posts/building-my-home-soc/) for the network design, isolation tests and hardware changes.
 
-## TrueNAS storage · In progress
+## TrueNAS storage · Working
 
-I installed TrueNAS on Proxmox with 8 GB of RAM and attached a 1 TB external drive. The web interface is working. A duplicate disk serial-number error is blocking ZFS pool creation.
+I installed TrueNAS on Proxmox with 8 GB of RAM and attached a 1 TB external drive. A duplicate disk serial-number error blocked ZFS pool creation at first. I fixed it by giving each disk its own serial, and the pool and SMB share are now working.
 
-[Read the deployment and troubleshooting notes](/posts/truenas-on-proxmox/)
+[Read the deployment notes](/posts/truenas-on-proxmox/) · [Read how I fixed it](/posts/truenas-on-proxmox-fixed/)
 
 ## Windows domain · In progress
 
@@ -44,8 +44,8 @@ I plan to use role-based groups and Group Policy for password and lockout rules,
 
 ### [Active Directory and PowerShell automation](/posts/active-directory-homelab/)
 
-Configured a Domain Controller on a Windows Server 2019 VM, performed AD administration with PowerShell scripts to automate provisioning and deprovisioning of user accounts, and set up Remote Access Server (RAS) features for NAT/PAT alongside Windows DNS/DHCP services.
+Configured a Domain Controller on a Windows Server 2019 VM, performed AD administration with PowerShell scripts to automate provisioning of user accounts, and set up Remote Access Server (RAS) features for NAT/PAT alongside Windows DNS/DHCP services.
 
 ## Project repos
 
-Dedicated GitHub repos for each project are coming soon. Until then, the write-ups are in the [Homelab Journey](/journal/). What I have published is on [GitHub](https://github.com/abelkiros).
+My [homelab repo](https://github.com/abelkiros/homelab) covers Phase 1: network segmentation, Proxmox, TrueNAS and Tailscale. The write-ups are in the [Homelab Journey](/journal/).
