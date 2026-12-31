@@ -14,6 +14,23 @@ I'm still a beginner, so this post explains what each step does and why, in plai
 
 Based on [Tailscale's video tutorial](https://www.youtube.com/watch?v=JC63OGSzTQI) and my own notes, checked against the current Tailscale and Proxmox docs.
 
+> **Summary**
+>
+> - **What I built:** an unprivileged Debian container running Tailscale, so I can reach my lab without opening router ports.
+> - **What went wrong:** the Debian template wasn't downloaded, my storage options were missing, and the Proxmox host was also mounting my TrueNAS disk.
+> - **The result:** identity-based SSH from my Mac and a TrueNAS ZFS scrub with zero errors.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Zero-trust remote access:** set up Tailscale to reach my lab without port forwarding on the router.
+> - **Linux containers:** created an unprivileged Debian LXC with 512 MB of memory and passed through the TUN device.
+> - **Identity-based authentication:** logged in with Tailscale SSH, compared SSH host fingerprints, and administered the container remotely.
+> - **Linux administration:** installed updates, enabled startup at boot, and confirmed the container reconnected after a reboot.
+> - **Proxmox storage management:** found why local storage was hidden and added the Container content type to it.
+> - **ZFS integrity checks:** removed a conflicting host mount from the TrueNAS disk and verified the pool with a clean scrub.
+{: .prompt-tip }
+
 ## Key concepts
 
 Before touching anything, these are the ideas that made the rest make sense to me.
@@ -162,7 +179,7 @@ Under **Options**, I also turned on **nesting** (`nesting=1`), which lets the co
 1. Proxmox creates SSH host keys for the new container. A **host key** is the container's identity for SSH: its fingerprint is how a client later checks it's talking to the right machine.
 2. **TASK OK**: the container was created.
 
-**Why it matters:** The ED25519 fingerprint here, `SHA256:kxggXyi3...`, is the same one SSH showed me in step 9. Comparing them is how I knew I was logging in to my own container.
+**Why it matters:** The ED25519 fingerprint shown here matched the one SSH showed me in step 9. Comparing them is how I knew I was logging in to my own container.
 
 ### 3. Pass through the TUN device
 
@@ -355,14 +372,14 @@ ssh root@tailscale
 
 Three things happened:
 
-1. **Host key prompt.** SSH asked whether to trust the container. The ED25519 fingerprint `SHA256:kxggXyi3...` matched the host key that was generated when the container was created (visible in the TASK OK log in step 2). That's how you know you're talking to *your* container and not an impostor. Host key fingerprints are public identifiers, so they're safe to show.
+1. **Host key prompt.** SSH asked whether to trust the container. The ED25519 fingerprint SSH showed me matched the host key that was generated when the container was created (shown in the TASK OK log in step 2). That's how you know you're talking to *your* container and not an impostor.
 2. **Tailscale SSH check.** Tailscale asked for an extra browser approval (`https://login.tailscale.com/a/...`).
 3. **Success:** `Authentication checked with Tailscale SSH.` and the prompt `root@tailscale:~#`.
 
 ![SSH success at root@tailscale](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success-root-tailscale.png)
 **What you're looking at:** My successful SSH login from the Mac.
 
-1. The host key fingerprint `SHA256:kxggXyi3...`, the same ED25519 key generated when the container was created (step 2).
+1. The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).
 2. Tailscale's extra browser check, which I approved.
 3. `Authentication checked with Tailscale SSH.`: Tailscale confirmed who I am, with no SSH key or password.
 4. The prompt `root@tailscale:~#`: I'm now inside the container.

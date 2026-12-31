@@ -20,6 +20,22 @@ In Part 2, I split my home network into four VLANs and put firewall zones betwee
 > - **Part 3:** Network Segmentation Under the Hood (you are here)
 {: .prompt-info }
 
+> **Summary**
+>
+> - **What I explain:** how VLAN tags and stateful firewall rules control traffic between networks.
+> - **What I tested:** connections in both directions, Guest Wi-Fi, DHCP reservations, and switch port assignments.
+> - **What I fixed:** a conflict between two DHCP servers and a failed ping that was blocked by Windows Firewall.
+{: .prompt-info }
+
+> **Skills demonstrated in this homelab**
+>
+> - **Firewall testing:** compared connections in both directions against expected results, including tests from Guest Wi-Fi.
+> - **Network troubleshooting:** resolved a two-DHCP-server conflict by switching the old router to access point mode.
+> - **Host firewall management:** traced a failed ping to Windows Firewall and added a rule allowing only ICMPv4 echo requests.
+> - **DHCP administration:** reserved fixed addresses for Proxmox and TrueNAS.
+> - **Security review:** checked my access ports, access point trunk, and guest isolation settings, and documented the gaps still left.
+{: .prompt-tip }
+
 ## How it works under the hood
 
 ### A tagged frame from the U6+ to the gateway
@@ -153,20 +169,6 @@ ip a
 ip route
 cat /etc/resolv.conf
 ```
-
-## Skills demonstrated
-
-> **Skills demonstrated in this homelab build**
->
-> - **Network segmentation:** four VLANs by trust level, with IoT, guest and lab devices moved onto them.
-> - **VLANs and 802.1Q:** access ports and trunks, with the AP trunk limited to the VLANs it needs.
-> - **Zone-based firewall policy:** built one-way access with stateful rules, as of November.
-> - **DHCP and IP planning:** fixed a two-DHCP-server conflict, planned address ranges, and reserved addresses for servers and gear.
-> - **Least privilege:** Block All on access ports, a limited trunk, and guest client isolation.
-> - **Testing and verification:** both directions tested against expected results, plus a reboot and port check.
-> - **Troubleshooting:** traced a failed ping to the host firewall, not the network.
-> - **Documentation:** this write-up, with diagrams, results and known gaps.
-{: .prompt-info }
 
 ## What's next
 

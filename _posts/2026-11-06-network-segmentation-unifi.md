@@ -28,6 +28,16 @@ This is **Phase 1, section 1** of my homelab, and Part 2 of this series. The bas
 > - **What it shows:** segmentation, least privilege, IP planning, and testing and troubleshooting across layers, all in a homelab.
 {: .prompt-info }
 
+> **Skills demonstrated in this homelab**
+>
+> - **Network segmentation:** split a flat home network into four VLANs: Main, IoT, Homelab, and Guest.
+> - **VLANs and switch configuration:** set up UniFi access ports that reject tagged traffic and a trunk limited to the VLANs the access point needs.
+> - **DHCP and IP planning:** gave each new VLAN its own /24 and reserved addresses for the switch and access point.
+> - **Firewall management:** created zone-based rules so Main can start connections into the lab and IoT, but not the other way around.
+> - **Wireless security:** mapped three Wi-Fi networks to VLANs and enabled client isolation for guests.
+> - **Security testing:** verified the lab machine received the right address and that Guest Wi-Fi could reach only the internet.
+{: .prompt-tip }
+
 ## Why I segmented
 
 On the old network, my smart plugs could reach my laptop, and my TV could reach my work machine. One big room with no walls. That's fine until something in the room can't be trusted:
