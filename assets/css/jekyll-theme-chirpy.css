@@ -5900,22 +5900,52 @@ html:root, html:root[data-bs-theme] {
 
 #topbar .topbar-tools {
   gap: 0.15rem;
+  margin-left: auto;
 }
 
-@media (min-width: 1200px) {
-  #topbar search {
-    margin-right: 0.35rem;
-  }
-}
 #topbar #mode-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 991.98px) {
+  #topbar #search-trigger,
+  #topbar #sidebar-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (min-width: 992px) {
+  #topbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+  #topbar #search {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 200px;
+    margin: 0;
+  }
+  #topbar .topbar-tools {
+    grid-column: 3;
+    justify-self: end;
+    margin-left: 0;
+  }
+}
+#topbar #mode-toggle {
   width: 2rem;
   height: 2rem;
   padding: 0;
   color: #999999;
   text-decoration: none;
+}
+
+#topbar #mode-toggle i {
+  color: #999999;
 }
 
 #topbar #mode-toggle > i {
@@ -5972,13 +6002,24 @@ html:root, html:root[data-bs-theme] {
 }
 
 @media (max-width: 991.98px) {
+  #topbar {
+    flex-wrap: nowrap;
+  }
   #topbar-title {
     width: auto;
     flex: 1 1 auto;
     min-width: 0;
     padding: 0 0.4rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  #search.d-flex ~ .btn-group {
+  #topbar #search.d-flex {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 0;
+  }
+  #topbar #search.d-flex ~ .topbar-tools .btn-group {
     display: none;
   }
 }
