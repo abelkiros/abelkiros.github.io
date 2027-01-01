@@ -4,7 +4,7 @@
   <id>https://abelkiros.github.io/</id>
   <title>Abel Kiros</title>
   <subtitle>Passionate about technology, protecting data, and securing the systems people depend on. Driven by curiosity, integrity, and a commitment to doing what's right.</subtitle>
-  <updated>2027-01-01T18:19:50-05:00</updated>
+  <updated>2027-01-01T18:32:49-05:00</updated>
   <author>
     <name>Abel Kiros</name>
     <uri>https://abelkiros.github.io/</uri>
@@ -98,8 +98,8 @@
 
   
   <entry>
-    <title>Running TrueNAS on Proxmox: Why My ZFS Pool Is Still Pending</title>
-    <link href="https://abelkiros.github.io/posts/truenas-on-proxmox/" rel="alternate" type="text/html" title="Running TrueNAS on Proxmox: Why My ZFS Pool Is Still Pending" />
+    <title>TrueNAS on Proxmox, Part 1: Why My ZFS Pool Is Still Pending</title>
+    <link href="https://abelkiros.github.io/posts/truenas-on-proxmox/" rel="alternate" type="text/html" title="TrueNAS on Proxmox, Part 1: Why My ZFS Pool Is Still Pending" />
     <published>2026-12-18T14:30:00-05:00</published>
   
     <updated>2026-12-18T14:30:00-05:00</updated>
