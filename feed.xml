@@ -4,7 +4,7 @@
   <id>https://abelkiros.github.io/</id>
   <title>Abel Kiros</title>
   <subtitle>Passionate about technology, protecting data, and securing the systems people depend on. Driven by curiosity, integrity, and a commitment to doing what's right.</subtitle>
-  <updated>2027-01-01T04:25:25-05:00</updated>
+  <updated>2027-01-01T18:19:50-05:00</updated>
   <author>
     <name>Abel Kiros</name>
     <uri>https://abelkiros.github.io/</uri>
@@ -17,6 +17,32 @@
   <icon>/assets/img/favicons/favicon.ico</icon>
   <logo>/assets/img/favicons/favicon-96x96.png</logo>
 
+
+  
+  <entry>
+    <title>TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works</title>
+    <link href="https://abelkiros.github.io/posts/truenas-zfs-snapshots-restore-test/" rel="alternate" type="text/html" title="TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works" />
+    <published>2027-01-01T18:00:00-05:00</published>
+  
+    <updated>2027-01-01T18:00:00-05:00</updated>
+  
+    <id>https://abelkiros.github.io/posts/truenas-zfs-snapshots-restore-test/</id>
+    <content type="text/html" src="https://abelkiros.github.io/posts/truenas-zfs-snapshots-restore-test/" />
+    <author>
+      <name>Abel Kiros</name>
+    </author>
+
+  
+    
+    <category term="Homelab" />
+    
+    <category term="Storage" />
+    
+  
+
+  <summary>I scheduled daily ZFS snapshots on my TrueNAS pool, took a manual snapshot, and used a clone to prove a deleted file really comes back.</summary>
+
+  </entry>
 
   
   <entry>
@@ -119,32 +145,6 @@
   
 
   <summary>I worked out a memory budget for my 32 GB Proxmox host to see what an i7, DDR5 or more RAM would change.</summary>
-
-  </entry>
-
-  
-  <entry>
-    <title>Building my home SOC lab</title>
-    <link href="https://abelkiros.github.io/posts/building-my-home-soc/" rel="alternate" type="text/html" title="Building my home SOC lab" />
-    <published>2026-12-18T12:00:00-05:00</published>
-  
-    <updated>2026-12-18T12:00:00-05:00</updated>
-  
-    <id>https://abelkiros.github.io/posts/building-my-home-soc/</id>
-    <content type="text/html" src="https://abelkiros.github.io/posts/building-my-home-soc/" />
-    <author>
-      <name>Abel Kiros</name>
-    </author>
-
-  
-    
-    <category term="Homelab" />
-    
-    <category term="Infrastructure" />
-    
-  
-
-  <summary>How I split my home network into four VLANs, traced a failed ping to Windows Firewall and moved the lab to Proxmox.</summary>
 
   </entry>
 

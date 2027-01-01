@@ -557,6 +557,14 @@
   
     
 <section class="entry">
+  <time datetime="2027-01-01T18:00:00-05:00">January 1, 2027</time>
+  <h3><a href="/posts/truenas-zfs-snapshots-restore-test/">TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works</a></h3>
+  <p>I scheduled daily ZFS snapshots on my TrueNAS pool, took a manual snapshot, and used a clone to prove a deleted file really comes back.</p>
+</section>
+
+  
+    
+<section class="entry">
   <time datetime="2026-12-30T19:00:00-05:00">December 30, 2026</time>
   <h3><a href="/posts/tailscale-lxc-proxmox/">Tailscale in a Proxmox LXC: Secure Remote Access, and the Storage Mistake I Caught Along the Way</a></h3>
   <p>I installed Tailscale in an unprivileged Proxmox LXC so I can reach the lab remotely, and caught a storage setting that could have put the TrueNAS disk at risk.</p>
@@ -568,14 +576,6 @@
   <time datetime="2026-12-29T15:00:00-05:00">December 29, 2026</time>
   <h3><a href="/posts/truenas-on-proxmox-fixed/">TrueNAS on Proxmox, Part 2: Fixing the Duplicate Serial Error and Sharing My First Dataset</a></h3>
   <p>I assigned unique serial numbers to the TrueNAS VM disks, created the Lion pool, and opened an SMB share with a least-privilege user.</p>
-</section>
-
-  
-    
-<section class="entry">
-  <time datetime="2026-12-18T14:30:00-05:00">December 18, 2026</time>
-  <h3><a href="/posts/truenas-on-proxmox/">Running TrueNAS on Proxmox: Why My ZFS Pool Is Still Pending</a></h3>
-  <p>I installed TrueNAS and attached a 1 TB external drive. When I tried to create a ZFS pool, TrueNAS reported the same missing serial number for both disks.</p>
 </section>
 
   
@@ -613,6 +613,13 @@
         
         
         <li class="text-truncate lh-lg">
+          <a href="/posts/truenas-zfs-snapshots-restore-test/">TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
           <a href="/posts/tailscale-lxc-proxmox/">Tailscale in a Proxmox LXC: Secure Remote Access, and the Storage Mistake I Caught Along the Way</a>
         </li>
       
@@ -635,13 +642,6 @@
         
         <li class="text-truncate lh-lg">
           <a href="/posts/homelab-vm-capacity/">How Many Virtual Machines Can I Run on My Homelab?</a>
-        </li>
-      
-        
-        
-        
-        <li class="text-truncate lh-lg">
-          <a href="/posts/building-my-home-soc/">Building my home SOC lab</a>
         </li>
       
     </ul>
@@ -740,6 +740,180 @@
     
     
     
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
         
         
@@ -803,284 +977,6 @@
     
     
     
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-      
     
   
     
@@ -1256,8 +1152,6 @@
     
     
     
-      
-    
   
     
     
@@ -1298,14 +1192,20 @@
     
     
     
-      
+  
+    
+    
+    
     
   
     
     
     
     
-      
+  
+    
+    
+    
     
   
     
@@ -1523,6 +1423,290 @@
     
     
     
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
   
     
     
@@ -1632,18 +1816,6 @@
     
     
     
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
@@ -1708,59 +1880,12 @@
     
     
     
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
     
     
       
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
     
   
     
@@ -1794,6 +1919,12 @@
         <a class="post-tag btn btn-outline-primary" href="/tags/proxmox/">proxmox</a>
       
         
+        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+      
+        
         <a class="post-tag btn btn-outline-primary" href="/tags/active-directory/">active-directory</a>
       
         
@@ -1803,19 +1934,13 @@
         <a class="post-tag btn btn-outline-primary" href="/tags/dns/">dns</a>
       
         
-        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
-      
-        
-        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+        <a class="post-tag btn btn-outline-primary" href="/tags/storage/">storage</a>
       
         
         <a class="post-tag btn btn-outline-primary" href="/tags/firewall/">firewall</a>
       
         
         <a class="post-tag btn btn-outline-primary" href="/tags/hardware/">hardware</a>
-      
-        
-        <a class="post-tag btn btn-outline-primary" href="/tags/nat/">nat</a>
       
     </div>
   </section>
@@ -1935,6 +2060,180 @@
     
     
     
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
       
         
         
@@ -1998,284 +2297,6 @@
     
     
     
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-      
-        
-        
-
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-      
-    
-  
-    
-    
-    
-    
-      
     
   
     
@@ -2451,8 +2472,6 @@
     
     
     
-      
-    
   
     
     
@@ -2493,14 +2512,20 @@
     
     
     
-      
+  
+    
+    
+    
     
   
     
     
     
     
-      
+  
+    
+    
+    
     
   
     
@@ -2718,6 +2743,290 @@
     
     
     
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
   
     
     
@@ -2827,18 +3136,6 @@
     
     
     
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
@@ -2903,59 +3200,12 @@
     
     
     
-      
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
   
     
     
     
     
       
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
-    
-  
-    
-    
-    
     
   
     
@@ -2989,6 +3239,12 @@
         <a class="post-tag btn btn-outline-primary" href="/tags/proxmox/">proxmox</a>
       
         
+        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+      
+        
         <a class="post-tag btn btn-outline-primary" href="/tags/active-directory/">active-directory</a>
       
         
@@ -2998,19 +3254,13 @@
         <a class="post-tag btn btn-outline-primary" href="/tags/dns/">dns</a>
       
         
-        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
-      
-        
-        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+        <a class="post-tag btn btn-outline-primary" href="/tags/storage/">storage</a>
       
         
         <a class="post-tag btn btn-outline-primary" href="/tags/firewall/">firewall</a>
       
         
         <a class="post-tag btn btn-outline-primary" href="/tags/hardware/">hardware</a>
-      
-        
-        <a class="post-tag btn btn-outline-primary" href="/tags/nat/">nat</a>
       
     </div>
   </section>
