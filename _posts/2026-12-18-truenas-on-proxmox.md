@@ -1,5 +1,5 @@
 ---
-title: "Running TrueNAS on Proxmox: Why My ZFS Pool Is Still Pending"
+title: "TrueNAS on Proxmox, Part 1: Why My ZFS Pool Is Still Pending"
 date: 2026-12-18 14:30:00 -0500
 categories: [Homelab, Infrastructure]
 tags: [truenas, proxmox, zfs, storage]
