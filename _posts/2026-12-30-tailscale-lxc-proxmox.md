@@ -41,7 +41,7 @@ An **LXC container** is an isolated Linux system that shares the Proxmox host's 
 
 ### Unprivileged container
 
-In an **unprivileged** container, the root user *inside* the container is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn't land as root on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).
+In an **unprivileged** container, the container's default admin account is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn't land with administrator privileges on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).
 
 ### TUN device
 
@@ -55,9 +55,12 @@ A **tailnet** is your private Tailscale network. Every device you sign in gets a
 
 **WireGuard** is the VPN protocol Tailscale is built on. It handles the encryption between devices. Tailscale adds the parts around it: signing in with an identity, handing out addresses, finding a path between devices, and access rules.
 
+![Why your own device shows a dash in tailscale status](/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png)
+**What you're looking at:** My own PC always shows a dash because there's no tunnel to itself. A line only flips to active when I send that device traffic.
+
 ### MagicDNS
 
-**MagicDNS** lets you reach a device by its name instead of its `100.x.x.x` address. It's why I could type `ping tailscale` and `ssh root@tailscale` instead of memorizing an IP.
+**MagicDNS** lets you reach a device by its name instead of its `100.x.x.x` address. It's why I could type `ping remote-access` and `ssh <user>@remote-access` instead of memorizing an IP.
 
 ### Tailscale SSH
 
@@ -105,17 +108,17 @@ Click **Create CT** (top right of the Proxmox UI) and fill in the tabs:
 
 - **General**
   - **CT ID:** `200`
-  - **Hostname:** `tailscale`
+  - **Hostname:** `remote-access`
   - **Unprivileged container:** checked
-  - Set a root password (keep it in a password manager)
+  - Set a password for the container's default admin account (keep it in a password manager)
   - **Start after created:** leave it **unchecked**. The TUN device has to be added before the container's first boot, because device changes don't apply to a running container.
 
-![Create CT General tab with ID 200 and hostname tailscale](/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png)
+![Create CT General tab with ID 200 and hostname remote-access](/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png)
 **What you're looking at:** The **General** tab of the Create LXC Container wizard.
 
 1. **CT ID** `200`: the container's number. Every later command, like `pct set 200`, refers to the container by this number.
-2. **Hostname** `tailscale`: the container's name. This is also the name MagicDNS later let me use, as in `ssh root@tailscale`.
-3. **Unprivileged container** is checked. Root inside the container is mapped to an ordinary user on the Proxmox host, so a breakout wouldn't land as root on the hypervisor.
+2. **Hostname** `remote-access`: the container's name. This is also the name MagicDNS later let me use, as in `ssh <user>@remote-access`.
+3. **Unprivileged container** is checked. The container's default admin account is mapped to an ordinary user on the Proxmox host, so a breakout wouldn't get administrator privileges on the hypervisor.
 
 **Why it matters:** The unprivileged choice is the safer default, but it has a cost: the container doesn't get the TUN device Tailscale needs. That's why step 3 exists.
 
@@ -207,7 +210,7 @@ ls -l /dev/net/tun
 ```
 
 ```
-crw-rw-rw- 1 root root 10, 200 ... /dev/net/tun
+crw-rw-rw- 1 <user> <group> 10, 200 ... /dev/net/tun
 ```
 
 The `c` at the start means it's a character device, and `10, 200` is the TUN device's major and minor number. If you see that, the container can create its Tailscale interface.
@@ -216,7 +219,7 @@ The `c` at the start means it's a character device, and `10, 200` is the TUN dev
 **What you're looking at:** The Proxmox host shell, where I gave the container access to the TUN device.
 
 1. `pct set 200 --dev0 /dev/net/tun` adds the host's TUN device to container 200 as its first passed-through device (`dev0`).
-2. `pct start 200` boots the container, and `pct enter 200` opens a shell inside it. Notice the prompt changes from the host to `root@tailscale`.
+2. `pct start 200` boots the container, and `pct enter 200` opens a shell inside it. Notice the prompt changes from the host to `<user>@remote-access`.
 3. `ls -l /dev/net/tun` inside the container. The line starts with `c` (a character device) and shows `10, 200`, the TUN device's major and minor numbers.
 
 **Why it matters:** This is the one extra step an unprivileged container needs. Without this device file, Tailscale can't create its `tailscale0` network interface. (Node name blurred.)
@@ -276,14 +279,14 @@ The command prints a login link. Open it in a browser and sign in.
 
 ### 6. Check the admin console and disable key expiry
 
-In the [Tailscale admin console](https://login.tailscale.com/admin/machines), the `tailscale` device showed **Connected** with an **SSH** badge, which means Tailscale SSH is on.
+In the [Tailscale admin console](https://login.tailscale.com/admin/machines), the `remote-access` device showed **Connected** with an **SSH** badge, which means Tailscale SSH is on.
 
 - Open the device's **⋯** menu and choose **Disable key expiry**.
 
-![Tailscale admin console showing the tailscale device connected with an SSH badge](/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png)
-**What you're looking at:** The `tailscale` device in the Tailscale admin console.
+![Tailscale admin console showing the remote-access device connected with an SSH badge](/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png)
+**What you're looking at:** The `remote-access` device in the Tailscale admin console.
 
-1. The device name, `tailscale`, which came from the container's hostname.
+1. The device name, `remote-access`, which came from the container's hostname.
 2. The **SSH** badge: Tailscale SSH is enabled on this device, thanks to `--ssh`.
 3. **Connected**: the device is online on my tailnet right now.
 4. The **⋯** menu, where **Disable key expiry** lives.
@@ -346,18 +349,18 @@ It showed the container reconnected to the tailnet automatically. That's the pro
 From my Mac's Terminal:
 
 ```bash
-ping -c 4 tailscale
+ping -c 4 remote-access
 ```
 
 - `-c 4` sends exactly four pings.
-- `tailscale` is the container's name, resolved by MagicDNS to its `100.x.x.x` address.
+- `remote-access` is the container's name, resolved by MagicDNS to its `100.x.x.x` address.
 
 Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the next ones were about 6 ms once a direct connection was established.
 
-![Ping from the Mac to tailscale](/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png)
+![Ping from the Mac to remote-access](/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png)
 **What you're looking at:** Four pings from my Mac to the container, by name.
 
-1. `ping -c 4 tailscale`. The name `tailscale` was turned into a `100.x.x.x` address by **MagicDNS**, so I didn't need to know the IP.
+1. `ping -c 4 remote-access`. The name `remote-access` was turned into a `100.x.x.x` address by **MagicDNS**, so I didn't need to know the IP.
 2. The first reply took about 86 ms, while Tailscale was still working out a path between the two devices.
 3. The next replies were about 6 ms, once a direct connection was set up.
 4. `4 packets transmitted, 4 packets received, 0.0% packet loss`.
@@ -367,22 +370,22 @@ Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while T
 ### 9. SSH in over Tailscale
 
 ```bash
-ssh root@tailscale
+ssh <user>@remote-access
 ```
 
 Three things happened:
 
 1. **Host key prompt.** SSH asked whether to trust the container. The ED25519 fingerprint SSH showed me matched the host key that was generated when the container was created (shown in the TASK OK log in step 2). That's how you know you're talking to *your* container and not an impostor.
 2. **Tailscale SSH check.** Tailscale asked for an extra browser approval (`https://login.tailscale.com/a/...`).
-3. **Success:** `Authentication checked with Tailscale SSH.` and the prompt `root@tailscale:~#`.
+3. **Success:** `Authentication checked with Tailscale SSH.` and the prompt `<user>@remote-access:~#`.
 
-![SSH success at root@tailscale](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success-root-tailscale.png)
+![SSH success at <user>@remote-access](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
 **What you're looking at:** My successful SSH login from the Mac.
 
 1. The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).
 2. Tailscale's extra browser check, which I approved.
 3. `Authentication checked with Tailscale SSH.`: Tailscale confirmed who I am, with no SSH key or password.
-4. The prompt `root@tailscale:~#`: I'm now inside the container.
+4. The prompt `<user>@remote-access:~#`: I'm now inside the container.
 
 **Why it matters:** This is the goal of the whole setup: a shell on my home lab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)
 
@@ -557,7 +560,7 @@ That `sda1 ... /mnt/pve/WD` line is the smoking gun: the host had a filesystem m
 My first SSH attempt looked frozen. The command I had typed was:
 
 ```
-`ssh root@tailscale`,
+`ssh <user>@remote-access`,
 ```
 
 I had copied the backticks and the comma along with the command. In zsh (the default Mac shell), backticks mean **command substitution**: run what's inside and replace it with its output. So SSH actually connected, but its output was swallowed, and afterwards I got `zsh: command not found: ^M`.
@@ -567,7 +570,7 @@ I had copied the backticks and the comma along with the command. In zsh (the def
 ![First SSH attempt typed with backticks](/assets/img/posts/tailscale-lxc-proxmox/23-ssh-first-attempt-backticks.png)
 **What you're looking at:** My first SSH attempt from the Mac.
 
-1. The prompt shows `ssh root@tailscale` with backticks around it, left over from copying formatted text.
+1. The prompt shows `ssh <user>@remote-access` with backticks around it, left over from copying formatted text.
 
 **Why it matters:** In zsh, backticks mean **command substitution**: run what's inside and replace it with its output. SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)
 
@@ -593,7 +596,6 @@ My first try at the remote update was `pt update`, which gave `command not found
 ## What's next
 
 - **Remote access to the whole server (parked):** right now only the container is on Tailscale. To open the Proxmox web UI from outside my house, I can either turn this container into a **subnet router** (a doorway into my home network) or install Tailscale directly on the Proxmox host. Later I'd lock access down with Tailscale ACLs.
-- **Remove Twingate:** now that Tailscale works, I plan to remove Twingate.
 - **Phase 2: Windows Server + Active Directory.** Install Windows Server, promote it to a domain controller, and join my Windows 11 client to the domain.
 - **Phase 3: Wazuh SIEM.** Install Wazuh and put agents on the domain controller, Windows 11, and my Ubuntu machines.
 - **Phase 4: Attack and detect.** Use Kali to run attacks, find them in Wazuh, and write detections.
