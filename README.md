@@ -1,28 +1,24 @@
 # abelkiros.github.io
 
-Source for my personal site: **[abelkiros.github.io](https://abelkiros.github.io/)**
+Source for my portfolio and technical journal: **[abelkiros.github.io](https://abelkiros.github.io/)**
 
-A single-file portfolio covering my work, writing, and journey into cybersecurity. Built from scratch — no frameworks, no build step, just HTML and CSS.
+I'm an aspiring cybersecurity analyst working in healthcare IT, studying cybersecurity at WGU. This site is where I document hands-on lab work: what I built, why each step matters, and what broke along the way.
 
-## About me
+## What's on the site
 
-I'm Abel Mengesha Kiros — a Customer Technology Support Technician at the University of Rochester Medical Center, working overnight Tier 2 support across Strong Memorial and Highland Hospitals. I'm pursuing a B.S. in Cybersecurity and Information Assurance at WGU, and my long-term goal is to move into a cybersecurity engineer role.
+- **Journal:** lab write-ups on my homelab (network segmentation with VLANs, Proxmox, TrueNAS and ZFS snapshots, Tailscale remote access) plus older labs like Active Directory, Nessus and an Azure Sentinel honeypot
+- **Projects:** the home SOC lab I'm building, phase by phase
+- **Experience, certifications and learning:** where I've been and what I'm studying now
 
-The site covers my experience, certifications, projects, and the personal journey behind why I'm doing this work.
+## How it's built
 
-## Stack
-
-- Single-file `index.html` (HTML + inline CSS + vanilla JS)
-- Google Fonts: Instrument Serif, IBM Plex Sans, JetBrains Mono
-- Hosted on GitHub Pages
-- Dark mode default, light mode toggle, persisted in `localStorage`
+- [Jekyll](https://jekyllrb.com/) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme
+- Posts are written in Markdown, with diagrams and screenshots placed inside each write-up
+- Source lives on the `portfolio-v2` branch, and the built site is served from GitHub Pages
+- Sensitive details (IPs, hostnames, serials, MACs, usernames) are redacted before anything is published
 
 ## Find me elsewhere
 
 - [LinkedIn](https://www.linkedin.com/in/abelkiros/)
 - [GitHub](https://github.com/abelkiros)
-- [Medium](https://medium.com/@abelkiros)
-
----
-
-© Abel Mengesha Kiros · Rochester, NY
+- [Homelab repo](https://github.com/abelkiros/homelab)
