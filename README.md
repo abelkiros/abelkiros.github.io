@@ -21,3 +21,7 @@ I'm an aspiring cybersecurity analyst working in healthcare IT, studying cyberse
 - [LinkedIn](https://www.linkedin.com/in/abelkiros/)
 - [GitHub](https://github.com/abelkiros)
 - [Homelab repo](https://github.com/abelkiros/homelab)
+
+---
+
+© Abel Mengesha Kiros
