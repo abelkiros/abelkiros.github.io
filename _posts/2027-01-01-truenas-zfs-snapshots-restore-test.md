@@ -286,7 +286,7 @@ If a clone was made from a snapshot, delete the clone first. See the tracing-pap
 
 - **Off-disk copy:** snapshots are on the same drive as the data. A later step is replicating or copying to somewhere else, so a dead disk doesn't take everything with it.
 - **Check the first scheduled run:** the daily task should stop showing **PENDING** after midnight.
-- **Wazuh:** next up is the Wazuh SIEM for the home SOC, part of [building my home SOC lab](/posts/building-my-home-soc/).
+- **Home SOC:** next up is rebuilding Active Directory on Windows Server 2025 (Phase 2), then the Wazuh SIEM and Sysmon (Phase 3), then Kali attack and detect (Phase 4), as part of [building my home SOC lab](/posts/building-my-home-soc/).
 
 This continues [TrueNAS on Proxmox, Part 1](/posts/truenas-on-proxmox/) and [Part 2](/posts/truenas-on-proxmox-fixed/).
 
