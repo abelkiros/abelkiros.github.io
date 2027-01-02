@@ -2237,6 +2237,396 @@
     <!-- combine -->
     
   
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
 
   
 
@@ -2766,7 +3156,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="4748 words"
+  title="4835 words"
 >
   <em>26 min</em> read</span>
 
@@ -2837,17 +3227,33 @@
 
 <p>An <strong>LXC container</strong> is an isolated Linux system that shares the Proxmox host’s kernel. It runs a full init system (systemd), so it feels like a small VM, but it’s much lighter: my container got 512 MB of RAM and was up in seconds. A <strong>virtual machine</strong> virtualizes the hardware and boots its own kernel, which gives stronger isolation but costs more memory and disk. For one small networking service, a container is the right size.</p>
 
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/concept-lxc-vs-vm.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/concept-lxc-vs-vm.png" alt="LXC container sharing the Proxmox host kernel compared with a virtual machine running its own kernel" loading="lazy"></a></p>
+
+<p><em>It’s a bit like choosing between an apartment in a shared building and a separate house with its own foundation.</em></p>
+
 <h3 id="unprivileged-container"><span class="me-2">Unprivileged container</span><a href="#unprivileged-container" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p>In an <strong>unprivileged</strong> container, the container’s default admin account is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn’t land with administrator privileges on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).</p>
+
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/concept-privileged-vs-unprivileged.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/concept-privileged-vs-unprivileged.png" alt="UID mapping in privileged and unprivileged LXC containers" loading="lazy"></a></p>
+
+<p><em>Think of a hotel guest who can use everything in their own room, but whose key card won’t open the staff offices.</em></p>
 
 <h3 id="tun-device"><span class="me-2">TUN device</span><a href="#tun-device" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p>A <strong>TUN device</strong> is a virtual network interface whose “other end” is a program instead of a physical network card. Programs ask the kernel for one through the file <code class="language-plaintext highlighter-rouge">/dev/net/tun</code>. Tailscale uses it to create its own interface, <code class="language-plaintext highlighter-rouge">tailscale0</code>. An unprivileged container doesn’t get <code class="language-plaintext highlighter-rouge">/dev/net/tun</code> unless you pass it through from the host.</p>
 
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/concept-tun-device.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/concept-tun-device.png" alt="Outbound packet path through the TUN device and tailscaled to a WireGuard peer" loading="lazy"></a></p>
+
+<p><em>It’s like dropping a letter in the mailbox by your door and letting the post office figure out how to deliver it.</em></p>
+
 <h3 id="tailnet"><span class="me-2">Tailnet</span><a href="#tailnet" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p>A <strong>tailnet</strong> is your private Tailscale network. Every device you sign in gets an address in the <code class="language-plaintext highlighter-rouge">100.64.0.0/10</code> range (the <code class="language-plaintext highlighter-rouge">100.x.x.x</code> addresses in my screenshots), and traffic between devices is encrypted.</p>
+
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/concept-tailnet.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/concept-tailnet.png" alt="Tailscale coordination server and encrypted WireGuard tunnels between tailnet devices" loading="lazy"></a></p>
+
+<p><em>Think of an invitation-only group chat where friends can talk privately even when they’re in different cities.</em></p>
 
 <h3 id="wireguard"><span class="me-2">WireGuard</span><a href="#wireguard" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2859,6 +3265,10 @@
 <h3 id="magicdns"><span class="me-2">MagicDNS</span><a href="#magicdns" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p><strong>MagicDNS</strong> lets you reach a device by its name instead of its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address. It’s why I could type <code class="language-plaintext highlighter-rouge">ping remote-access</code> and <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code> instead of memorizing an IP.</p>
+
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/concept-magicdns.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/concept-magicdns.png" alt="MagicDNS resolving the name remote-access with the local resolver" loading="lazy"></a></p>
+
+<p><em>It’s like tapping a friend’s name in your phone contacts, which already has their number saved.</em></p>
 
 <h3 id="tailscale-ssh"><span class="me-2">Tailscale SSH</span><a href="#tailscale-ssh" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -3059,7 +3469,7 @@ pct enter 200
 
 <p>The <code class="language-plaintext highlighter-rouge">c</code> at the start means it’s a character device, and <code class="language-plaintext highlighter-rouge">10, 200</code> is the TUN device’s major and minor number. If you see that, the container can create its Tailscale interface.</p>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png" alt="Host shell running pct set, pct start, pct enter, and ls -ldev/net/tun" loading="lazy"></a>
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png" alt="Host shell running pct set, pct start, pct enter, and checking the TUN device file" loading="lazy"></a>
 <strong>What you’re looking at:</strong> The Proxmox host shell, where I gave the container access to the TUN device.</p>
 
 <ol>
@@ -3232,7 +3642,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
   <li><code class="language-plaintext highlighter-rouge">remote-access</code> is the container’s name, resolved by MagicDNS to its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address.</li>
 </ul>
 
-<p>Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the next ones were about 6 ms once a direct connection was established.</p>
+<p>Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the rest came back in about 6, 6 and 16 ms.</p>
 
 <p><a href="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" alt="Ping from the Mac to remote-access" loading="lazy"></a>
 <strong>What you’re looking at:</strong> Four pings from my Mac to the container, by name.</p>
@@ -3240,11 +3650,11 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 <ol>
   <li><code class="language-plaintext highlighter-rouge">ping -c 4 remote-access</code>. The name <code class="language-plaintext highlighter-rouge">remote-access</code> was turned into a <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address by <strong>MagicDNS</strong>, so I didn’t need to know the IP.</li>
   <li>The first reply took about 86 ms, while Tailscale was still working out a path between the two devices.</li>
-  <li>The next replies were about 6 ms, once a direct connection was set up.</li>
+  <li>The next three replies took about 6, 6 and 16 ms.</li>
   <li><code class="language-plaintext highlighter-rouge">4 packets transmitted, 4 packets received, 0.0% packet loss</code>.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> Ping proves the two devices can reach each other over the tailnet. The drop from 86 ms to 6 ms shows Tailscale finding a faster, direct path after the first packet. (Username, computer name, and IPs redacted.)</p>
+<p><strong>Why it matters:</strong> Ping proves the two devices can reach each other over the tailnet. The slow first reply is typical while Tailscale sets up the connection; the later replies were much faster. (Username, computer name, and IPs redacted.)</p>
 
 <h3 id="9-ssh-in-over-tailscale"><span class="me-2">9. SSH in over Tailscale</span><a href="#9-ssh-in-over-tailscale" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -3261,8 +3671,8 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
   <li><strong>Success:</strong> <code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code> and the prompt <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access:~#</code>.</li>
 </ol>
 
-<p>![SSH success at <user>@remote-access](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
-**What you're looking at:** My successful SSH login from the Mac.</user></p>
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png" alt="SSH login succeeding on remote-access over Tailscale" loading="lazy"></a>
+<strong>What you’re looking at:</strong> My successful SSH login from the Mac.</p>
 
 <ol>
   <li>The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).</li>
