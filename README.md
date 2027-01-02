@@ -24,4 +24,4 @@ I'm an aspiring cybersecurity analyst working in healthcare IT, studying cyberse
 
 ---
 
-© Abel Mengesha Kiros
+© Abel Kiros
