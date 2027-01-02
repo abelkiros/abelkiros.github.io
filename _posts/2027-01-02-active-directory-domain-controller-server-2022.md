@@ -1,6 +1,6 @@
 ---
 title: "Active Directory Part 1: Windows Server 2022 Domain Controller Build"
-date: 2027-01-02 12:00:00 -0500
+date: 2027-01-02 00:30:00 -0500
 categories: [Homelab, Windows]
 tags: [active-directory, windows-server, dns, proxmox, homelab]
 description: I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server.
