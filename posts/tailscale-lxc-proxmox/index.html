@@ -2766,7 +2766,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="4720 words"
+  title="4748 words"
 >
   <em>26 min</em> read</span>
 
@@ -2839,7 +2839,7 @@
 
 <h3 id="unprivileged-container"><span class="me-2">Unprivileged container</span><a href="#unprivileged-container" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>In an <strong>unprivileged</strong> container, the root user <em>inside</em> the container is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn’t land as root on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).</p>
+<p>In an <strong>unprivileged</strong> container, the container’s default admin account is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn’t land with administrator privileges on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).</p>
 
 <h3 id="tun-device"><span class="me-2">TUN device</span><a href="#tun-device" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2853,9 +2853,12 @@
 
 <p><strong>WireGuard</strong> is the VPN protocol Tailscale is built on. It handles the encryption between devices. Tailscale adds the parts around it: signing in with an identity, handing out addresses, finding a path between devices, and access rules.</p>
 
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" alt="Why your own device shows a dash in tailscale status" loading="lazy"></a>
+<strong>What you’re looking at:</strong> My own PC always shows a dash because there’s no tunnel to itself. A line only flips to active when I send that device traffic.</p>
+
 <h3 id="magicdns"><span class="me-2">MagicDNS</span><a href="#magicdns" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p><strong>MagicDNS</strong> lets you reach a device by its name instead of its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address. It’s why I could type <code class="language-plaintext highlighter-rouge">ping tailscale</code> and <code class="language-plaintext highlighter-rouge">ssh root@tailscale</code> instead of memorizing an IP.</p>
+<p><strong>MagicDNS</strong> lets you reach a device by its name instead of its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address. It’s why I could type <code class="language-plaintext highlighter-rouge">ping remote-access</code> and <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code> instead of memorizing an IP.</p>
 
 <h3 id="tailscale-ssh"><span class="me-2">Tailscale SSH</span><a href="#tailscale-ssh" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2911,21 +2914,21 @@
   <li><strong>General</strong>
     <ul>
       <li><strong>CT ID:</strong> <code class="language-plaintext highlighter-rouge">200</code></li>
-      <li><strong>Hostname:</strong> <code class="language-plaintext highlighter-rouge">tailscale</code></li>
+      <li><strong>Hostname:</strong> <code class="language-plaintext highlighter-rouge">remote-access</code></li>
       <li><strong>Unprivileged container:</strong> checked</li>
-      <li>Set a root password (keep it in a password manager)</li>
+      <li>Set a password for the container’s default admin account (keep it in a password manager)</li>
       <li><strong>Start after created:</strong> leave it <strong>unchecked</strong>. The TUN device has to be added before the container’s first boot, because device changes don’t apply to a running container.</li>
     </ul>
   </li>
 </ul>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png" alt="Create CT General tab with ID 200 and hostname tailscale" loading="lazy"></a>
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/01-create-ct-general.png" alt="Create CT General tab with ID 200 and hostname remote-access" loading="lazy"></a>
 <strong>What you’re looking at:</strong> The <strong>General</strong> tab of the Create LXC Container wizard.</p>
 
 <ol>
   <li><strong>CT ID</strong> <code class="language-plaintext highlighter-rouge">200</code>: the container’s number. Every later command, like <code class="language-plaintext highlighter-rouge">pct set 200</code>, refers to the container by this number.</li>
-  <li><strong>Hostname</strong> <code class="language-plaintext highlighter-rouge">tailscale</code>: the container’s name. This is also the name MagicDNS later let me use, as in <code class="language-plaintext highlighter-rouge">ssh root@tailscale</code>.</li>
-  <li><strong>Unprivileged container</strong> is checked. Root inside the container is mapped to an ordinary user on the Proxmox host, so a breakout wouldn’t land as root on the hypervisor.</li>
+  <li><strong>Hostname</strong> <code class="language-plaintext highlighter-rouge">remote-access</code>: the container’s name. This is also the name MagicDNS later let me use, as in <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code>.</li>
+  <li><strong>Unprivileged container</strong> is checked. The container’s default admin account is mapped to an ordinary user on the Proxmox host, so a breakout wouldn’t get administrator privileges on the hypervisor.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> The unprivileged choice is the safer default, but it has a cost: the container doesn’t get the TUN device Tailscale needs. That’s why step 3 exists.</p>
@@ -3051,7 +3054,7 @@ pct enter 200
 
 <div class="language-plaintext highlighter-rouge"><div class="code-header">
         <span data-label-text="Plaintext"><i class="fas fa-code fa-fw small"></i></span>
-      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>crw-rw-rw- 1 root root 10, 200 ... /dev/net/tun
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>crw-rw-rw- 1 &lt;user&gt; &lt;group&gt; 10, 200 ... /dev/net/tun
 </code></div></div>
 
 <p>The <code class="language-plaintext highlighter-rouge">c</code> at the start means it’s a character device, and <code class="language-plaintext highlighter-rouge">10, 200</code> is the TUN device’s major and minor number. If you see that, the container can create its Tailscale interface.</p>
@@ -3061,7 +3064,7 @@ pct enter 200
 
 <ol>
   <li><code class="language-plaintext highlighter-rouge">pct set 200 --dev0 /dev/net/tun</code> adds the host’s TUN device to container 200 as its first passed-through device (<code class="language-plaintext highlighter-rouge">dev0</code>).</li>
-  <li><code class="language-plaintext highlighter-rouge">pct start 200</code> boots the container, and <code class="language-plaintext highlighter-rouge">pct enter 200</code> opens a shell inside it. Notice the prompt changes from the host to <code class="language-plaintext highlighter-rouge">root@tailscale</code>.</li>
+  <li><code class="language-plaintext highlighter-rouge">pct start 200</code> boots the container, and <code class="language-plaintext highlighter-rouge">pct enter 200</code> opens a shell inside it. Notice the prompt changes from the host to <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">ls -l /dev/net/tun</code> inside the container. The line starts with <code class="language-plaintext highlighter-rouge">c</code> (a character device) and shows <code class="language-plaintext highlighter-rouge">10, 200</code>, the TUN device’s major and minor numbers.</li>
 </ol>
 
@@ -3136,17 +3139,17 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 
 <h3 id="6-check-the-admin-console-and-disable-key-expiry"><span class="me-2">6. Check the admin console and disable key expiry</span><a href="#6-check-the-admin-console-and-disable-key-expiry" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>In the <a href="https://login.tailscale.com/admin/machines">Tailscale admin console</a>, the <code class="language-plaintext highlighter-rouge">tailscale</code> device showed <strong>Connected</strong> with an <strong>SSH</strong> badge, which means Tailscale SSH is on.</p>
+<p>In the <a href="https://login.tailscale.com/admin/machines">Tailscale admin console</a>, the <code class="language-plaintext highlighter-rouge">remote-access</code> device showed <strong>Connected</strong> with an <strong>SSH</strong> badge, which means Tailscale SSH is on.</p>
 
 <ul>
   <li>Open the device’s <strong>⋯</strong> menu and choose <strong>Disable key expiry</strong>.</li>
 </ul>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png" alt="Tailscale admin console showing the tailscale device connected with an SSH badge" loading="lazy"></a>
-<strong>What you’re looking at:</strong> The <code class="language-plaintext highlighter-rouge">tailscale</code> device in the Tailscale admin console.</p>
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/18-admin-console-device-connected.png" alt="Tailscale admin console showing the remote-access device connected with an SSH badge" loading="lazy"></a>
+<strong>What you’re looking at:</strong> The <code class="language-plaintext highlighter-rouge">remote-access</code> device in the Tailscale admin console.</p>
 
 <ol>
-  <li>The device name, <code class="language-plaintext highlighter-rouge">tailscale</code>, which came from the container’s hostname.</li>
+  <li>The device name, <code class="language-plaintext highlighter-rouge">remote-access</code>, which came from the container’s hostname.</li>
   <li>The <strong>SSH</strong> badge: Tailscale SSH is enabled on this device, thanks to <code class="language-plaintext highlighter-rouge">--ssh</code>.</li>
   <li><strong>Connected</strong>: the device is online on my tailnet right now.</li>
   <li>The <strong>⋯</strong> menu, where <strong>Disable key expiry</strong> lives.</li>
@@ -3221,21 +3224,21 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 
 <div class="language-bash highlighter-rouge"><div class="code-header">
         <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
-      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>ping <span class="nt">-c</span> 4 tailscale
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>ping <span class="nt">-c</span> 4 remote-access
 </code></div></div>
 
 <ul>
   <li><code class="language-plaintext highlighter-rouge">-c 4</code> sends exactly four pings.</li>
-  <li><code class="language-plaintext highlighter-rouge">tailscale</code> is the container’s name, resolved by MagicDNS to its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address.</li>
+  <li><code class="language-plaintext highlighter-rouge">remote-access</code> is the container’s name, resolved by MagicDNS to its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address.</li>
 </ul>
 
 <p>Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the next ones were about 6 ms once a direct connection was established.</p>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" alt="Ping from the Mac to tailscale" loading="lazy"></a>
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png" alt="Ping from the Mac to remote-access" loading="lazy"></a>
 <strong>What you’re looking at:</strong> Four pings from my Mac to the container, by name.</p>
 
 <ol>
-  <li><code class="language-plaintext highlighter-rouge">ping -c 4 tailscale</code>. The name <code class="language-plaintext highlighter-rouge">tailscale</code> was turned into a <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address by <strong>MagicDNS</strong>, so I didn’t need to know the IP.</li>
+  <li><code class="language-plaintext highlighter-rouge">ping -c 4 remote-access</code>. The name <code class="language-plaintext highlighter-rouge">remote-access</code> was turned into a <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address by <strong>MagicDNS</strong>, so I didn’t need to know the IP.</li>
   <li>The first reply took about 86 ms, while Tailscale was still working out a path between the two devices.</li>
   <li>The next replies were about 6 ms, once a direct connection was set up.</li>
   <li><code class="language-plaintext highlighter-rouge">4 packets transmitted, 4 packets received, 0.0% packet loss</code>.</li>
@@ -3247,7 +3250,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 
 <div class="language-bash highlighter-rouge"><div class="code-header">
         <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
-      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>ssh root@tailscale
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>ssh &lt;user&gt;@remote-access
 </code></div></div>
 
 <p>Three things happened:</p>
@@ -3255,17 +3258,17 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 <ol>
   <li><strong>Host key prompt.</strong> SSH asked whether to trust the container. The ED25519 fingerprint SSH showed me matched the host key that was generated when the container was created (shown in the TASK OK log in step 2). That’s how you know you’re talking to <em>your</em> container and not an impostor.</li>
   <li><strong>Tailscale SSH check.</strong> Tailscale asked for an extra browser approval (<code class="language-plaintext highlighter-rouge">https://login.tailscale.com/a/...</code>).</li>
-  <li><strong>Success:</strong> <code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code> and the prompt <code class="language-plaintext highlighter-rouge">root@tailscale:~#</code>.</li>
+  <li><strong>Success:</strong> <code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code> and the prompt <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access:~#</code>.</li>
 </ol>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success-root-tailscale.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success-root-tailscale.png" alt="SSH success at root@tailscale" loading="lazy"></a>
-<strong>What you’re looking at:</strong> My successful SSH login from the Mac.</p>
+<p>![SSH success at <user>@remote-access](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
+**What you're looking at:** My successful SSH login from the Mac.</user></p>
 
 <ol>
   <li>The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).</li>
   <li>Tailscale’s extra browser check, which I approved.</li>
   <li><code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code>: Tailscale confirmed who I am, with no SSH key or password.</li>
-  <li>The prompt <code class="language-plaintext highlighter-rouge">root@tailscale:~#</code>: I’m now inside the container.</li>
+  <li>The prompt <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access:~#</code>: I’m now inside the container.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> This is the goal of the whole setup: a shell on my home lab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)</p>
@@ -3491,7 +3494,7 @@ systemctl disable <span class="nt">--now</span> mnt-pve-WD.mount
 
 <div class="language-plaintext highlighter-rouge"><div class="code-header">
         <span data-label-text="Plaintext"><i class="fas fa-code fa-fw small"></i></span>
-      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>`ssh root@tailscale`,
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code>`ssh &lt;user&gt;@remote-access`,
 </code></div></div>
 
 <p>I had copied the backticks and the comma along with the command. In zsh (the default Mac shell), backticks mean <strong>command substitution</strong>: run what’s inside and replace it with its output. So SSH actually connected, but its output was swallowed, and afterwards I got <code class="language-plaintext highlighter-rouge">zsh: command not found: ^M</code>.</p>
@@ -3502,7 +3505,7 @@ systemctl disable <span class="nt">--now</span> mnt-pve-WD.mount
 <strong>What you’re looking at:</strong> My first SSH attempt from the Mac.</p>
 
 <ol>
-  <li>The prompt shows <code class="language-plaintext highlighter-rouge">ssh root@tailscale</code> with backticks around it, left over from copying formatted text.</li>
+  <li>The prompt shows <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code> with backticks around it, left over from copying formatted text.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> In zsh, backticks mean <strong>command substitution</strong>: run what’s inside and replace it with its output. SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)</p>
@@ -3535,7 +3538,6 @@ systemctl disable <span class="nt">--now</span> mnt-pve-WD.mount
 
 <ul>
   <li><strong>Remote access to the whole server (parked):</strong> right now only the container is on Tailscale. To open the Proxmox web UI from outside my house, I can either turn this container into a <strong>subnet router</strong> (a doorway into my home network) or install Tailscale directly on the Proxmox host. Later I’d lock access down with Tailscale ACLs.</li>
-  <li><strong>Remove Twingate:</strong> now that Tailscale works, I plan to remove Twingate.</li>
   <li><strong>Phase 2: Windows Server + Active Directory.</strong> Install Windows Server, promote it to a domain controller, and join my Windows 11 client to the domain.</li>
   <li><strong>Phase 3: Wazuh SIEM.</strong> Install Wazuh and put agents on the domain controller, Windows 11, and my Ubuntu machines.</li>
   <li><strong>Phase 4: Attack and detect.</strong> Use Kali to run attacks, find them in Wazuh, and write detections.</li>
