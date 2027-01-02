@@ -4,7 +4,7 @@
   <id>https://abelkiros.github.io/</id>
   <title>Abel Kiros</title>
   <subtitle>Passionate about technology, protecting data, and securing the systems people depend on. Driven by curiosity, integrity, and a commitment to doing what's right.</subtitle>
-  <updated>2027-01-01T20:46:13-05:00</updated>
+  <updated>2027-01-02T03:10:40-05:00</updated>
   <author>
     <name>Abel Kiros</name>
     <uri>https://abelkiros.github.io/</uri>
@@ -17,6 +17,32 @@
   <icon>/assets/img/favicons/favicon.ico</icon>
   <logo>/assets/img/favicons/favicon-96x96.png</logo>
 
+
+  
+  <entry>
+    <title>Active Directory Part 1: Windows Server 2022 Domain Controller Build</title>
+    <link href="https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/" rel="alternate" type="text/html" title="Active Directory Part 1: Windows Server 2022 Domain Controller Build" />
+    <published>2027-01-02T00:30:00-05:00</published>
+  
+    <updated>2027-01-02T00:30:00-05:00</updated>
+  
+    <id>https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/</id>
+    <content type="text/html" src="https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/" />
+    <author>
+      <name>Abel Kiros</name>
+    </author>
+
+  
+    
+    <category term="Homelab" />
+    
+    <category term="Windows" />
+    
+  
+
+  <summary>I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server.</summary>
+
+  </entry>
 
   
   <entry>
@@ -119,32 +145,6 @@
   
 
   <summary>I installed TrueNAS and attached a 1 TB external drive. When I tried to create a ZFS pool, TrueNAS reported the same missing serial number for both disks.</summary>
-
-  </entry>
-
-  
-  <entry>
-    <title>How Many Virtual Machines Can I Run on My Homelab?</title>
-    <link href="https://abelkiros.github.io/posts/homelab-vm-capacity/" rel="alternate" type="text/html" title="How Many Virtual Machines Can I Run on My Homelab?" />
-    <published>2026-12-18T14:00:00-05:00</published>
-  
-    <updated>2026-12-18T14:00:00-05:00</updated>
-  
-    <id>https://abelkiros.github.io/posts/homelab-vm-capacity/</id>
-    <content type="text/html" src="https://abelkiros.github.io/posts/homelab-vm-capacity/" />
-    <author>
-      <name>Abel Kiros</name>
-    </author>
-
-  
-    
-    <category term="Homelab" />
-    
-    <category term="Infrastructure" />
-    
-  
-
-  <summary>I worked out a memory budget for my 32 GB Proxmox host to see what an i7, DDR5 or more RAM would change.</summary>
 
   </entry>
 

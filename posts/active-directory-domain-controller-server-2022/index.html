@@ -1,0 +1,7344 @@
+<!doctype html>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- `site.alt_lang` can specify a language different from the UI -->
+<html
+  lang="en">
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1b1e">
+  <meta
+    name="viewport"
+    content="width=device-width, user-scalable=no initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
+  ><!-- Setup Open Graph image -->
+
+  
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Active Directory Part 1: Windows Server 2022 Domain Controller Build" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server." />
+<meta name="twitter:description" property="og:description" content="I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server." />
+<link rel="canonical" href="https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/" />
+<meta property="og:url" content="https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/" />
+<meta property="og:site_name" content="Abel Kiros" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2027-01-02T00:30:00-05:00" />
+<meta property="article:modified_time" content="2027-01-02T00:30:00-05:00" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Active Directory Part 1: Windows Server 2022 Domain Controller Build" />
+<meta name="twitter:site" content="@abellcodes" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2027-01-02T00:30:00-05:00","datePublished":"2027-01-02T00:30:00-05:00","description":"I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server.","headline":"Active Directory Part 1: Windows Server 2022 Domain Controller Build","mainEntityOfPage":{"@type":"WebPage","@id":"https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/"},"url":"https://abelkiros.github.io/posts/active-directory-domain-controller-server-2022/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <title>Active Directory Part 1: Windows Server 2022 Domain Controller Build | Abel Kiros</title>
+
+  <link rel="icon" href="/assets/ak.svg" type="image/svg+xml">
+
+
+  <!-- Resource Hints -->
+  
+    
+      
+        <link rel="preconnect" href="https://fonts.googleapis.com" >
+      
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" >
+      
+    
+      
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      
+        <link rel="dns-prefetch" href="https://fonts.gstatic.com" >
+      
+    
+      
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" >
+      
+        <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" >
+      
+    
+  
+
+  <!-- Bootstrap -->
+  
+
+  <!-- Theme style -->
+  <link rel="stylesheet" href="/assets/css/jekyll-theme-chirpy.css">
+
+  <!-- Web Font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Source+Sans+Pro:wght@400;600;700;900&display=swap">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/css/all.min.css">
+
+  <!-- 3rd-party Dependencies -->
+
+  
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tocbot@4/dist/tocbot.min.css">
+  
+
+  
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/loading-attribute-polyfill@2/dist/loading-attribute-polyfill.min.css">
+  
+
+  
+    <!-- Image Popup -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3/dist/css/glightbox.min.css">
+  
+
+  <!-- Scripts -->
+
+  <script src="/assets/js/dist/theme.min.js"></script>
+
+  <!-- JS selector for site. -->
+
+<!-- commons -->
+
+
+
+<!-- layout specified -->
+
+
+  
+
+  
+    <!-- image lazy-loading & popup & clipboard -->
+    
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+  
+    
+
+    
+
+  
+
+
+
+  <script defer src="https://cdn.jsdelivr.net/combine/npm/simple-jekyll-search@1/dest/simple-jekyll-search.min.js,npm/loading-attribute-polyfill@2/dist/loading-attribute-polyfill.umd.min.js,npm/glightbox@3/dist/js/glightbox.min.js,npm/clipboard@2/dist/clipboard.min.js,npm/dayjs@1/dayjs.min.js,npm/dayjs@1/locale/en.js,npm/dayjs@1/plugin/relativeTime.js,npm/dayjs@1/plugin/localizedFormat.js,npm/tocbot@4/dist/tocbot.min.js"></script>
+
+
+
+
+
+
+
+<script defer src="/assets/js/dist/post.min.js"></script>
+
+
+
+<!-- Pageviews -->
+
+  
+
+  
+
+
+
+  
+    <!-- PWA -->
+    
+
+    <!-- Web Analytics -->
+    
+  
+
+  <!-- A placeholder to allow defining custom metadata -->
+
+</head>
+
+
+  <body>
+    <!-- The Side Bar -->
+
+<aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
+  <header class="profile-wrapper">
+    <a href="/" id="avatar" class="rounded-circle"><img src="/assets/ak.svg" width="112" height="112" alt="Abel Kiros home" onerror="this.style.display='none'"></a>
+
+    <a class="site-title d-block" href="/">Abel Kiros</a>
+    <p class="site-subtitle fst-italic mb-0">Always learning. Always building.</p>
+  </header>
+  <!-- .profile-wrapper -->
+
+  <nav class="flex-column flex-grow-1 w-100 ps-0">
+    <ul class="nav">
+      <!-- home -->
+      <li class="nav-item">
+        <a href="/" class="nav-link">
+          <i class="fa-fw fas fa-home"></i>
+          <span>Home</span>
+        </a>
+      </li>
+      <!-- the real tabs -->
+      
+        <li class="nav-item">
+          <a href="/journal/" class="nav-link">
+            <i class="fa-fw fas fa-pen-nib"></i>
+            
+
+            <span>Homelab Journey</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/projects/" class="nav-link">
+            <i class="fa-fw fas fa-server"></i>
+            
+
+            <span>Projects</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/experience/" class="nav-link">
+            <i class="fa-fw fas fa-briefcase"></i>
+            
+
+            <span>Experience</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/certifications/" class="nav-link">
+            <i class="fa-fw fas fa-certificate"></i>
+            
+
+            <span>Certifications</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/learning/" class="nav-link">
+            <i class="fa-fw fas fa-book-open"></i>
+            
+
+            <span>Continuous Learning</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/categories/" class="nav-link">
+            <i class="fa-fw fas fa-stream"></i>
+            
+
+            <span>Categories</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/tags/" class="nav-link">
+            <i class="fa-fw fas fa-tags"></i>
+            
+
+            <span>Tags</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/archives/" class="nav-link">
+            <i class="fa-fw fas fa-archive"></i>
+            
+
+            <span>Archives</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+        <li class="nav-item">
+          <a href="/about/" class="nav-link">
+            <i class="fa-fw fas fa-user"></i>
+            
+
+            <span>About</span>
+          </a>
+        </li>
+        <!-- .nav-item -->
+      
+    </ul>
+  </nav>
+
+  <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
+    
+      <button type="button" id="mode-toggle" aria-label="Switch Mode">
+        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+      </button>
+    
+
+    
+
+      
+        <a
+          href="https://github.com/abelkiros"
+          aria-label="github"
+          
+
+          
+            target="_blank"
+            
+          
+
+          
+
+          
+            rel="noopener noreferrer"
+          
+        >
+          <i class="fab fa-github"></i>
+        </a>
+      
+    
+          
+      
+
+      
+        <a
+          href="https://x.com/abellcodes"
+          aria-label="X"
+          
+
+          
+            target="_blank"
+            
+          
+
+          
+
+          
+            rel="noopener noreferrer"
+          
+        >
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+      
+    
+          
+      
+
+      
+        <a
+          href="https://www.linkedin.com/in/abelkiros/"
+          aria-label="linkedin"
+          
+
+          
+            target="_blank"
+            
+          
+
+          
+
+          
+            rel="noopener noreferrer"
+          
+        >
+          <i class="fab fa-linkedin"></i>
+        </a>
+      
+    
+          
+      
+
+      
+        <a
+          href="https://medium.com/@abelkiros"
+          aria-label="medium"
+          
+
+          
+            target="_blank"
+            
+          
+
+          
+
+          
+            rel="noopener noreferrer"
+          
+        >
+          <i class="fab fa-medium"></i>
+        </a>
+      
+    
+
+    
+      <script>
+        (() => {
+          const button = document.getElementById('mode-toggle');
+          if (!button || !window.Theme || !Theme.isToggleable) return;
+          button.addEventListener('click', () => {
+            Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
+          });
+        })();
+      </script>
+    
+  </div>
+  <!-- .sidebar-bottom -->
+</aside>
+<!-- #sidebar -->
+
+
+    <div id="main-wrapper" class="d-flex justify-content-center">
+      <div class="container d-flex flex-column px-xxl-5">
+        <!-- The Top Bar -->
+
+<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
+  <div
+    id="topbar"
+    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
+  >
+    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
+      <i class="fas fa-bars fa-fw"></i>
+    </button>
+
+    <div id="topbar-title">
+      Post
+    </div>
+
+    <search id="search" class="align-items-center">
+      <i class="fas fa-search fa-fw"></i>
+      <input
+        class="form-control"
+        id="search-input"
+        type="search"
+        aria-label="search"
+        autocomplete="off"
+        placeholder="Search..."
+      >
+    </search>
+
+    <div class="topbar-tools d-flex align-items-center">
+      <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
+        <i class="fas fa-search fa-fw"></i>
+      </button>
+
+      <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">Cancel</button>
+    </div>
+  </div>
+</header>
+
+
+        <div class="row flex-grow-1">
+          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
+            
+              <!-- Refactor the HTML structure -->
+
+
+
+<!--
+  In order to allow a wide table to scroll horizontally,
+  we suround the markdown table with `<div class="table-wrapper">` and `</div>`
+-->
+
+
+
+<!--
+  Fixed kramdown code highlight rendering:
+  https://github.com/penibelst/jekyll-compress-html/issues/101
+  https://github.com/penibelst/jekyll-compress-html/issues/71#issuecomment-188144901
+-->
+
+
+
+<!-- Change the icon of checkbox -->
+
+
+
+<!-- Handle images -->
+
+
+
+
+  
+  
+
+  
+    
+      
+      
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+
+  
+
+
+<!-- Add header for code snippets -->
+
+
+
+<!-- Create heading anchors -->
+
+
+
+
+
+  
+  
+
+  
+    
+    
+
+    
+      
+        
+        
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+
+    
+  
+
+  
+  
+
+  
+    
+    
+
+    
+      
+        
+        
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+
+    
+  
+
+  
+  
+
+  
+
+  
+  
+
+  
+
+
+
+
+<!-- return -->
+
+
+
+
+
+
+
+
+
+
+<article class="px-1" data-toc="true">
+  <header>
+    <h1 data-toc-skip>Active Directory Part 1: Windows Server 2022 Domain Controller Build</h1>
+    
+      <p class="post-desc fw-light mb-4">I built a Windows Server 2022 Core VM on Proxmox, renamed it DC01, and promoted it to the first domain controller of a new forest, with DNS on the same server.</p>
+    
+
+    <div class="post-meta text-muted">
+      <!-- published date -->
+      <span>
+        Posted
+        <!--
+  Date format snippet
+  See: ${JS_ROOT}/modules/components/locale-datetime.js
+-->
+
+
+
+
+<time
+  
+  data-ts="1798867800"
+  data-df="ll"
+  
+    data-bs-toggle="tooltip" data-bs-placement="bottom"
+  
+>
+  Jan  2, 2027
+</time>
+
+      </span>
+
+      <!-- lastmod date -->
+      
+
+      
+
+      <div class="d-flex justify-content-between">
+        <!-- author(s) -->
+        <span>
+          
+
+          By
+
+          <em>
+            
+              <a href="https://github.com/abelkiros">Abel Kiros</a>
+            
+          </em>
+        </span>
+
+        <div>
+          <!-- pageviews -->
+          
+
+          <!-- read time -->
+          <!-- Calculate the post's reading time, and display the word count in tooltip -->
+
+
+
+<!-- words per minute -->
+
+
+
+
+
+
+
+
+
+
+<!-- return element -->
+<span
+  class="readtime"
+  data-bs-toggle="tooltip"
+  data-bs-placement="bottom"
+  title="4351 words"
+>
+  <em>24 min</em> read</span>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+    <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
+      <span class="label text-truncate">Active Directory Part 1: Windows Server 2022 Domain Controller Build</span>
+      <button type="button" class="toc-trigger btn me-1">
+        <i class="fa-solid fa-list-ul fa-fw"></i>
+      </button>
+    </div>
+
+    <button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm">
+      <span class="label ps-2 pe-1">Contents</span>
+      <i class="fa-solid fa-angle-right fa-fw"></i>
+    </button>
+
+    <dialog id="toc-popup" class="p-0">
+      <div class="header d-flex flex-row align-items-center justify-content-between">
+        <div class="label text-truncate py-2 ms-4">Active Directory Part 1: Windows Server 2022 Domain Controller Build</div>
+        <button id="toc-popup-close" type="button" class="btn-close btn-sm mx-3" aria-label="Close"></button>
+      </div>
+      <div id="toc-popup-content" class="px-4 py-3 pb-4"></div>
+    </dialog>
+  
+
+  <div class="content">
+    <p>Here’s how I built a Windows Server 2022 domain controller on Proxmox. The domain name and IP addresses below are examples.</p>
+
+<blockquote class="prompt-info">
+  <p><strong>Summary</strong> (Part 1 complete)</p>
+
+  <ul>
+    <li>What I built: a Windows Server 2022 (Server Core) VM on Proxmox, renamed DC01, with a static IP, Remote Desktop, and the AD DS role.</li>
+    <li>What I did: promoted it to the first domain controller of a new forest, <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> (short name LAB), with DNS on the same server.</li>
+    <li>The catch: the first promotion failed on a weak Safe Mode password. Nothing changed, and the retry worked.</li>
+  </ul>
+</blockquote>
+
+<blockquote class="prompt-tip">
+  <p><strong>Skills demonstrated in this homelab</strong></p>
+
+  <ul>
+    <li>Proxmox VM setup: built VM 101 (2 vCPU, 4 GB RAM, 50 GB disk, e1000 NIC) on the Homelab VLAN and installed Windows Server 2022 (Server Core).</li>
+    <li>Windows Server Core administration: configured the server entirely from PowerShell, with no GUI.</li>
+    <li>Static IP configuration: checked that the address didn’t respond to ping, removed the old DHCP route, and set 192.168.x.x/24 with New-NetIPAddress.</li>
+    <li>Remote access: enabled RDP with a registry change and a firewall rule, then connected with mstsc.</li>
+    <li>Active Directory deployment: installed the AD DS role and promoted DC01 to a new forest, which created the AD-integrated DNS zone for the domain.</li>
+    <li>Verification: confirmed the domain and NetBIOS name with Get-ADDomain, and confirmed the new FQDN in the RDP certificate.</li>
+    <li>DNS configuration: pointed DC01 at itself, set the router as a DNS forwarder, and tested A, SRV and internet lookups.</li>
+    <li>Domain naming: chose a <code class="language-plaintext highlighter-rouge">home.arpa</code> domain (RFC 8375) and set an explicit NetBIOS name.</li>
+    <li>Troubleshooting: fixed a parameter typo, a registry path with a stray space, a failed RDP login, and a failed promotion prerequisite check.</li>
+  </ul>
+</blockquote>
+
+<h2 id="key-concepts"><span class="me-2">Key concepts</span><a href="#key-concepts" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<h3 id="domain"><span class="me-2">Domain</span><a href="#domain" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>A <strong>domain</strong> is a group of computers and users managed from one place, with one shared set of accounts and rules. Think of a neighborhood with one address book: everyone in it is listed there, and everyone checks against the same list.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-domain.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-domain.png" alt="Diagram of the ad.lab.home.arpa domain" loading="lazy"></a></p>
+
+<p><em>It’s like having one employee badge that opens every office in the building. Without it, you’d need a separate badge for each office, and someone would have to keep track of all of them.</em></p>
+
+<h3 id="forest"><span class="me-2">Forest</span><a href="#forest" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>The <strong>forest</strong> is the top-level container in Active Directory. It can hold more than one domain, and it is the real security boundary. Creating my first domain also created the forest, like founding a city when you build its first neighborhood.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-forest-microsoft.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-forest-microsoft.png" alt="Diagram of an Active Directory forest" loading="lazy"></a></p>
+
+<p><em>You can compare it to a company with several branches. The branches already trust each other, but a different company across the street doesn’t get in unless someone makes a separate agreement.</em></p>
+
+<h3 id="domain-controller"><span class="me-2">Domain controller</span><a href="#domain-controller" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>A <strong>domain controller</strong> is a Windows Server running AD DS that holds a writable copy of the domain database, NTDS.dit: every user, computer and group, their password hashes, and their group memberships. It is also the Key Distribution Center for Kerberos. When someone signs in as LAB\Administrator, the client first uses DNS to find a DC (an SRV record lookup), then sends the sign-in request. DC01 checks the credentials against its database and either issues a Kerberos ticket or denies access. The DC also runs DNS for the domain, serves Group Policy from SYSVOL, and replicates its database to any other DCs added later, so one can fail without taking down logins. DC01 is the neighborhood’s front desk: when someone signs in, DC01 checks their ID.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-domain-controller.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-domain-controller.png" alt="Diagram of domain controller DC01" loading="lazy"></a></p>
+
+<p><em>Signing in is a lot like checking into a hotel. You find the reception desk and prove who you are, then either get a key card or get turned away. It’s the bouncer and the phone book for the whole network in one: it knows everyone who’s allowed in, checks IDs at the door, and tells computers where to find each other.</em></p>
+
+<h3 id="dns"><span class="me-2">DNS</span><a href="#dns" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p><strong>DNS</strong> is the phone book that turns names like <code class="language-plaintext highlighter-rouge">dc01.ad.lab.home.arpa</code> into IP addresses. It is organized like a tree, read right to left: arpa, then home, then lab, then ad, then dc01. Computers find domain controllers through special DNS records (SRV records), so AD doesn’t work without DNS, which is why the promotion installed DNS on DC01. Two record types matter most here: an A record maps a name to an IPv4 address (the street address), and an SRV record maps a service to a server and port (the lobby sign saying which door LDAP is behind).</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-dns.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-dns.png" alt="Diagram of DNS name lookup for the lab domain" loading="lazy"></a></p>
+
+<p><em>Imagine mailing a package from somewhere unfamiliar: start with the country, then narrow it down to the city, the street, and the house. If your local post office doesn’t know where to send it, it hands the package to another post office.</em></p>
+
+<h3 id="static-ip-vs-dhcp"><span class="me-2">Static IP vs DHCP</span><a href="#static-ip-vs-dhcp" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>A <strong>DHCP address</strong> is borrowed and can change. A <strong>static IP</strong> is set by hand and never moves. A domain controller needs a static IP because every domain-joined computer needs a predictable address for its DNS server.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-static-vs-dhcp.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-static-vs-dhcp.png" alt="Diagram comparing static IP and DHCP" loading="lazy"></a></p>
+
+<p><em>Borrowing an address is fine for most devices, like taking whichever hotel room is free that night. The main office, though, needs to stay where it is so everyone can keep finding it.</em></p>
+
+<h3 id="sysvol"><span class="me-2">SYSVOL</span><a href="#sysvol" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p><strong>SYSVOL</strong> is the shared folder on every domain controller that holds Group Policy files and logon scripts. Computers in the domain read their rules from it.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-sysvol.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-sysvol.png" alt="Diagram of the SYSVOL share" loading="lazy"></a></p>
+
+<p><em>Think of a notice board in a staff room where the workplace rules are posted. Everyone reads the same board when they arrive, so nobody has to go desk to desk to explain a change.</em></p>
+
+<h3 id="netbios-name"><span class="me-2">NetBIOS name</span><a href="#netbios-name" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>The <strong>NetBIOS name</strong> is the short, older-style domain name, up to 15 characters. Here it’s LAB, which is why logins look like LAB\Administrator. I set it explicitly, because otherwise Windows would have taken the first label and used AD.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-netbios.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-netbios.png" alt="Diagram of the DNS name and NetBIOS name LAB" loading="lazy"></a></p>
+
+<p><em>Think of someone who goes by both a full name and a shorter nickname. Either one gets you to the same person, but the shorter one is quicker to write down.</em></p>
+
+<h3 id="dsrm-password"><span class="me-2">DSRM password</span><a href="#dsrm-password" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>The <strong>Directory Services Restore Mode password</strong> is the emergency recovery key set when the forest is created. It signs in to a local repair mode when Active Directory itself won’t start. It must meet complexity rules, which is what tripped the first attempt, and it lives in the password manager, never in notes.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-dsrm.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-dsrm.png" alt="Diagram of Directory Services Restore Mode" loading="lazy"></a></p>
+
+<p><em>It’s like keeping a spare key to a shop in a safe at home. You won’t need it on a normal day, but it gets you inside to make repairs if the main entrance stops working.</em></p>
+
+<h3 id="rdp"><span class="me-2">RDP</span><a href="#rdp" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p><strong>Remote Desktop Protocol</strong> lets me reach the server’s screen from my PC. Enabling it took two changes: flipping the <code class="language-plaintext highlighter-rouge">fDenyTSConnections</code> registry value to 0 and opening the Remote Desktop firewall rule.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-rdp.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-rdp.png" alt="Diagram of Remote Desktop access to DC01" loading="lazy"></a></p>
+
+<p><em>Imagine using another computer without leaving your desk. Its screen appears on your screen, and you control it with your own keyboard and mouse.</em></p>
+
+<h3 id="powershell"><span class="me-2">PowerShell</span><a href="#powershell" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p><strong>PowerShell</strong> is the command line I used to configure the server. Each command is a verb-noun pair, like <code class="language-plaintext highlighter-rouge">Install-ADDSForest</code>, and each parameter starts with a dash and tells the command how to run. I kept the Step 8 command on one line so it’s easy to copy.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-powershell.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/ad-concept-powershell.png" alt="Diagram of a PowerShell command and the pipeline" loading="lazy"></a></p>
+
+<p><em>It’s a bit like ordering a sandwich: say what you want, then add the details, like which bread and toppings to use. Once that’s done, another step can pick up where the first one left off.</em></p>
+
+<h2 id="active-directory-as-a-tree"><span class="me-2">Active Directory as a tree</span><a href="#active-directory-as-a-tree" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<blockquote class="prompt-info">
+  <p><strong>Who this section is for:</strong> it’s a refresher I can come back to, and a mini-tutorial for peers with no Active Directory background. No prior AD knowledge is needed. It covers how AD is organized, the hierarchy of forest, domain, OUs and objects, what my forest looks like right now, and a short recap.</p>
+</blockquote>
+
+<h3 id="what-active-directory-is"><span class="me-2">What Active Directory is</span><a href="#what-active-directory-is" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>Active Directory Domain Services (AD DS) is Microsoft’s directory service. It is a central database of users, computers and groups, plus the services that use it. Kerberos handles authentication (proving who you are), group membership and permissions handle authorization (what you’re allowed to do), LDAP is how programs query the directory, and Group Policy pushes settings. Domain controllers store the database and replicate it to each other.</p>
+
+<p><em>Without AD, every computer keeps its own list of users and passwords. With AD, there’s one list that every computer trusts, so you sign in once with one account, and IT manages access from one place. That’s why so many company networks run on it, and why it’s the heart of identity and access management (IAM).</em></p>
+
+<h3 id="the-hierarchy-forest-domain-ou-objects"><span class="me-2">The hierarchy: forest, domain, OU, objects</span><a href="#the-hierarchy-forest-domain-ou-objects" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>AD is a hierarchical directory. The forest is the outermost container and the security boundary. Inside it, each tree starts with a root domain, and child domains sit below it. Organizational units (OUs) are folders inside a domain, used to group objects and to apply Group Policy or delegate admin rights. Objects are the leaves: users, computers and groups. Every object has a distinguished name that spells out its path from the leaf up to the root, like <code class="language-plaintext highlighter-rouge">CN=lab.admin,OU=Lab-Users,DC=ad,DC=lab,DC=home,DC=arpa</code>.</p>
+
+<p><em>It’s the same idea as folders on a computer. The forest is the whole drive, the domain is a top-level folder, OUs are subfolders, and users and computers are the files inside them.</em></p>
+
+<h3 id="my-forest-right-now-and-where-its-going"><span class="me-2">My forest right now, and where it’s going</span><a href="#my-forest-right-now-and-where-its-going" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>Right now my forest has one domain, <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code>, which is also the forest root. It holds the built-in Domain Controllers OU with DC01 inside. In Part 2 I’ll add my own OUs for users, computers and groups, move lab.admin and the Win11 client into them, and point Group Policy at those OUs instead of at the whole domain.</p>
+
+<p><em>The building is open with just the front desk staffed. Next I set up departments and put people and computers in the right ones.</em></p>
+
+<h3 id="quick-recap-check-yourself"><span class="me-2">Quick recap (check yourself)</span><a href="#quick-recap-check-yourself" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<ul>
+  <li>What’s the difference between a forest and a domain? The forest is the outer security boundary; a domain is a set of accounts and policies, and related domains form a tree.</li>
+  <li>What is an OU for? Grouping objects so you can apply Group Policy or delegate admin rights to just that group.</li>
+  <li>Why does AD need DNS? Computers find domain controllers through DNS SRV records, so no DNS means no domain logins.</li>
+  <li>Why does a domain controller need a static IP? Every domain-joined computer needs a predictable address for its DNS server.</li>
+</ul>
+
+<h2 id="step-1---server-core-install"><span class="me-2">Step 1 - Server Core install</span><a href="#step-1---server-core-install" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<p>I chose the Windows Server 2022 180-day evaluation ISO and created VM 101 on Proxmox node pve (2 CPUs, 4 GB RAM, 50 GB disk). I installed Windows Server 2022 without Desktop Experience (Server Core), so everything is done in PowerShell. Logged in as Administrator.</p>
+
+<h2 id="step-2---check-networking"><span class="me-2">Step 2 - Check networking</span><a href="#step-2---check-networking" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Get-NetIPConfiguration</span><span class="w">
+</span></code></div></div>
+
+<p>Adapter Ethernet (Intel PRO/1000, e1000, works without extra drivers), DHCP address 192.168.x.200, gateway 192.168.x.1, DNS 192.168.x.1 (Homelab VLAN).</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/01-get-netipconfiguration.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/01-get-netipconfiguration.png" alt="Get-NetIPConfiguration showing the DHCP address, gateway and DNS" loading="lazy"></a></p>
+
+<p><em>Get-NetIPConfiguration: adapter Ethernet (Intel PRO/1000), DHCP address 192.168.x.200, gateway and DNS 192.168.x.1</em></p>
+
+<h2 id="step-3---static-ip"><span class="me-2">Step 3 - Static IP</span><a href="#step-3---static-ip" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<h3 id="why-static-ip"><span class="me-2">Why static IP</span><a href="#why-static-ip" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>A DHCP address (like the original 192.168.x.200) is leased from the router and can change when the lease expires or the server is offline too long. That would break a domain controller, because every domain-joined computer needs a predictable address for its DNS server. A static IP is configured on the server’s network card itself, so it never moves.</p>
+
+<p><em>DHCP is like a hotel room: you get a room number, but next visit it might be different. A static IP is like buying a house: the address is yours and never changes. The domain controller is the building everyone in the network has to find, so it needs a permanent address.</em></p>
+
+<h3 id="3a---check-the-address-is-free"><span class="me-2">3a - Check the address is free</span><a href="#3a---check-the-address-is-free" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Test-Connection</span><span class="w"> </span><span class="nx">192.168.x.10</span><span class="w"> </span><span class="nt">-Count</span><span class="w"> </span><span class="nx">2</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/02-step3a-test-connection.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/02-step3a-test-connection.png" alt="Test-Connection showing no reply from 192.168.x.10" loading="lazy"></a></p>
+
+<p><em>No reply. The red “database lookup” error is how Windows PowerShell 5.1 says nobody answered, so .10 was probably free, since nothing answered the ping.</em></p>
+
+<h3 id="3b---clear-the-old-dhcp-gateway"><span class="me-2">3b - Clear the old DHCP gateway</span><a href="#3b---clear-the-old-dhcp-gateway" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Remove-NetRoute</span><span class="w"> </span><span class="nt">-InterfaceAlias</span><span class="w"> </span><span class="nx">Ethernet</span><span class="w"> </span><span class="nt">-DestinationPrefix</span><span class="w"> </span><span class="nx">0.0.0.0/0</span><span class="w"> </span><span class="nt">-Confirm</span><span class="p">:</span><span class="bp">$false</span><span class="w">
+</span></code></div></div>
+
+<p>This removes the default route DHCP handed out. Without this, 3c errors with “DefaultGateway already exists”.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/03-step3b-typo-error.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/03-step3b-typo-error.png" alt="PowerShell error from the DestinationPrefix typo" loading="lazy"></a></p>
+
+<p><em>Error kept for learning: first try failed on a typo (-DestinationPefix, missing the r). The fixed command ran clean with no output.</em></p>
+
+<h3 id="3c---set-the-static-ip"><span class="me-2">3c - Set the static IP</span><a href="#3c---set-the-static-ip" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">New-NetIPAddress</span><span class="w"> </span><span class="nt">-InterfaceAlias</span><span class="w"> </span><span class="nx">Ethernet</span><span class="w"> </span><span class="nt">-IPAddress</span><span class="w"> </span><span class="nx">192.168.x.10</span><span class="w"> </span><span class="nt">-PrefixLength</span><span class="w"> </span><span class="nx">24</span><span class="w"> </span><span class="nt">-DefaultGateway</span><span class="w"> </span><span class="nx">192.168.x.1</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/04-step3c-static-ip.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/04-step3c-static-ip.png" alt="New-NetIPAddress setting 192.168.x.10" loading="lazy"></a></p>
+
+<p><em>192.168.x.10, PrefixOrigin Manual. Two blocks: ActiveStore (live now) and PersistentStore (survives reboots). “Tentative” means Windows is checking nobody else has the address.</em></p>
+
+<h3 id="3d---verify"><span class="me-2">3d - Verify</span><a href="#3d---verify" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Get-NetIPAddress</span><span class="w"> </span><span class="nt">-InterfaceAlias</span><span class="w"> </span><span class="nx">Ethernet</span><span class="w"> </span><span class="nt">-AddressFamily</span><span class="w"> </span><span class="nx">IPv4</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Select</span><span class="w"> </span><span class="nx">IPAddress</span><span class="p">,</span><span class="w"> </span><span class="nx">PrefixOrigin</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/05-step3d-verify.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/05-step3d-verify.png" alt="Get-NetIPAddress showing 192.168.x.10 as Manual" loading="lazy"></a></p>
+
+<p><em>Only 192.168.x.10 Manual is listed. The old DHCP .200 is gone.</em></p>
+
+<p>DNS stays on the router (192.168.x.1) until after promotion, then switches to 192.168.x.10.</p>
+
+<h2 id="step-4---rename-to-dc01"><span class="me-2">Step 4 - Rename to DC01</span><a href="#step-4---rename-to-dc01" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Rename-Computer</span><span class="w"> </span><span class="nt">-NewName</span><span class="w"> </span><span class="nx">DC01</span><span class="w"> </span><span class="nt">-Restart</span><span class="w">
+</span></code></div></div>
+
+<p>After the reboot:</p>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">hostname</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/06-step4-hostname-dc01.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/06-step4-hostname-dc01.png" alt="hostname output showing DC01" loading="lazy"></a></p>
+
+<p><em>hostname prints DC01 after the reboot.</em></p>
+
+<h2 id="step-5---enable-remote-desktop"><span class="me-2">Step 5 - Enable Remote Desktop</span><a href="#step-5---enable-remote-desktop" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Set-ItemProperty</span><span class="w"> </span><span class="nt">-Path</span><span class="w"> </span><span class="s1">'HKLM:\System\CurrentControlSet\Control\Terminal Server'</span><span class="w"> </span><span class="nt">-Name</span><span class="w"> </span><span class="nx">fDenyTSConnections</span><span class="w"> </span><span class="nt">-Value</span><span class="w"> </span><span class="nx">0</span><span class="w">
+</span><span class="n">Enable-NetFirewallRule</span><span class="w"> </span><span class="nt">-DisplayGroup</span><span class="w"> </span><span class="s2">"Remote Desktop"</span><span class="w">
+</span></code></div></div>
+
+<p>Windows stores its settings in the registry. HKLM:\System\CurrentControlSet\Control\Terminal Server is the Remote Desktop key (Terminal Server is its old name). fDenyTSConnections means “deny Terminal Server connections”: 1 blocks remote logins, 0 allows them. Set-ItemProperty sets it to 0. The second command enables the built-in firewall rules for Remote Desktop, which open TCP port 3389.</p>
+
+<p><em>Windows has a setting that says “don’t let anyone log in from another computer”, and it’s on by default. The first command turns it off. The firewall is like a locked door, and the second command unlocks it for Remote Desktop so the connection can get in.</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/07-step5-rdp-registry.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/07-step5-rdp-registry.png" alt="Registry path error from a space after HKLM:" loading="lazy"></a></p>
+
+<p><em>Error kept for learning: the first try failed with PathNotFound because of a space after the colon (‘HKLM: \System…’). HKLM: works like a drive letter, so the space made PowerShell look for a folder named “ System”. The second try succeeded (no output = success). The window title says cmd.exe, but the PS prompt means it’s PowerShell; Server Core hosts it in that window.</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/08-step5b-firewall-rule.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/08-step5b-firewall-rule.png" alt="Remote Desktop firewall rule enabled" loading="lazy"></a></p>
+
+<p><em>Enable-NetFirewallRule -DisplayGroup “Remote Desktop” ran clean. RDP is allowed in both the registry and the firewall.</em></p>
+
+<h2 id="step-6---connect-over-remote-desktop"><span class="me-2">Step 6 - Connect over Remote Desktop</span><a href="#step-6---connect-over-remote-desktop" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<p>From the Windows PC: Win+R, mstsc, connect to 192.168.x.10 as DC01\Administrator. Payoff: copy-paste works, unlike the Proxmox console.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/edc36ab4-fb64-4c63-86a1-e89429530050.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/edc36ab4-fb64-4c63-86a1-e89429530050.png" alt="RDP certificate warning naming DC01" loading="lazy"></a></p>
+
+<p><em>Certificate warning naming DC01: the server’s self-signed certificate isn’t from a trusted authority. This is normal in a lab, so I clicked Yes. It also proves the PC reaches the server across VLANs (Main to Homelab).</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/99077f49-f6cf-4e7f-acea-a802cae47268.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/99077f49-f6cf-4e7f-acea-a802cae47268.png" alt="RDP login rejected on the first try" loading="lazy"></a></p>
+
+<p><em>“Your credentials did not work” on the first try. The connection was fine and only the password was rejected. The retry worked.</em></p>
+
+<h2 id="step-7---install-the-ad-ds-role"><span class="me-2">Step 7 - Install the AD DS role</span><a href="#step-7---install-the-ad-ds-role" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Install-WindowsFeature</span><span class="w"> </span><span class="nx">AD-Domain-Services</span><span class="w"> </span><span class="nt">-IncludeManagementTools</span><span class="w">
+</span></code></div></div>
+
+<p>This installs the Active Directory Domain Services role, the software that lets a server become a domain controller. -IncludeManagementTools adds the AD PowerShell module (and Group Policy Management). It does not create a domain; promotion is the next step.</p>
+
+<p><em>Installing the software that will run the network’s front desk (checking IDs, deciding who gets in). Installed, but nobody is working the desk yet.</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/11-step7-adds-install-70.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/11-step7-adds-install-70.png" alt="AD DS role installation at 70 percent" loading="lazy"></a></p>
+
+<p><em>Installing at 70%. The red text above it is the old HKLM typo, just scrollback.</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/12-step7-adds-install-success.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/12-step7-adds-install-success.png" alt="AD DS role installation succeeded" loading="lazy"></a></p>
+
+<p><em>Success True, Restart Needed No. Features include Active Directory Domain Services and Group Policy Management.</em></p>
+
+<h2 id="step-8---promote-to-domain-controller"><span class="me-2">Step 8 - Promote to domain controller</span><a href="#step-8---promote-to-domain-controller" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<p>I chose the domain <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code>, with NetBIOS name LAB. I set the NetBIOS name explicitly so logins read LAB\user instead of AD\user.</p>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Install-ADDSForest</span><span class="w"> </span><span class="nt">-DomainName</span><span class="w"> </span><span class="s2">"ad.lab.home.arpa"</span><span class="w"> </span><span class="nt">-DomainNetbiosName</span><span class="w"> </span><span class="s2">"LAB"</span><span class="w"> </span><span class="nt">-InstallDns</span><span class="w">
+</span></code></div></div>
+
+<p>This command creates a new forest with one domain and makes DC01 its first domain controller. -InstallDns adds a DNS server on DC01, since AD clients find domain controllers through DNS (SRV records).</p>
+
+<p><em>The office opens. DC01 becomes the front desk for the domain, and computers and users check in with it from now on.</em></p>
+
+<p>Expect: a Safe Mode (DSRM) password prompt twice (store it in the password manager, not here), confirm with A, yellow DNS delegation warnings (normal), then an automatic reboot. Reconnect as LAB\Administrator. After that, point DNS at itself.</p>
+
+<h3 id="error-kept-for-learning-dsrm-password-too-weak"><span class="me-2">Error kept for learning: DSRM password too weak</span><a href="#error-kept-for-learning-dsrm-password-too-weak" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/14-step8-error-dsrm-password-complexity.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/14-step8-error-dsrm-password-complexity.png" alt="First promotion failed on DSRM password complexity" loading="lazy"></a></p>
+
+<p><em>First attempt: the prerequisite check failed (TestFailedException) because the Directory Services Restore Mode password did not meet complexity requirements. Nothing was changed and the server did not reboot.</em></p>
+
+<p>Install-ADDSForest runs prerequisite tests before touching anything. The DSRM password must meet the password complexity policy (8+ characters, using at least three of: uppercase letters, lowercase letters, numbers and symbols). The two yellow warnings are normal: one is the Windows NT 4.0 crypto-compatibility default, the other says no DNS delegation could be made because there is no parent zone for <code class="language-plaintext highlighter-rouge">lab.home.arpa</code>, which is expected in a homelab.</p>
+
+<p><em>Windows refused to make a flimsy spare key and stopped before any construction started. Nothing to undo, just pick a stronger key.</em></p>
+
+<p><strong>Fix:</strong> reran the same command with a strong DSRM password (saved in the password manager). Promotion succeeded and the server rebooted into its new role as the domain controller for <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> (NetBIOS LAB).</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/13-step8-install-addsforest-confirm.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/13-step8-install-addsforest-confirm.png" alt="Install-ADDSForest DSRM password and confirmation prompt" loading="lazy"></a></p>
+
+<p><em>DSRM password entered twice (hidden as *), then the confirm prompt before promotion. Answered A.</em></p>
+
+<p>The DSRM password protects a local break-glass account used to boot the DC into Directory Services Restore Mode when AD itself won’t start. The confirm prompt is the last check before it builds the forest, the AD database, SYSVOL and the DNS zone, then restarts.</p>
+
+<p><em>You set the emergency spare key for the building, and Windows asks “you sure?” before turning this server into the office that hands out every ID badge on the network.</em></p>
+
+<blockquote class="prompt-warning">
+  <p><strong>Login change after promotion:</strong> Before promotion the login was DC01\Administrator. After Install-ADDSForest the short name became LAB, so the login is now LAB\Administrator with the same regular Administrator password (not the Safe Mode recovery password). Why: a domain controller has no local accounts, so the old local Administrator became the domain Administrator and kept its password.</p>
+</blockquote>
+
+<p><strong>After reboot:</strong> log in as LAB\Administrator with the regular Administrator password, not the Safe Mode password. The local Administrator became the domain Administrator and kept its password. The first boot after promotion takes a few minutes while AD and DNS start, and logons may fail until then.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/15-step8-first-boot-applying-settings.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/15-step8-first-boot-applying-settings.png" alt="First boot after promotion applying computer settings" loading="lazy"></a></p>
+
+<p><em>Post-promotion first boot - Applying computer settings, still in progress.</em></p>
+
+<p>LogonUI.exe is the Windows logon screen process; on Server Core it shows as a small console window. Behind it, Windows is finishing the new AD database (NTDS), the SYSVOL share, the DNS zone and the first Group Policy settings. The first boot after promotion takes a few minutes. Don’t reset the VM.</p>
+
+<p><em>The office just got its license and is setting up its filing cabinets and phone directory before it opens the front door.</em></p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/19-step8-rdp-cert-fqdn.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/19-step8-rdp-cert-fqdn.png" alt="RDP certificate showing DC01.ad.lab.home.arpa" loading="lazy"></a></p>
+
+<p><em>Back online. RDP as LAB\Administrator; the certificate name is now <strong><code class="language-plaintext highlighter-rouge">DC01.ad.lab.home.arpa</code></strong>, the first proof the promotion worked. Clicked Yes.</em></p>
+
+<p>RDP uses a self-signed certificate the server makes for itself. The PC doesn’t trust it because no certificate authority signed it, which is normal in a homelab. After promotion Windows reissued it with the server’s new FQDN. A lab certificate authority (AD Certificate Services) could issue trusted certificates later and remove the warning.</p>
+
+<p><em>The server shows an ID it printed itself. The PC doesn’t recognize the issuer, but you know it’s your server. The name on the ID now includes the domain, so it officially belongs to it.</em></p>
+
+<h3 id="why-homearpa-instead-of-arpa"><span class="me-2">Why <code class="language-plaintext highlighter-rouge">home.arpa</code> instead of .arpa</span><a href="#why-homearpa-instead-of-arpa" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<p>Plain .arpa is reserved by IANA for internet infrastructure like reverse DNS zones (<code class="language-plaintext highlighter-rouge">in-addr.arpa</code>). Using it for a private domain would be improper. <code class="language-plaintext highlighter-rouge">home.arpa</code> is the reserved suffix specifically for home networks, defined in RFC 8375. So a homelab domain like <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> is standards-compliant and won’t collide with public infrastructure. It also avoids .local, which Macs use for Bonjour/mDNS.</p>
+
+<p><em>.arpa is like the internet’s own back office, and you don’t set up shop there. <strong><code class="language-plaintext highlighter-rouge">home.arpa</code></strong> is the official neighborhood set aside for home networks, so your domain lives where it’s supposed to and never bumps into a real website.</em></p>
+
+<h2 id="step-9---verify-the-domain"><span class="me-2">Step 9 - Verify the domain</span><a href="#step-9---verify-the-domain" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Get-ADDomain</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Select</span><span class="w"> </span><span class="nx">DNSRoot</span><span class="p">,</span><span class="w"> </span><span class="nx">NetBIOSName</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/20-step9a-get-addomain.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/20-step9a-get-addomain.png" alt="Get-ADDomain showing DNSRoot and NetBIOSName LAB" loading="lazy"></a></p>
+
+<p><em>Get-ADDomain verified: DNSRoot <strong><code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code></strong>, NetBIOSName LAB.</em></p>
+
+<p>Get-ADDomain asks the directory for its own domain object through AD Web Services, and Select trims the output to two properties. DNSRoot is the full DNS name of the domain; NetBIOSName is the short name used in LAB\user logins. This response shows that the AD database is up and answering queries.</p>
+
+<p><em>You asked the new office “what’s your name?” and it answered with its full name and its nickname.</em></p>
+
+<h2 id="step-10---point-dns-at-itself"><span class="me-2">Step 10 - Point DNS at itself</span><a href="#step-10---point-dns-at-itself" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Set-DnsClientServerAddress</span><span class="w"> </span><span class="nt">-InterfaceAlias</span><span class="w"> </span><span class="nx">Ethernet</span><span class="w"> </span><span class="nt">-ServerAddresses</span><span class="w"> </span><span class="nx">192.168.x.10</span><span class="p">,</span><span class="nx">127.0.0.1</span><span class="w">
+</span></code></div></div>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Get-DnsServerForwarder</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/p2-01-dns-self-and-default-forwarders.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/p2-01-dns-self-and-default-forwarders.png" alt="DNS client pointed at itself and default forwarders" loading="lazy"></a></p>
+
+<p><em>DNS client pointed at itself (no output = success). Get-DnsServerForwarder shows three default fec0:0:0:ffff::1/2/3 forwarders and UseRootHint True.</em></p>
+
+<p>The client DNS setting tells DC01 to ask its own DNS service first (192.168.x.10, then 127.0.0.1 loopback). The router is deliberately not a client DNS server: it doesn’t know the AD zone, so any query that landed there for <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> or its SRV records would fail and break logins at random. A forwarder is where the DNS server sends queries it can’t answer itself. The fec0::ffff addresses are deprecated IPv6 site-local placeholder DNS servers Windows fills in by default; nothing answers them, so each costs a 3-second timeout before root hints take over.</p>
+
+<p><em>The server now asks itself first. Its “call this person when I don’t know” list had three fake numbers, so we replace them with one real one: the router.</em></p>
+
+<p>Fix: replace the list (Set- replaces, Add- would append after the dead entries):</p>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Set-DnsServerForwarder</span><span class="w"> </span><span class="nt">-IPAddress</span><span class="w"> </span><span class="nx">192.168.x.1</span><span class="w">
+</span></code></div></div>
+
+<p>Verify: IPAddress should show only {192.168.x.1}.</p>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/p2-02-forwarder-fixed.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/p2-02-forwarder-fixed.png" alt="DNS forwarder replaced with the router" loading="lazy"></a></p>
+
+<p><em>Forwarder replaced: IPAddress and ReorderedIPAddress now show only 192.168.x.1. Step 10 done.</em></p>
+
+<h2 id="step-11---test-dns"><span class="me-2">Step 11 - Test DNS</span><a href="#step-11---test-dns" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<h3 id="11a---resolve-the-domain"><span class="me-2">11a - Resolve the domain</span><a href="#11a---resolve-the-domain" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Resolve-DnsName</span><span class="w"> </span><span class="nx">ad.lab.home.arpa</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/p2-03-resolve-domain-a-record.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/p2-03-resolve-domain-a-record.png" alt="A record lookup for ad.lab.home.arpa" loading="lazy"></a></p>
+
+<p><em>A record: <strong><code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code></strong> resolves to 192.168.x.10 (DC01), TTL 600, Section Answer. Passed.</em></p>
+
+<p>An A record maps a name to an IPv4 address. It lives in the AD-integrated zone DC01 hosts, and Section Answer means DC01 answered from its own zone instead of forwarding. Every domain controller registers itself under the domain name, so the domain resolves to the DC. TTL 600 lets other machines cache it for 10 minutes.</p>
+
+<p><em>Asked the phone book “where’s the domain?” and it pointed straight back at DC01.</em></p>
+
+<h3 id="11b---find-the-domain-controller-srv-record"><span class="me-2">11b - Find the domain controller (SRV record)</span><a href="#11b---find-the-domain-controller-srv-record" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Resolve-DnsName</span><span class="w"> </span><span class="nx">_ldap._tcp.dc._msdcs.ad.lab.home.arpa</span><span class="w"> </span><span class="nt">-Type</span><span class="w"> </span><span class="nx">SRV</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/p2-04-resolve-srv-record.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/p2-04-resolve-srv-record.png" alt="SRV record lookup for the domain controller" loading="lazy"></a></p>
+
+<p><em>SRV record: <strong><code class="language-plaintext highlighter-rouge">_ldap._tcp.dc._msdcs.ad.lab.home.arpa</code></strong> points to <strong><code class="language-plaintext highlighter-rouge">dc01.ad.lab.home.arpa</code></strong>, port 389, Priority 0, Weight 100. Passed.</em></p>
+
+<p>An SRV record advertises where a service lives. Read right to left: in this domain’s Microsoft DC subzone (<code class="language-plaintext highlighter-rouge">_msdcs</code>), find a domain controller (dc) offering LDAP over TCP. The answer is DC01 on port 389 (LDAP). Priority and Weight pick between DCs when there are several. Netlogon registered this record automatically during promotion, and it’s how clients find a DC to join or sign in.</p>
+
+<p><em>When the Win11 VM joins, it won’t know DC01’s name. It asks DNS “who’s the domain controller here?” and this record answers “DC01, use door 389.”</em></p>
+
+<h3 id="11c---internet-names-through-the-forwarder"><span class="me-2">11c - Internet names through the forwarder</span><a href="#11c---internet-names-through-the-forwarder" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="language-powershell highlighter-rouge"><div class="code-header">
+        <span data-label-text="Powershell"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="n">Resolve-DnsName</span><span class="w"> </span><span class="nx">google.com</span><span class="w">
+</span></code></div></div>
+
+<p><a href="/assets/img/posts/active-directory-domain-controller-server-2022/p2-05-resolve-google.png" class="popup img-link shimmer"><img src="/assets/img/posts/active-directory-domain-controller-server-2022/p2-05-resolve-google.png" alt="google.com lookup through the forwarder" loading="lazy"></a></p>
+
+<p><em><code class="language-plaintext highlighter-rouge">google.com</code> returned an AAAA (IPv6) and an A (IPv4) record, Section Answer. Passed, so internet names resolve through the forwarder.</em></p>
+
+<p>DC01 isn’t authoritative for <code class="language-plaintext highlighter-rouge">google.com</code>, so it sent the query to its forwarder (the router), got the answer and cached it. TTL (300 and 157 seconds) is how long that cached answer stays valid.</p>
+
+<p><em>DC01 answers questions about the domain itself, and for everything else it calls the router and passes the answer back.</em></p>
+
+<p>All three DNS tests passed.</p>
+
+<h3 id="dns-record-types-explained"><span class="me-2">DNS record types explained</span><a href="#dns-record-types-explained" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>Record</th>
+      <th>Maps</th>
+      <th>Example from these tests</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>name to IPv4 address</td>
+      <td><code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> to 192.168.x.10</td>
+    </tr>
+    <tr>
+      <td>AAAA</td>
+      <td>name to IPv6 address</td>
+      <td><code class="language-plaintext highlighter-rouge">google.com</code> to an IPv6 address</td>
+    </tr>
+    <tr>
+      <td>SRV</td>
+      <td>service to server and port</td>
+      <td><code class="language-plaintext highlighter-rouge">_ldap._tcp.dc._msdcs...</code> to DC01 on port 389</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>An A record is a name on the left and an IPv4 address on the right. AAAA is the same for IPv6 (four A’s because IPv6 addresses are four times longer). An SRV record says which server offers a specific service and on which port. The underscore labels name the service and protocol: <code class="language-plaintext highlighter-rouge">_ldap._tcp.dc._msdcs</code> reads as LDAP, over TCP, from a domain controller, in this domain’s Microsoft zone. Priority picks the preferred server (lower wins) and Weight splits load among servers with equal priority. AD depends on SRV records: it’s how a PC finds a domain controller without anyone typing its name.</p>
+
+<p><em>The A record is a building’s street address. The SRV record is the sign in the lobby: “IT help desk, floor DC01, door 389.”</em></p>
+
+<blockquote class="prompt-info">
+  <p><strong>Part 1 complete: domain controller promoted, verified and serving DNS.</strong> DC01 is the first domain controller for <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code> (LAB), resolving its own zone and forwarding internet names to the router. Next: Part 2 (coming soon).</p>
+</blockquote>
+
+<h2 id="pro-tips"><span class="me-2">Pro Tips</span><a href="#pro-tips" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<ul>
+  <li><strong>Tab autocomplete:</strong> type the first few letters of a command or parameter, like New-Net, then press Tab. It fills in the full match. Press Tab again to cycle through other matches, or Shift+Tab to go backwards. It also works on paths: type HKLM:\Sys and press Tab to fill in registry paths without typos.</li>
+  <li><strong>RDP login:</strong> when Remote Desktop defaults to your PC’s account, click More choices, then Use a different account, and type DC01\Administrator with the server’s password. The DC01\ prefix tells RDP to check the server’s local accounts instead of your PC’s. After promotion it becomes LAB\Administrator.</li>
+</ul>
+
+<h2 id="troubleshooting"><span class="me-2">Troubleshooting</span><a href="#troubleshooting" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<ul>
+  <li>The Proxmox console (noVNC) has no copy-paste into Windows. Remote Desktop fixes that.</li>
+  <li>On Windows PowerShell 5.1, a failed Test-Connection shows a red “database lookup” error. It just means no reply.</li>
+  <li>Silence is success: many PowerShell commands print nothing when they work. A fresh prompt with no red means it worked.</li>
+  <li><strong>Parameter typo (Step 3b):</strong> <code class="language-plaintext highlighter-rouge">-DestinationPefix</code> failed because it was missing the r. The corrected <code class="language-plaintext highlighter-rouge">-DestinationPrefix</code> ran clean.</li>
+  <li><strong>Registry path (Step 5):</strong> a space after <code class="language-plaintext highlighter-rouge">HKLM:</code> made PowerShell look for a path that doesn’t exist. Removing the space fixed it.</li>
+  <li><strong>RDP login (Step 6):</strong> “Your credentials did not work” was a rejected password, not a connection problem. The retry worked.</li>
+  <li><strong>DSRM password (Step 8):</strong> the first promotion failed the prerequisite check because the Safe Mode password was too weak. Nothing changed, and the retry with a stronger password worked.</li>
+</ul>
+
+<h2 id="whats-next---part-2"><span class="me-2">What’s Next - Part 2</span><a href="#whats-next---part-2" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<ol>
+  <li>Create a personal admin account so the built-in Administrator isn’t used day to day.</li>
+  <li>Create organizational units for Users, Computers and Servers.</li>
+  <li>Build role-based security groups.</li>
+  <li>Provision users from a CSV, each with a unique temporary password and a forced change at first sign-in.</li>
+  <li>Join the Windows 11 VM (VM 103) to <code class="language-plaintext highlighter-rouge">ad.lab.home.arpa</code>.</li>
+  <li>Verify the join and sign in as a domain user.</li>
+</ol>
+
+<p>Continued in Part 2 (coming soon): creating a personal admin account, OUs, users and groups, and joining the Windows 11 client.</p>
+
+<h2 id="sources"><span class="me-2">Sources</span><a href="#sources" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
+
+<ul>
+  <li><a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/using-the-organizational-domain-forest-model">Microsoft Learn – Using the Organizational Domain Forest Model</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest">Microsoft Learn – Install-ADDSForest</a></li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc8375.html">RFC 8375 – Special-Use Domain ‘home.arpa’</a></li>
+</ul>
+
+  </div>
+
+  <div class="post-tail-wrapper text-muted">
+    <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+      <!-- categories -->
+      
+        <div class="post-meta">
+          <i class="far fa-folder-open fa-fw me-1"></i>
+          
+            <a href="/categories/homelab/">Homelab</a>,
+            <a href="/categories/windows/">Windows</a>
+        </div>
+      
+
+      <!-- "Edit this post" link -->
+      <!-- Link to edit the post to contribute. -->
+
+
+
+
+
+
+
+
+
+    </div>
+
+    <!-- tags -->
+    
+      <div class="post-tags">
+        <i class="fa fa-tags fa-fw me-1"></i>
+        
+          <a
+            href="/tags/active-directory/"
+            class="post-tag no-text-decoration"
+          >active-directory</a>
+        
+          <a
+            href="/tags/windows-server/"
+            class="post-tag no-text-decoration"
+          >windows-server</a>
+        
+          <a
+            href="/tags/dns/"
+            class="post-tag no-text-decoration"
+          >dns</a>
+        
+          <a
+            href="/tags/proxmox/"
+            class="post-tag no-text-decoration"
+          >proxmox</a>
+        
+          <a
+            href="/tags/homelab/"
+            class="post-tag no-text-decoration"
+          >homelab</a>
+        
+      </div>
+    
+
+    <div
+      class="
+        post-tail-bottom
+        d-flex justify-content-between align-items-center mt-5 pb-2
+      "
+    >
+      <div class="license-wrapper">
+        
+          
+
+          This post is licensed under 
+        <a href="https://creativecommons.org/licenses/by/4.0/">
+          CC BY 4.0
+        </a>
+         by the author.
+        
+      </div>
+
+      <!-- Post sharing snippet -->
+
+<div class="share-wrapper d-flex align-items-center">
+  <span class="share-label text-muted">Share</span>
+  <span class="share-icons">
+    
+    
+    
+
+    
+
+    <button
+      id="copy-link"
+      aria-label="Copy link"
+      class="btn small"
+      data-bs-toggle="tooltip"
+      data-bs-placement="top"
+      title="Copy link"
+      data-title-succeed="Link copied successfully!"
+    >
+      <i class="fa-fw fas fa-link pe-none fs-6"></i>
+    </button>
+  </span>
+</div>
+
+    </div>
+    <!-- .post-tail-bottom -->
+  </div>
+  <!-- div.post-tail-wrapper -->
+</article>
+
+
+            
+          </main>
+
+          <!-- panel -->
+          <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted">
+            <div class="access">
+              <!-- Get 5 last posted/updated posts -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <section id="access-lastmod">
+    <h2 class="panel-heading">Recently Updated</h2>
+    <ul class="content list-unstyled ps-0 pb-1 ms-1 mt-2">
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/posts/active-directory-domain-controller-server-2022/">Active Directory Part 1: Windows Server 2022 Domain Controller Build</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/posts/truenas-zfs-snapshots-restore-test/">TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/posts/tailscale-lxc-proxmox/">Tailscale in a Proxmox LXC: Secure Remote Access, and the Storage Mistake I Caught Along the Way</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/posts/truenas-on-proxmox-fixed/">TrueNAS on Proxmox, Part 2: Fixing the Duplicate Serial Error and Sharing My First Dataset</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/posts/truenas-on-proxmox/">TrueNAS on Proxmox, Part 1: Why My ZFS Pool Is Still Pending</a>
+        </li>
+      
+    </ul>
+  </section>
+  <!-- #access-lastmod -->
+
+
+              <!-- The trending tags list -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+
+
+  <section>
+    <h2 class="panel-heading">Trending Tags</h2>
+    <div class="d-flex flex-wrap mt-3 mb-1 me-3">
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/homelab/">homelab</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/proxmox/">proxmox</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/active-directory/">active-directory</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/dns/">dns</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/dhcp/">dhcp</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/storage/">storage</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/windows-server/">windows-server</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/firewall/">firewall</a>
+      
+    </div>
+  </section>
+
+
+            </div>
+
+            
+              
+              
+
+
+
+
+
+
+  <div class="toc-border-cover z-3"></div>
+  <section id="toc-wrapper" class="invisible position-sticky ps-0 pe-4 pb-4">
+    <h2 class="panel-heading ps-3 pb-2 mb-0">Contents</h2>
+    <nav id="toc"></nav>
+  </section>
+
+
+            
+          </aside>
+        </div>
+
+        <div class="row">
+          <!-- tail -->
+          <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
+            
+              
+              <!-- Recommend the other 3 posts according to the tags and categories of the current post. -->
+
+<!-- The total size of related posts -->
+
+
+<!-- An random integer that bigger than 0 -->
+
+
+<!-- Equals to TAG_SCORE / {max_categories_hierarchy} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    
+
+
+
+
+
+
+
+
+
+
+  <aside id="related-posts" aria-labelledby="related-label">
+    <h3 class="mb-4" id="related-label">Further Reading</h3>
+    <nav class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4">
+      
+        <article class="col">
+          <a href="/posts/active-directory-powershell-users/" class="post-preview card h-100">
+            <div class="card-body">
+              <!--
+  Date format snippet
+  See: ${JS_ROOT}/modules/components/locale-datetime.js
+-->
+
+
+
+
+<time
+  
+  data-ts="1704215100"
+  data-df="ll"
+  
+>
+  Jan  2, 2024
+</time>
+
+              <h4 class="pt-0 my-2">My First Active Directory Lab, Part 2: Creating Users with PowerShell and Joining a Client</h4>
+              <div class="text-muted">
+                <p>Part 2 of 2: creating 1,000 Active Directory users with PowerShell, connecting a Windows 10 client, fixing a missing default gateway, and what happens when a computer joins a domain.</p>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+        <article class="col">
+          <a href="/posts/active-directory-homelab/" class="post-preview card h-100">
+            <div class="card-body">
+              <!--
+  Date format snippet
+  See: ${JS_ROOT}/modules/components/locale-datetime.js
+-->
+
+
+
+
+<time
+  
+  data-ts="1704214800"
+  data-df="ll"
+  
+>
+  Jan  2, 2024
+</time>
+
+              <h4 class="pt-0 my-2">My First Active Directory Lab, Part 1: Domain Controller, NAT and DHCP</h4>
+              <div class="text-muted">
+                <p>Part 1 of 2: how I built a Windows Server 2019 domain controller in VirtualBox, created a separate admin account, and set up DNS, NAT and DHCP for an internal network.</p>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+        <article class="col">
+          <a href="/posts/building-my-home-soc/" class="post-preview card h-100">
+            <div class="card-body">
+              <!--
+  Date format snippet
+  See: ${JS_ROOT}/modules/components/locale-datetime.js
+-->
+
+
+
+
+<time
+  
+  data-ts="1797613200"
+  data-df="ll"
+  
+>
+  Dec 18, 2026
+</time>
+
+              <h4 class="pt-0 my-2">Building my home SOC lab</h4>
+              <div class="text-muted">
+                <p>How I split my home network into four VLANs, traced a failed ping to Windows Firewall and moved the lab to Proxmox.</p>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+    </nav>
+  </aside>
+  <!-- #related-posts -->
+
+
+            
+              
+              <!-- Navigation buttons at the bottom of the post. -->
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  
+  
+
+  
+    <a
+      href="/posts/truenas-zfs-snapshots-restore-test/"
+      class="btn btn-outline-primary"
+      aria-label="Older"
+    >
+      <p>TrueNAS on Proxmox, Part 3: ZFS Snapshots and Proving a Restore Works</p>
+    </a>
+  
+
+  
+    <div class="btn btn-outline-primary disabled" aria-label="Newer">
+      <p>-</p>
+    </div>
+  
+</nav>
+
+            
+
+            <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 text-muted">
+  <p class="mb-0">© 2026 Abel Kiros</p>
+</footer>
+
+          </div>
+        </div>
+
+        <!-- The Search results -->
+
+<div id="search-result-wrapper" class="d-flex justify-content-center d-none">
+  <div class="col-11 content">
+    <div id="search-hints">
+      <!-- The trending tags list -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+  
+    
+    
+    
+    
+      
+        
+        
+
+
+
+  <section>
+    <h2 class="panel-heading">Trending Tags</h2>
+    <div class="d-flex flex-wrap mt-3 mb-1 me-3">
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/homelab/">homelab</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/proxmox/">proxmox</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/active-directory/">active-directory</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/dns/">dns</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/truenas/">truenas</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/zfs/">zfs</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/dhcp/">dhcp</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/storage/">storage</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/windows-server/">windows-server</a>
+      
+        
+        <a class="post-tag btn btn-outline-primary" href="/tags/firewall/">firewall</a>
+      
+    </div>
+  </section>
+
+
+    </div>
+    <div id="search-results" class="d-flex flex-wrap justify-content-center text-muted mt-3"></div>
+  </div>
+</div>
+
+      </div>
+
+      <aside aria-label="Scroll to Top">
+        <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
+          <i class="fas fa-angle-up"></i>
+        </button>
+      </aside>
+    </div>
+
+    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+
+    
+
+    <!-- Embedded scripts -->
+
+    
+      
+      <!-- The comments switcher -->
+
+
+    
+
+    <!--
+  Jekyll Simple Search loader
+  See: <https://github.com/christian-fei/Simple-Jekyll-Search>
+-->
+
+
+
+
+
+<script>
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    SimpleJekyllSearch({
+      searchInput: document.getElementById('search-input'),
+      resultsContainer: document.getElementById('search-results'),
+      json: '/assets/js/data/search.json',
+      searchResultTemplate: '  <article class="px-1 px-sm-2 px-lg-4 px-xl-0">    <header>      <h2><a href="{url}">{title}</a></h2>      <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">        {categories}        {tags}      </div>    </header>    <p>{content}</p>  </article>',
+      noResultsText: '<p class="mt-5">Oops! No results found.</p>',
+      templateMiddleware: function(prop, value, template) {
+        if (prop === 'categories') {
+          if (value === '') {
+            return `${value}`;
+          } else {
+            return `<div class="me-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
+          }
+        }
+
+        if (prop === 'tags') {
+          if (value === '') {
+            return `${value}`;
+          } else {
+            return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`;
+          }
+        }
+      }
+    });
+  });
+</script>
+
+  </body>
+</html>
+
