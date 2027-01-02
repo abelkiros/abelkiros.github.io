@@ -3156,7 +3156,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="4835 words"
+  title="4711 words"
 >
   <em>26 min</em> read</span>
 
@@ -3188,9 +3188,9 @@
   
 
   <div class="content">
-    <p>I want to reach my home lab when I’m not sitting next to it, without opening any ports on my router. Today I did that by installing <strong>Tailscale</strong> inside a small <strong>LXC container</strong> on my Proxmox server. By the end of the day I could SSH into that container from my Mac, from anywhere, with no password and no SSH keys to manage.</p>
+    <p>I want to reach my homelab when I’m not sitting next to it, without opening any ports on my router. Today I did that by installing <strong>Tailscale</strong> inside a small <strong>LXC container</strong> on my Proxmox server. By the end of the day I could SSH into that container from my Mac, from anywhere, with no password and no SSH keys to manage.</p>
 
-<p>It wasn’t a straight line. Along the way I hit a missing template, a storage setting that hid the disk I wanted to use, and a disk that turned out to be shared with my TrueNAS VM in a way that could have corrupted my data. Then, at the very end, a pair of backticks made a working SSH session look frozen. I’m writing all of it down, including the mistakes, because the troubleshooting taught me more than the happy path.</p>
+<p>It wasn’t a straight line. Along the way I hit a missing template, a setting that hid my local storage, and a disk shared with my TrueNAS VM in a way that could have corrupted my data. Then, at the very end, a pair of backticks made a working SSH session look frozen. I’m writing all of it down, including the mistakes, because the troubleshooting taught me more than the happy path.</p>
 
 <p>I’m still a beginner, so this post explains what each step does and why, in plain English.</p>
 
@@ -3210,7 +3210,7 @@
   <p><strong>Skills demonstrated in this homelab</strong></p>
 
   <ul>
-    <li><strong>Zero-trust remote access:</strong> set up Tailscale to reach my lab without port forwarding on the router.</li>
+    <li><strong>Private remote access:</strong> set up Tailscale to reach my lab without port forwarding on the router.</li>
     <li><strong>Linux containers:</strong> created an unprivileged Debian LXC with 512 MB of memory and passed through the TUN device.</li>
     <li><strong>Identity-based authentication:</strong> logged in with Tailscale SSH, compared SSH host fingerprints, and administered the container remotely.</li>
     <li><strong>Linux administration:</strong> installed updates, enabled startup at boot, and confirmed the container reconnected after a reboot.</li>
@@ -3259,9 +3259,6 @@
 
 <p><strong>WireGuard</strong> is the VPN protocol Tailscale is built on. It handles the encryption between devices. Tailscale adds the parts around it: signing in with an identity, handing out addresses, finding a path between devices, and access rules.</p>
 
-<p><a href="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" alt="Why your own device shows a dash in tailscale status" loading="lazy"></a>
-<strong>What you’re looking at:</strong> My own PC always shows a dash because there’s no tunnel to itself. A line only flips to active when I send that device traffic.</p>
-
 <h3 id="magicdns"><span class="me-2">MagicDNS</span><a href="#magicdns" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p><strong>MagicDNS</strong> lets you reach a device by its name instead of its <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address. It’s why I could type <code class="language-plaintext highlighter-rouge">ping remote-access</code> and <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code> instead of memorizing an IP.</p>
@@ -3276,7 +3273,7 @@
 
 <h3 id="key-expiry"><span class="me-2">Key expiry</span><a href="#key-expiry" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>By default, a device’s Tailscale login <strong>expires after a set period</strong> (180 days by default), and the device drops off the tailnet until someone signs it in again. That’s good for laptops and phones. For a headless server that nobody sits in front of, it means remote access can silently stop working one day, so people usually disable key expiry on servers.</p>
+<p>A device’s Tailscale login <strong>expires after a set period</strong> (180 days by default), and the device drops off the tailnet until someone signs it in again. That’s good for laptops and phones. For a headless server that nobody sits in front of, it means remote access can silently stop working one day, so people usually disable key expiry on servers.</p>
 
 <h2 id="set-it-up"><span class="me-2">Set it up</span><a href="#set-it-up" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
 
@@ -3297,7 +3294,7 @@
 <strong>What you’re looking at:</strong> The template list for <code class="language-plaintext highlighter-rouge">local</code> storage, filtered by a search.</p>
 
 <ol>
-  <li>The search box with <code class="language-plaintext highlighter-rouge">debian-12</code> typed in. A <strong>template</strong> is a ready-made base system (here, a minimal Debian 12) that Proxmox unpacks to create a container. You don’t install an OS from an ISO like you would for a VM.</li>
+  <li>The search box with <code class="language-plaintext highlighter-rouge">debian-12</code> typed in. Proxmox unpacks this minimal Debian 12 template to create a container. You don’t install an OS from an ISO like you would for a VM.</li>
   <li>The result, <code class="language-plaintext highlighter-rouge">debian-12-standard_12.12-1_amd64.tar.zst</code>. “standard” means a plain Debian with no extra software, and <code class="language-plaintext highlighter-rouge">.tar.zst</code> means it’s a compressed archive.</li>
 </ol>
 
@@ -3418,9 +3415,9 @@
   <li><strong>Start after created</strong> is unchecked.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> Leaving “Start after created” off is deliberate. The TUN device has to be added before the container’s first boot, because device changes don’t apply to a container that’s already running.</p>
+<p><strong>Why it matters:</strong> Leaving this off gives me a chance to add the TUN device in step 3.</p>
 
-<p>Under <strong>Options</strong>, I also turned on <strong>nesting</strong> (<code class="language-plaintext highlighter-rouge">nesting=1</code>), which lets the container run things that need nested features.</p>
+<p>Under <strong>Options</strong>, I also turned on <strong>nesting</strong> (<code class="language-plaintext highlighter-rouge">nesting=1</code>), which lets the container run its own containers, such as Docker.</p>
 
 <p><a href="/assets/img/posts/tailscale-lxc-proxmox/10-create-ct-200-task-ok.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/10-create-ct-200-task-ok.png" alt="Container 200 created, TASK OK" loading="lazy"></a>
 <strong>What you’re looking at:</strong> The task log after clicking <strong>Finish</strong>.</p>
@@ -3473,9 +3470,9 @@ pct enter 200
 <strong>What you’re looking at:</strong> The Proxmox host shell, where I gave the container access to the TUN device.</p>
 
 <ol>
-  <li><code class="language-plaintext highlighter-rouge">pct set 200 --dev0 /dev/net/tun</code> adds the host’s TUN device to container 200 as its first passed-through device (<code class="language-plaintext highlighter-rouge">dev0</code>).</li>
+  <li>The <code class="language-plaintext highlighter-rouge">pct set</code> command that passes through the TUN device.</li>
   <li><code class="language-plaintext highlighter-rouge">pct start 200</code> boots the container, and <code class="language-plaintext highlighter-rouge">pct enter 200</code> opens a shell inside it. Notice the prompt changes from the host to <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access</code>.</li>
-  <li><code class="language-plaintext highlighter-rouge">ls -l /dev/net/tun</code> inside the container. The line starts with <code class="language-plaintext highlighter-rouge">c</code> (a character device) and shows <code class="language-plaintext highlighter-rouge">10, 200</code>, the TUN device’s major and minor numbers.</li>
+  <li>The TUN device, now visible inside the container.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> This is the one extra step an unprivileged container needs. Without this device file, Tailscale can’t create its <code class="language-plaintext highlighter-rouge">tailscale0</code> network interface. (Node name blurred.)</p>
@@ -3499,7 +3496,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 <strong>What you’re looking at:</strong> The shell inside the container.</p>
 
 <ol>
-  <li><code class="language-plaintext highlighter-rouge">apt install curl -y</code>. <code class="language-plaintext highlighter-rouge">curl</code> is a command-line tool for downloading files, and the fresh Debian template doesn’t include it.</li>
+  <li>The command that installs <code class="language-plaintext highlighter-rouge">curl</code>.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> The next command downloads Tailscale’s install script with <code class="language-plaintext highlighter-rouge">curl</code>, so this has to come first. The <code class="language-plaintext highlighter-rouge">-y</code> answers “yes” to apt’s confirmation automatically.</p>
@@ -3532,7 +3529,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 <strong>What you’re looking at:</strong> The output of <code class="language-plaintext highlighter-rouge">tailscale up --ssh</code>.</p>
 
 <ol>
-  <li><code class="language-plaintext highlighter-rouge">tailscale up</code> starts the connection, and <code class="language-plaintext highlighter-rouge">--ssh</code> turns on Tailscale SSH for this machine.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">tailscale up --ssh</code> command.</li>
   <li>The login link. Opening it in a browser ties this container to my Tailscale account.</li>
 </ol>
 
@@ -3542,7 +3539,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 <strong>What you’re looking at:</strong> The browser page after signing in.</p>
 
 <ol>
-  <li>“Your device … has been logged in to” my tailnet. The container is now a member of my private Tailscale network and has its own <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address.</li>
+  <li>“Your device … is logged in to the … tailnet.” The container is now a member of my private Tailscale network and has its own <code class="language-plaintext highlighter-rouge">100.x.x.x</code> address.</li>
 </ol>
 
 <p><strong>Why it matters:</strong> From this point the container can talk to my other Tailscale devices, like my Mac, wherever they are, without any port forwarding on my router. (Tailnet name removed.)</p>
@@ -3565,7 +3562,7 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
   <li>The <strong>⋯</strong> menu, where <strong>Disable key expiry</strong> lives.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> This one row confirms three things at once: the device joined, it’s reachable, and it accepts Tailscale SSH. (Account and IP redacted.)</p>
+<p><strong>Why it matters:</strong> This one row confirms three things at once: the device joined, it’s online, and it accepts Tailscale SSH. (Account and IP redacted.)</p>
 
 <blockquote class="prompt-info">
   <p><strong>Why disable key expiry?</strong> This container is a headless server. If its key expired, it would drop off my tailnet and I’d lose remote access until I signed it in again from somewhere. For laptops and phones, leave expiry on.</p>
@@ -3626,7 +3623,11 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
   <li>Another device on my tailnet, shown as offline or idle.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> The container shows up and is connected without me running <code class="language-plaintext highlighter-rouge">tailscale up</code> again. That’s the proof that the Tailscale service starts automatically on boot. (IPs and other device names redacted.)</p>
+<p><strong>Why it matters:</strong> After a reboot, I don’t have to run anything by hand to get the container back on my tailnet. (IPs and other device names redacted.)</p>
+
+<p><a href="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png" alt="Why your own device shows a dash in tailscale status" loading="lazy"></a></p>
+
+<p><em>It’s a bit like checking which friends are online: being connected doesn’t mean anyone is sending messages right now.</em></p>
 
 <h3 id="8-test-from-my-mac"><span class="me-2">8. Test from my Mac</span><a href="#8-test-from-my-mac" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -3672,16 +3673,16 @@ curl <span class="nt">-fsSL</span> https://tailscale.com/install.sh | sh
 </ol>
 
 <p><a href="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png" alt="SSH login succeeding on remote-access over Tailscale" loading="lazy"></a>
-<strong>What you’re looking at:</strong> My successful SSH login from the Mac.</p>
+<strong>What you’re looking at:</strong> My SSH login from the Mac. Boxes 1–3 are from my first attempt, the one with the backticks (see <a href="#the-ssh-session-looked-stuck">Troubleshooting</a>), and box 4 is from the successful retry.</p>
 
 <ol>
   <li>The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).</li>
   <li>Tailscale’s extra browser check, which I approved.</li>
-  <li><code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code>: Tailscale confirmed who I am, with no SSH key or password.</li>
+  <li><code class="language-plaintext highlighter-rouge">Authentication checked with Tailscale SSH.</code> means Tailscale confirmed who I am, with no SSH key or password.</li>
   <li>The prompt <code class="language-plaintext highlighter-rouge">&lt;user&gt;@remote-access:~#</code>: I’m now inside the container.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> This is the goal of the whole setup: a shell on my home lab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)</p>
+<p><strong>Why it matters:</strong> This is the goal of the whole setup: a shell on my homelab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)</p>
 
 <blockquote class="prompt-tip">
   <p><strong>Tip:</strong> If the prompt doesn’t appear right after “Authentication checked”, press Enter once.</p>
@@ -3710,7 +3711,7 @@ apt autoremove <span class="nt">-y</span>
 
 <ol>
   <li>The first try, <code class="language-plaintext highlighter-rouge">pt update</code>: the <code class="language-plaintext highlighter-rouge">a</code> got cut off, so the shell said <code class="language-plaintext highlighter-rouge">command not found</code>.</li>
-  <li>The corrected <code class="language-plaintext highlighter-rouge">apt update &amp;&amp; apt full-upgrade -y</code>. <code class="language-plaintext highlighter-rouge">apt update</code> refreshes the list of available packages, and <code class="language-plaintext highlighter-rouge">full-upgrade</code> installs them.</li>
+  <li>The corrected <code class="language-plaintext highlighter-rouge">apt update &amp;&amp; apt full-upgrade -y</code>.</li>
   <li><code class="language-plaintext highlighter-rouge">0 upgraded, 0 newly installed</code>: everything was already up to date from the earlier upgrade.</li>
 </ol>
 
@@ -3759,14 +3760,14 @@ apt autoremove <span class="nt">-y</span>
       <td>Needs none</td>
     </tr>
     <tr>
-      <td><strong>How apps connect</strong></td>
-      <td>Any app works, through a normal interface</td>
-      <td>Apps connect out through a SOCKS5 or HTTP proxy</td>
+      <td><strong>Apps</strong></td>
+      <td>Any app, through a normal interface</td>
+      <td>Through a SOCKS5 or HTTP proxy</td>
     </tr>
     <tr>
       <td><strong>Good fit</strong></td>
       <td>Your own Proxmox server</td>
-      <td>Platforms where you can’t add devices</td>
+      <td>No access to host devices</td>
     </tr>
   </tbody>
 </table></div>
@@ -3790,7 +3791,7 @@ apt autoremove <span class="nt">-y</span>
 
 <p><strong>Why it matters:</strong> Proxmox only lists storage that is allowed to hold container disks. <code class="language-plaintext highlighter-rouge">local</code> wasn’t, and <code class="language-plaintext highlighter-rouge">local-lvm</code> had been deleted earlier, so the only option left was WD, which turned out to be the TrueNAS disk.</p>
 
-<p><strong>Cause:</strong> I had deleted <code class="language-plaintext highlighter-rouge">local-lvm</code> earlier (a tip from a YouTube video), and <code class="language-plaintext highlighter-rouge">local</code> (the directory <code class="language-plaintext highlighter-rouge">/var/lib/vz</code>) wasn’t allowed to hold the <strong>Container</strong> content type. Proxmox only lists storage that is allowed to hold container disks.</p>
+<p><strong>Cause:</strong> I had deleted <code class="language-plaintext highlighter-rouge">local-lvm</code> earlier (a tip from a YouTube video), and <code class="language-plaintext highlighter-rouge">local</code> (the directory <code class="language-plaintext highlighter-rouge">/var/lib/vz</code>) wasn’t allowed to hold the <strong>Container</strong> content type.</p>
 
 <p><strong>Fix:</strong> <strong>Datacenter</strong> &gt; <strong>Storage</strong> &gt; <strong>local</strong> &gt; <strong>Edit</strong> &gt; <strong>Content</strong>, and add <strong>Container</strong>.</p>
 
@@ -3802,7 +3803,7 @@ apt autoremove <span class="nt">-y</span>
   <li><strong>Container</strong> in that list. Adding it lets <code class="language-plaintext highlighter-rouge">local</code> store container disks.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> A storage can exist and still be hidden from the Disks tab if its content types don’t include Container. This one checkbox was the fix.</p>
+<p><strong>Why it matters:</strong> A storage can exist and still be hidden from the Disks tab if its content types don’t include Container. Adding Container was the fix.</p>
 
 <p>After that, <code class="language-plaintext highlighter-rouge">local</code> showed up on the Disks tab.</p>
 
@@ -3918,7 +3919,7 @@ systemctl disable <span class="nt">--now</span> mnt-pve-WD.mount
   <li>The prompt shows <code class="language-plaintext highlighter-rouge">ssh &lt;user&gt;@remote-access</code> with backticks around it, left over from copying formatted text.</li>
 </ol>
 
-<p><strong>Why it matters:</strong> In zsh, backticks mean <strong>command substitution</strong>: run what’s inside and replace it with its output. SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)</p>
+<p><strong>Why it matters:</strong> SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)</p>
 
 <p><a href="/assets/img/posts/tailscale-lxc-proxmox/24-ssh-auth-checked-stuck.png" class="popup img-link shimmer"><img src="/assets/img/posts/tailscale-lxc-proxmox/24-ssh-auth-checked-stuck.png" alt="Authentication checked but the session appears stuck" loading="lazy"></a>
 <strong>What you’re looking at:</strong> The same attempt, after authentication.</p>

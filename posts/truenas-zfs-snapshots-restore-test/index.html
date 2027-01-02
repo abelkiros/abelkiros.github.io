@@ -2244,9 +2244,9 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="2577 words"
+  title="2433 words"
 >
-  <em>14 min</em> read</span>
+  <em>13 min</em> read</span>
 
         </div>
       </div>
@@ -2313,7 +2313,7 @@
 
 <h3 id="copy-on-write-with-a-tiny-example"><span class="me-2">Copy-on-write, with a tiny example</span><a href="#copy-on-write-with-a-tiny-example" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>ZFS is a <strong>copy-on-write</strong> file system. When a file changes, ZFS doesn’t overwrite the old blocks in place. It writes the new version to new blocks and points the dataset at those.</p>
+<p>ZFS is a <strong>copy-on-write</strong> filesystem. When a file changes, ZFS doesn’t overwrite the old blocks in place. It writes the new version to new blocks and points the dataset at those.</p>
 
 <p>Say <code class="language-plaintext highlighter-rouge">restore-test.txt</code> lives in blocks A and B:</p>
 
@@ -2323,23 +2323,23 @@
   <li>The live dataset no longer has the file, but the snapshot still does.</li>
 </ol>
 
-<p>That’s also why a fresh snapshot takes almost no space. It only starts costing space as the live data changes and old blocks have to be kept around for it.</p>
+<p>A snapshot only starts costing space as the live data changes and old blocks have to be kept around for it.</p>
 
 <h3 id="snapshot-vs-clone-vs-rollback"><span class="me-2">Snapshot vs. clone vs. rollback</span><a href="#snapshot-vs-clone-vs-rollback" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p>These three get mixed up a lot, so here’s how I keep them straight:</p>
 
 <ul>
-  <li><strong>Snapshot:</strong> a read-only picture of a dataset at one moment. It doesn’t change the live data.</li>
+  <li><strong>Snapshot:</strong> keeps the past state without changing the live data.</li>
   <li><strong>Clone:</strong> a new, writable dataset built from a snapshot. It doesn’t change the live data either.</li>
-  <li><strong>Rollback:</strong> rewinds the live dataset back to a snapshot. This <strong>does</strong> change the live data, and changes made after the snapshot are lost.</li>
+  <li><strong>Rollback:</strong> rewinds the live dataset to a snapshot. This <strong>does</strong> change the live data, and changes made after the snapshot are lost.</li>
 </ul>
 
 <p>I used clones for my restore test because a clone lets me open the past <em>next to</em> the live data without changing it. A rollback would have changed the live dataset, which is the opposite of what I wanted for a test.</p>
 
 <h3 id="why-snapshots-on-the-same-disk-arent-backups"><span class="me-2">Why snapshots on the same disk aren’t backups</span><a href="#why-snapshots-on-the-same-disk-arent-backups" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>A snapshot lives in the same pool as the data it protects, and my pool is one USB hard drive. If that drive dies, the snapshots die with it. Snapshots are great against mistakes: a deleted file, a bad edit, ransomware encrypting files. They do nothing against losing the disk itself.</p>
+<p>A snapshot lives in the same pool as the data it protects, and my pool is one USB hard drive. If that drive dies, the snapshots die with it. Snapshots are great against mistakes: a deleted file or a bad edit. They can also help recover from ransomware, as long as the attacker can’t delete them. They do nothing against losing the disk itself.</p>
 
 <p>A real backup is a copy on different hardware, ideally somewhere else. So this post is step one: snapshots and a proven restore. Getting a copy off this disk comes later.</p>
 
@@ -2377,7 +2377,7 @@
 
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png" alt="ZFS retention timeline: daily snapshots of Lion from January 2 to January 17, 2027, showing the 14-day window moving forward as expired snapshots are destroyed" loading="lazy"></a></p>
 
-<p>It’s like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.</p>
+<p><em>It’s like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.</em></p>
 
 <h3 id="3-take-a-manual-snapshot-now"><span class="me-2">3. Take a manual snapshot now</span><a href="#3-take-a-manual-snapshot-now" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2393,7 +2393,7 @@
 <em>Creating the manual snapshot, with Recursive checked.</em></p>
 
 <blockquote class="prompt-tip">
-  <p><strong>Pro Tip:</strong> Before any risky change, like an update, a permissions tweak or deleting a dataset, take a manual snapshot first and give it a name you’ll recognize. Periodic tasks have no “run now” button, so a manual snapshot is how you get a known-good restore point right now instead of waiting for midnight.</p>
+  <p><strong>Pro Tip:</strong> Before any risky change, like an update, a permissions tweak or deleting a dataset, take a manual snapshot first and give it a name you’ll recognize. A manual snapshot gives you a known-good restore point right now.</p>
 </blockquote>
 
 <p>The snapshot list showed the manual snapshot on <code class="language-plaintext highlighter-rouge">Lion</code>, <code class="language-plaintext highlighter-rouge">Lion/backups</code>, and the <code class="language-plaintext highlighter-rouge">Lion/.system</code> datasets. That’s Recursive doing its job: one snapshot name, taken across the parent and everything under it.</p>
@@ -2405,15 +2405,15 @@
 
 <p>To see what a clone looks like, I expanded the <code class="language-plaintext highlighter-rouge">Lion</code> row for the manual snapshot and clicked <strong>Clone To New Dataset</strong>. TrueNAS suggested the name <code class="language-plaintext highlighter-rouge">Lion/manual-2027-01-01_17-22-test-clone</code>, and it confirmed the clone was created.</p>
 
-<p><a href="/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png" alt="Clone to New Dataset dialog for the manual snapshot, with the clone name and the Go to Datasets button boxed in red" loading="lazy"></a>
+<p><a href="/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png" alt="Clone To New Dataset dialog for the manual snapshot, with the clone name and the Go to Datasets button boxed in red" loading="lazy"></a>
 <em>“Dataset … was created.” The clone exists.</em></p>
 
 <p>When I tried again, I got an error saying the dataset already exists. That’s covered in <a href="#troubleshooting">Troubleshooting</a>.</p>
 
-<p>The clone didn’t show up on the Snapshots page, which confused me for a minute. A clone isn’t a snapshot. It’s a dataset, so it’s on the <strong>Datasets</strong> page, in the tree under <code class="language-plaintext highlighter-rouge">Lion</code>. And it showed <strong>0 B</strong> used. That’s copy-on-write: the clone doesn’t copy anything, it just reads from the snapshot until something in it changes.</p>
+<p>The clone didn’t show up on the Snapshots page, which confused me for a minute. A clone isn’t a snapshot. It’s a dataset, so it’s on the <strong>Datasets</strong> page, in the tree under <code class="language-plaintext highlighter-rouge">Lion</code>. And it showed <strong>0 B</strong> used. That’s copy-on-write in action.</p>
 
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/07-datasets-with-clone.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/07-datasets-with-clone.png" alt="Datasets page with the clone manual-2027-01-01_17-22-test-clone under Lion, showing 0 B used, boxed in red" loading="lazy"></a>
-<em>The clone lives in the Datasets tree under <code class="language-plaintext highlighter-rouge">Lion</code>, and uses 0 B.</em></p>
+<em>The clone lives in the Datasets tree under <code class="language-plaintext highlighter-rouge">Lion</code> and uses 0 B.</em></p>
 
 <h3 id="5-look-inside-the-clone"><span class="me-2">5. Look inside the clone</span><a href="#5-look-inside-the-clone" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2434,11 +2434,9 @@
   <li><strong>Cloning a parent snapshot doesn’t include the contents of its child datasets</strong>, even when the snapshot was recursive. The empty <code class="language-plaintext highlighter-rouge">backups</code> folder is just the spot where the child dataset mounts. To get files from the share back, I’d use the <code class="language-plaintext highlighter-rouge">Lion/backups</code> snapshot.</li>
 </ul>
 
-<p><em>Heads up: a clone of an early snapshot can look empty if the dataset had few files when the snapshot was taken. That’s expected, not a failure.</em></p>
-
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png" alt="ZFS hierarchy of the Lion pool with Lion/backups and Lion/.system, their recursive snapshots, and a clone of the parent snapshot" loading="lazy"></a></p>
 
-<p>Keeping different kinds of files in separate sections means I can restore or change one section without disturbing the others.</p>
+<p><em>Think of a filing cabinet where each drawer can be opened and sorted on its own.</em></p>
 
 <h3 id="6-run-a-real-restore-test"><span class="me-2">6. Run a real restore test</span><a href="#6-run-a-real-restore-test" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2449,7 +2447,7 @@
       <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="nb">echo</span> <span class="s2">"hello world"</span> | <span class="nb">sudo tee</span> /mnt/Lion/restore-test.txt
 </code></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">echo</code> prints text, and the pipe <code class="language-plaintext highlighter-rouge">|</code> hands that text to the next command. <code class="language-plaintext highlighter-rouge">tee</code> writes it into a file and also shows it on screen. Why not <code class="language-plaintext highlighter-rouge">sudo echo "hello world" &gt; file</code>? The <code class="language-plaintext highlighter-rouge">&gt;</code> redirect is handled by my shell as <em>me</em>, not as root, so it gets “Permission denied.” <code class="language-plaintext highlighter-rouge">sudo tee</code> does the writing as root instead. <code class="language-plaintext highlighter-rouge">sudo</code> means “superuser do”: it runs one command as admin, and the pool belongs to root. The point of this step is to have a known file to lose and get back.</p>
+<p>The point of this step is to have a known file to lose and get back. <code class="language-plaintext highlighter-rouge">echo</code> prints text, and the pipe <code class="language-plaintext highlighter-rouge">|</code> hands that text to the next command. <code class="language-plaintext highlighter-rouge">tee</code> writes it into a file and also shows it on screen. Why not <code class="language-plaintext highlighter-rouge">sudo echo "hello world" &gt; file</code>? The <code class="language-plaintext highlighter-rouge">&gt;</code> redirect is handled by my shell as <em>me</em>, not as root, so it gets “Permission denied.” <code class="language-plaintext highlighter-rouge">sudo tee</code> does the writing as root instead. <code class="language-plaintext highlighter-rouge">sudo</code> means “superuser do”: it runs one command as admin, and the pool belongs to root.</p>
 
 <div class="language-bash highlighter-rouge"><div class="code-header">
         <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
@@ -2463,7 +2461,7 @@
       <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="nb">sudo rm</span> /mnt/Lion/restore-test.txt
 </code></div></div>
 
-<p><code class="language-plaintext highlighter-rouge">rm</code> means remove. There’s no recycle bin in Linux, so the file is gone. This simulates the mistake.</p>
+<p><code class="language-plaintext highlighter-rouge">rm</code> means remove. <code class="language-plaintext highlighter-rouge">rm</code> doesn’t move files to a recycle bin, so the file is gone. This simulates the mistake.</p>
 
 <div class="language-bash highlighter-rouge"><div class="code-header">
         <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
@@ -2477,7 +2475,7 @@
       <button aria-label="copy" data-title-succeed="Copied!"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><span class="nb">sudo </span>zfs clone Lion@after-file Lion/restore-clone
 </code></div></div>
 
-<p>Snapshots are read-only. A clone is a new, writable dataset built from a snapshot, created instantly and using about 0 space. This lets me open the past without touching the live data, unlike a rollback.</p>
+<p>This creates a writable clone instantly.</p>
 
 <div class="language-bash highlighter-rouge"><div class="code-header">
         <span data-label-text="Shell"><i class="fas fa-code fa-fw small"></i></span>
@@ -2500,7 +2498,7 @@
   <p><strong>Pro Tip:</strong> In a Linux terminal, including the TrueNAS web Shell, plain Ctrl+V usually doesn’t paste. Use <strong>Ctrl+Shift+V</strong> (or right-click and Paste). Same for copying out: <strong>Ctrl+Shift+C</strong>, because Ctrl+C in a terminal stops the running command.</p>
 </blockquote>
 
-<p><strong>Real-world parallel.</strong> Why test with a junk file instead of anything real? In healthcare IT, you don’t test a restore on the live patient database. You restore into a staging environment with fake patient records, prove it works, then trust it when it counts. Same principle here, smaller scale: <code class="language-plaintext highlighter-rouge">restore-test.txt</code> was my fake record, and the clone was my staging copy. The live data never got touched.</p>
+<p><strong>Real-world parallel.</strong> Why test with a junk file instead of anything real? In healthcare IT, you don’t test a restore on the live patient database. You restore into a staging environment with fake patient records, prove it works, then trust it when it counts. Same principle here, smaller scale: <code class="language-plaintext highlighter-rouge">restore-test.txt</code> was my fake record, and the clone was my staging copy. None of my existing data got touched.</p>
 
 <h3 id="7-clean-up"><span class="me-2">7. Clean up</span><a href="#7-clean-up" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2514,22 +2512,20 @@
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/11-restore-clone-deleted.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/11-restore-clone-deleted.png" alt="Datasets page with Lion expanded, showing backups and the manual test clone, with restore-clone gone" loading="lazy"></a>
 <em><code class="language-plaintext highlighter-rouge">restore-clone</code> is gone. <code class="language-plaintext highlighter-rouge">backups</code> and the first test clone are still there.</em></p>
 
-<p>Next, the <code class="language-plaintext highlighter-rouge">Lion@after-file</code> snapshot. On the Data Protection page, the task summary showed the task enabled, keeping snapshots for 2 weeks, with its next run in 9 hours.</p>
+<p>Before deleting the <code class="language-plaintext highlighter-rouge">Lion@after-file</code> snapshot, I checked the Data Protection page. The task summary showed the task enabled, keeping snapshots for 2 weeks, with its next run in 9 hours.</p>
 
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/12-task-summary.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/12-task-summary.png" alt="Data Protection page with the Lion periodic snapshot task showing 2 week retention, next run in 9 hours, enabled, and state PENDING" loading="lazy"></a>
 <em>The daily task is enabled and waiting for midnight.</em></p>
 
 <p>On the Snapshots page, I ticked only <code class="language-plaintext highlighter-rouge">Lion</code> / <code class="language-plaintext highlighter-rouge">after-file</code> and used <strong>Delete</strong> under Batch Operations. Notice <code class="language-plaintext highlighter-rouge">after-file</code> has only one row, while the manual snapshot has a row for every dataset. That’s because I created <code class="language-plaintext highlighter-rouge">after-file</code> with a plain <code class="language-plaintext highlighter-rouge">zfs snapshot</code>, which isn’t recursive.</p>
 
-<p><a href="/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png" alt="Snapshots list with only Lion after-file ticked and the Batch Operations Delete button boxed in red" loading="lazy"></a>
+<p><a href="/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png" alt="Snapshots list with only the after-file snapshot on Lion ticked and the Batch Operations Delete button boxed in red" loading="lazy"></a>
 <em>Only <code class="language-plaintext highlighter-rouge">after-file</code> is selected. The manual snapshot rows are left alone.</em></p>
 
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/14-deleted-1-snapshot.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/14-deleted-1-snapshot.png" alt="Delete dialog saying Deleted 1 snapshot" loading="lazy"></a>
 <em>“Deleted 1 snapshot.”</em></p>
 
 <p>The clone had to go before this snapshot. Here’s why.</p>
-
-<p><strong>Why the clone has to go before the snapshot</strong></p>
 
 <p>A clone isn’t a full copy. It’s more like a sheet of tracing paper laid over a photo. The photo is the snapshot. The tracing paper is the clone: it only holds whatever you change or add, and everything else you “see” in it is really the photo underneath showing through. That’s why my clone showed 0 B used.</p>
 
@@ -2545,14 +2541,13 @@
 
 <h2 id="how-it-works-under-the-hood"><span class="me-2">How it works under the hood</span><a href="#how-it-works-under-the-hood" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
 
-<p><a href="/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png" alt="Diagram: on the left, a timeline where Lion has restore-test.txt, a snapshot Lion@after-file is taken, then the file is deleted but the snapshot keeps it. On the right, the snapshot shown as a photo with the clone Lion/restore-clone as tracing paper over it, noting the clone starts at 0 B and the clone must be deleted before the snapshot" loading="lazy"></a>
-<em>Left: the snapshot keeps the old blocks after the live dataset moves on. Right: the clone reads through to its snapshot.</em></p>
-
 <p>When I ran <code class="language-plaintext highlighter-rouge">zfs snapshot Lion@after-file</code>, ZFS recorded which blocks <code class="language-plaintext highlighter-rouge">Lion</code> was using at that moment. When I deleted the file, the live dataset let go of those blocks, but the snapshot held on to them.</p>
 
 <p>When I ran <code class="language-plaintext highlighter-rouge">zfs clone</code>, ZFS created a new dataset whose starting point is that snapshot. ZFS calls the snapshot the clone’s <strong>origin</strong>, and you can check it with <code class="language-plaintext highlighter-rouge">zfs get origin Lion/restore-clone</code>. The clone starts out sharing every block with the snapshot, which is why it showed 0 B. Only new writes to the clone take new space.</p>
 
-<p>That’s the tracing-paper idea in technical terms: the clone is a thin layer of its own changes on top of the snapshot. It’s also why the order matters when cleaning up. The snapshot is the clone’s origin, so it can’t be deleted while the clone depends on it.</p>
+<p><a href="/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png" alt="Diagram: on the left, a timeline where Lion has restore-test.txt, a snapshot Lion@after-file is taken, then the file is deleted but the snapshot keeps it. On the right, the snapshot shown as a photo with the clone Lion/restore-clone as tracing paper over it, noting the clone starts at 0 B and the clone must be deleted before the snapshot" loading="lazy"></a></p>
+
+<p><em>I like having a separate practice copy because I can throw it away when I’m done experimenting.</em></p>
 
 <h2 id="troubleshooting"><span class="me-2">Troubleshooting</span><a href="#troubleshooting" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h2>
 
@@ -2569,7 +2564,7 @@
 
 <h3 id="the-clone-looked-empty"><span class="me-2">The clone looked empty</span><a href="#the-clone-looked-empty" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>See step 5. An early snapshot of a dataset with few files, plus child datasets not being included in a parent clone, explains it.</p>
+<p>See step 5. The clone looked empty because <code class="language-plaintext highlighter-rouge">Lion</code> had few files when I took the snapshot, and a parent clone doesn’t include the contents of child datasets.</p>
 
 <h3 id="my-paste-came-out-as-200"><span class="me-2">My paste came out as <code class="language-plaintext highlighter-rouge">^[[200~]</code></span><a href="#my-paste-came-out-as-200" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2577,7 +2572,7 @@
 
 <h3 id="the-delete-dialog-wouldnt-go"><span class="me-2">The delete dialog wouldn’t go</span><a href="#the-delete-dialog-wouldnt-go" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
-<p>The delete dialog asks for the <strong>dataset name</strong>, like <code class="language-plaintext highlighter-rouge">Lion/restore-clone</code>, plus the <strong>Confirm</strong> checkbox. The Delete button stays disabled until both are done.</p>
+<p>The delete dialog asks for the <strong>dataset name</strong>, like <code class="language-plaintext highlighter-rouge">Lion/restore-clone</code>, plus the <strong>Confirm</strong> checkbox. The <strong>Delete Dataset</strong> button stays disabled until both are done.</p>
 
 <h3 id="cant-delete-a-snapshot"><span class="me-2">Can’t delete a snapshot</span><a href="#cant-delete-a-snapshot" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2587,7 +2582,7 @@
 
 <ul>
   <li><strong>Off-disk copy:</strong> snapshots are on the same drive as the data. A later step is replicating or copying to somewhere else, so a dead disk doesn’t take everything with it.</li>
-  <li><strong>Check the first scheduled run:</strong> the daily task should stop showing Pending after midnight.</li>
+  <li><strong>Check the first scheduled run:</strong> the daily task should stop showing <strong>PENDING</strong> after midnight.</li>
   <li><strong>Wazuh:</strong> next up is the Wazuh SIEM for the home SOC, part of <a href="/posts/building-my-home-soc/">building my home SOC lab</a>.</li>
 </ul>
 
