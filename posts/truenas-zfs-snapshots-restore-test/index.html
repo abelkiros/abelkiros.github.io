@@ -1717,6 +1717,136 @@
     <!-- combine -->
     
   
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
+    
+
+    
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+      
+
+      
+    
+
+    <!-- take out classes -->
+    
+
+    
+
+    
+    
+
+    
+
+    
+      
+    
+
+    <!-- lazy-load images -->
+    
+
+    
+      <!-- make sure the `<img>` is wrapped by `<a>` -->
+      
+
+      
+        <!-- create the image wrapper -->
+        
+
+        
+        
+      
+    
+
+    <!-- combine -->
+    
+  
 
   
 
@@ -2114,7 +2244,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="2530 words"
+  title="2577 words"
 >
   <em>14 min</em> read</span>
 
@@ -2245,6 +2375,10 @@
 <p><a href="/assets/img/posts/truenas-zfs-snapshots/03-task-list-pending.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/03-task-list-pending.png" alt="Periodic Snapshot Tasks list showing the Lion task as recursive, daily, 2 weeks retention, with state PENDING boxed in red" loading="lazy"></a>
 <em>The new task, waiting for its first run at midnight.</em></p>
 
+<p><a href="/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png" alt="ZFS retention timeline: daily snapshots of Lion from January 2 to January 17, 2027, showing the 14-day window moving forward as expired snapshots are destroyed" loading="lazy"></a></p>
+
+<p>It’s like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.</p>
+
 <h3 id="3-take-a-manual-snapshot-now"><span class="me-2">3. Take a manual snapshot now</span><a href="#3-take-a-manual-snapshot-now" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
 <p>Periodic tasks have no “run now” button. I didn’t want to wait until midnight to have a restore point, so I took a manual snapshot from <strong>Data Protection &gt; Snapshots &gt; Add</strong>:</p>
@@ -2301,6 +2435,10 @@
 </ul>
 
 <p><em>Heads up: a clone of an early snapshot can look empty if the dataset had few files when the snapshot was taken. That’s expected, not a failure.</em></p>
+
+<p><a href="/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png" class="popup img-link shimmer"><img src="/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png" alt="ZFS hierarchy of the Lion pool with Lion/backups and Lion/.system, their recursive snapshots, and a clone of the parent snapshot" loading="lazy"></a></p>
+
+<p>Keeping different kinds of files in separate sections means I can restore or change one section without disturbing the others.</p>
 
 <h3 id="6-run-a-real-restore-test"><span class="me-2">6. Run a real restore test</span><a href="#6-run-a-real-restore-test" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
