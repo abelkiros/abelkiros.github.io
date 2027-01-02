@@ -15,7 +15,6 @@ I'm an aspiring cybersecurity analyst working in healthcare IT, studying cyberse
 - [Jekyll](https://jekyllrb.com/) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme
 - Posts are written in Markdown, with diagrams and screenshots placed inside each write-up
 - Source lives on the `portfolio-v2` branch, and the built site is served from GitHub Pages
-- Sensitive details (IPs, hostnames, serials, MACs, usernames) are redacted before anything is published
 
 ## Find me elsewhere
 
