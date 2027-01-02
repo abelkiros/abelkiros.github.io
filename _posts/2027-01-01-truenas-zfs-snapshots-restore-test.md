@@ -37,7 +37,7 @@ Snapshots are cheap to take because ZFS doesn't copy the data when you take one.
 
 ### Copy-on-write, with a tiny example
 
-ZFS is a **copy-on-write** file system. When a file changes, ZFS doesn't overwrite the old blocks in place. It writes the new version to new blocks and points the dataset at those.
+ZFS is a **copy-on-write** filesystem. When a file changes, ZFS doesn't overwrite the old blocks in place. It writes the new version to new blocks and points the dataset at those.
 
 Say `restore-test.txt` lives in blocks A and B:
 
@@ -45,21 +45,21 @@ Say `restore-test.txt` lives in blocks A and B:
 2. I delete the file. The live dataset stops pointing at A and B. Normally those blocks would be freed, but the snapshot still needs them, so ZFS keeps them.
 3. The live dataset no longer has the file, but the snapshot still does.
 
-That's also why a fresh snapshot takes almost no space. It only starts costing space as the live data changes and old blocks have to be kept around for it.
+A snapshot only starts costing space as the live data changes and old blocks have to be kept around for it.
 
 ### Snapshot vs. clone vs. rollback
 
 These three get mixed up a lot, so here's how I keep them straight:
 
-- **Snapshot:** a read-only picture of a dataset at one moment. It doesn't change the live data.
+- **Snapshot:** keeps the past state without changing the live data.
 - **Clone:** a new, writable dataset built from a snapshot. It doesn't change the live data either.
-- **Rollback:** rewinds the live dataset back to a snapshot. This **does** change the live data, and changes made after the snapshot are lost.
+- **Rollback:** rewinds the live dataset to a snapshot. This **does** change the live data, and changes made after the snapshot are lost.
 
 I used clones for my restore test because a clone lets me open the past *next to* the live data without changing it. A rollback would have changed the live dataset, which is the opposite of what I wanted for a test.
 
 ### Why snapshots on the same disk aren't backups
 
-A snapshot lives in the same pool as the data it protects, and my pool is one USB hard drive. If that drive dies, the snapshots die with it. Snapshots are great against mistakes: a deleted file, a bad edit, ransomware encrypting files. They do nothing against losing the disk itself.
+A snapshot lives in the same pool as the data it protects, and my pool is one USB hard drive. If that drive dies, the snapshots die with it. Snapshots are great against mistakes: a deleted file or a bad edit. They can also help recover from ransomware, as long as the attacker can't delete them. They do nothing against losing the disk itself.
 
 A real backup is a copy on different hardware, ideally somewhere else. So this post is step one: snapshots and a proven restore. Getting a copy off this disk comes later.
 
@@ -95,7 +95,7 @@ _The new task, waiting for its first run at midnight._
 
 ![ZFS retention timeline: daily snapshots of Lion from January 2 to January 17, 2027, showing the 14-day window moving forward as expired snapshots are destroyed](/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png)
 
-It's like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.
+*It's like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.*
 
 ### 3. Take a manual snapshot now
 
@@ -108,7 +108,7 @@ Periodic tasks have no "run now" button. I didn't want to wait until midnight to
 ![Add Snapshot form with Dataset Lion, name manual-2027-01-01_17-22-test, and Recursive checked, boxed in red](/assets/img/posts/truenas-zfs-snapshots/04-add-manual-snapshot.png)
 _Creating the manual snapshot, with Recursive checked._
 
-> **Pro Tip:** Before any risky change, like an update, a permissions tweak or deleting a dataset, take a manual snapshot first and give it a name you'll recognize. Periodic tasks have no "run now" button, so a manual snapshot is how you get a known-good restore point right now instead of waiting for midnight.
+> **Pro Tip:** Before any risky change, like an update, a permissions tweak or deleting a dataset, take a manual snapshot first and give it a name you'll recognize. A manual snapshot gives you a known-good restore point right now.
 {: .prompt-tip }
 
 The snapshot list showed the manual snapshot on `Lion`, `Lion/backups`, and the `Lion/.system` datasets. That's Recursive doing its job: one snapshot name, taken across the parent and everything under it.
@@ -120,15 +120,15 @@ _One recursive snapshot, one row per dataset. The `.system` IDs are redacted._
 
 To see what a clone looks like, I expanded the `Lion` row for the manual snapshot and clicked **Clone To New Dataset**. TrueNAS suggested the name `Lion/manual-2027-01-01_17-22-test-clone`, and it confirmed the clone was created.
 
-![Clone to New Dataset dialog for the manual snapshot, with the clone name and the Go to Datasets button boxed in red](/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png)
+![Clone To New Dataset dialog for the manual snapshot, with the clone name and the Go to Datasets button boxed in red](/assets/img/posts/truenas-zfs-snapshots/06-clone-created.png)
 _"Dataset ... was created." The clone exists._
 
 When I tried again, I got an error saying the dataset already exists. That's covered in [Troubleshooting](#troubleshooting).
 
-The clone didn't show up on the Snapshots page, which confused me for a minute. A clone isn't a snapshot. It's a dataset, so it's on the **Datasets** page, in the tree under `Lion`. And it showed **0 B** used. That's copy-on-write: the clone doesn't copy anything, it just reads from the snapshot until something in it changes.
+The clone didn't show up on the Snapshots page, which confused me for a minute. A clone isn't a snapshot. It's a dataset, so it's on the **Datasets** page, in the tree under `Lion`. And it showed **0 B** used. That's copy-on-write in action.
 
 ![Datasets page with the clone manual-2027-01-01_17-22-test-clone under Lion, showing 0 B used, boxed in red](/assets/img/posts/truenas-zfs-snapshots/07-datasets-with-clone.png)
-_The clone lives in the Datasets tree under `Lion`, and uses 0 B._
+_The clone lives in the Datasets tree under `Lion` and uses 0 B._
 
 ### 5. Look inside the clone
 
@@ -146,11 +146,9 @@ There was nothing in it except an empty `backups` folder. Two reasons, and both 
 - `Lion` itself didn't have many files when I took the snapshot.
 - **Cloning a parent snapshot doesn't include the contents of its child datasets**, even when the snapshot was recursive. The empty `backups` folder is just the spot where the child dataset mounts. To get files from the share back, I'd use the `Lion/backups` snapshot.
 
-*Heads up: a clone of an early snapshot can look empty if the dataset had few files when the snapshot was taken. That's expected, not a failure.*
-
 ![ZFS hierarchy of the Lion pool with Lion/backups and Lion/.system, their recursive snapshots, and a clone of the parent snapshot](/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png)
 
-Keeping different kinds of files in separate sections means I can restore or change one section without disturbing the others.
+*Think of a filing cabinet where each drawer can be opened and sorted on its own.*
 
 ### 6. Run a real restore test
 
@@ -160,7 +158,7 @@ An empty clone doesn't prove much, so I ran a proper test in the Shell: create a
 echo "hello world" | sudo tee /mnt/Lion/restore-test.txt
 ```
 
-`echo` prints text, and the pipe `|` hands that text to the next command. `tee` writes it into a file and also shows it on screen. Why not `sudo echo "hello world" > file`? The `>` redirect is handled by my shell as *me*, not as root, so it gets "Permission denied." `sudo tee` does the writing as root instead. `sudo` means "superuser do": it runs one command as admin, and the pool belongs to root. The point of this step is to have a known file to lose and get back.
+The point of this step is to have a known file to lose and get back. `echo` prints text, and the pipe `|` hands that text to the next command. `tee` writes it into a file and also shows it on screen. Why not `sudo echo "hello world" > file`? The `>` redirect is handled by my shell as *me*, not as root, so it gets "Permission denied." `sudo tee` does the writing as root instead. `sudo` means "superuser do": it runs one command as admin, and the pool belongs to root.
 
 ```bash
 sudo zfs snapshot Lion@after-file
@@ -172,7 +170,7 @@ This freezes `Lion` at this exact moment. The `@` separates the dataset from the
 sudo rm /mnt/Lion/restore-test.txt
 ```
 
-`rm` means remove. There's no recycle bin in Linux, so the file is gone. This simulates the mistake.
+`rm` means remove. `rm` doesn't move files to a recycle bin, so the file is gone. This simulates the mistake.
 
 ```bash
 ls /mnt/Lion/restore-test.txt
@@ -184,7 +182,7 @@ ls /mnt/Lion/restore-test.txt
 sudo zfs clone Lion@after-file Lion/restore-clone
 ```
 
-Snapshots are read-only. A clone is a new, writable dataset built from a snapshot, created instantly and using about 0 space. This lets me open the past without touching the live data, unlike a rollback.
+This creates a writable clone instantly.
 
 ```bash
 ls /mnt/Lion/restore-clone
@@ -204,7 +202,7 @@ _The restore test. The red boxes mark "No such file or directory" after the dele
 > **Pro Tip:** In a Linux terminal, including the TrueNAS web Shell, plain Ctrl+V usually doesn't paste. Use **Ctrl+Shift+V** (or right-click and Paste). Same for copying out: **Ctrl+Shift+C**, because Ctrl+C in a terminal stops the running command.
 {: .prompt-tip }
 
-**Real-world parallel.** Why test with a junk file instead of anything real? In healthcare IT, you don't test a restore on the live patient database. You restore into a staging environment with fake patient records, prove it works, then trust it when it counts. Same principle here, smaller scale: `restore-test.txt` was my fake record, and the clone was my staging copy. The live data never got touched.
+**Real-world parallel.** Why test with a junk file instead of anything real? In healthcare IT, you don't test a restore on the live patient database. You restore into a staging environment with fake patient records, prove it works, then trust it when it counts. Same principle here, smaller scale: `restore-test.txt` was my fake record, and the clone was my staging copy. None of my existing data got touched.
 
 ### 7. Clean up
 
@@ -218,22 +216,20 @@ _The delete dialog wants the dataset name, not a password._
 ![Datasets page with Lion expanded, showing backups and the manual test clone, with restore-clone gone](/assets/img/posts/truenas-zfs-snapshots/11-restore-clone-deleted.png)
 _`restore-clone` is gone. `backups` and the first test clone are still there._
 
-Next, the `Lion@after-file` snapshot. On the Data Protection page, the task summary showed the task enabled, keeping snapshots for 2 weeks, with its next run in 9 hours.
+Before deleting the `Lion@after-file` snapshot, I checked the Data Protection page. The task summary showed the task enabled, keeping snapshots for 2 weeks, with its next run in 9 hours.
 
 ![Data Protection page with the Lion periodic snapshot task showing 2 week retention, next run in 9 hours, enabled, and state PENDING](/assets/img/posts/truenas-zfs-snapshots/12-task-summary.png)
 _The daily task is enabled and waiting for midnight._
 
 On the Snapshots page, I ticked only `Lion` / `after-file` and used **Delete** under Batch Operations. Notice `after-file` has only one row, while the manual snapshot has a row for every dataset. That's because I created `after-file` with a plain `zfs snapshot`, which isn't recursive.
 
-![Snapshots list with only Lion / after-file ticked and the Batch Operations Delete button boxed in red](/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png)
+![Snapshots list with only the after-file snapshot on Lion ticked and the Batch Operations Delete button boxed in red](/assets/img/posts/truenas-zfs-snapshots/13-select-after-file.png)
 _Only `after-file` is selected. The manual snapshot rows are left alone._
 
 ![Delete dialog saying Deleted 1 snapshot](/assets/img/posts/truenas-zfs-snapshots/14-deleted-1-snapshot.png)
 _"Deleted 1 snapshot."_
 
 The clone had to go before this snapshot. Here's why.
-
-**Why the clone has to go before the snapshot**
 
 A clone isn't a full copy. It's more like a sheet of tracing paper laid over a photo. The photo is the snapshot. The tracing paper is the clone: it only holds whatever you change or add, and everything else you "see" in it is really the photo underneath showing through. That's why my clone showed 0 B used.
 
@@ -249,14 +245,13 @@ _The clean finish: `Lion` and `backups`, 1 snapshot, 1 periodic task._
 
 ## How it works under the hood
 
-![Diagram: on the left, a timeline where Lion has restore-test.txt, a snapshot Lion@after-file is taken, then the file is deleted but the snapshot keeps it. On the right, the snapshot shown as a photo with the clone Lion/restore-clone as tracing paper over it, noting the clone starts at 0 B and the clone must be deleted before the snapshot](/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png)
-_Left: the snapshot keeps the old blocks after the live dataset moves on. Right: the clone reads through to its snapshot._
-
 When I ran `zfs snapshot Lion@after-file`, ZFS recorded which blocks `Lion` was using at that moment. When I deleted the file, the live dataset let go of those blocks, but the snapshot held on to them.
 
 When I ran `zfs clone`, ZFS created a new dataset whose starting point is that snapshot. ZFS calls the snapshot the clone's **origin**, and you can check it with `zfs get origin Lion/restore-clone`. The clone starts out sharing every block with the snapshot, which is why it showed 0 B. Only new writes to the clone take new space.
 
-That's the tracing-paper idea in technical terms: the clone is a thin layer of its own changes on top of the snapshot. It's also why the order matters when cleaning up. The snapshot is the clone's origin, so it can't be deleted while the clone depends on it.
+![Diagram: on the left, a timeline where Lion has restore-test.txt, a snapshot Lion@after-file is taken, then the file is deleted but the snapshot keeps it. On the right, the snapshot shown as a photo with the clone Lion/restore-clone as tracing paper over it, noting the clone starts at 0 B and the clone must be deleted before the snapshot](/assets/img/posts/truenas-zfs-snapshots/diagram-snapshot-clone-cow.png)
+
+*I like having a separate practice copy because I can throw it away when I'm done experimenting.*
 
 ## Troubleshooting
 
@@ -273,7 +268,7 @@ Clones are datasets, not snapshots, so look under **Datasets**, in the tree unde
 
 ### The clone looked empty
 
-See step 5. An early snapshot of a dataset with few files, plus child datasets not being included in a parent clone, explains it.
+See step 5. The clone looked empty because `Lion` had few files when I took the snapshot, and a parent clone doesn't include the contents of child datasets.
 
 ### My paste came out as `^[[200~]`
 
@@ -281,7 +276,7 @@ My first paste into the Shell started with `^[[200~]`. That's the terminal's pas
 
 ### The delete dialog wouldn't go
 
-The delete dialog asks for the **dataset name**, like `Lion/restore-clone`, plus the **Confirm** checkbox. The Delete button stays disabled until both are done.
+The delete dialog asks for the **dataset name**, like `Lion/restore-clone`, plus the **Confirm** checkbox. The **Delete Dataset** button stays disabled until both are done.
 
 ### Can't delete a snapshot
 
@@ -290,7 +285,7 @@ If a clone was made from a snapshot, delete the clone first. See the tracing-pap
 ## What's next
 
 - **Off-disk copy:** snapshots are on the same drive as the data. A later step is replicating or copying to somewhere else, so a dead disk doesn't take everything with it.
-- **Check the first scheduled run:** the daily task should stop showing Pending after midnight.
+- **Check the first scheduled run:** the daily task should stop showing **PENDING** after midnight.
 - **Wazuh:** next up is the Wazuh SIEM for the home SOC, part of [building my home SOC lab](/posts/building-my-home-soc/).
 
 This continues [TrueNAS on Proxmox, Part 1](/posts/truenas-on-proxmox/) and [Part 2](/posts/truenas-on-proxmox-fixed/).

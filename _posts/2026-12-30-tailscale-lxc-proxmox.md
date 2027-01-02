@@ -6,9 +6,9 @@ tags: [tailscale, proxmox, lxc, debian, ssh, zfs, truenas]
 description: I installed Tailscale in an unprivileged Proxmox LXC so I can reach the lab remotely, and caught a storage setting that could have put the TrueNAS disk at risk.
 ---
 
-I want to reach my home lab when I'm not sitting next to it, without opening any ports on my router. Today I did that by installing **Tailscale** inside a small **LXC container** on my Proxmox server. By the end of the day I could SSH into that container from my Mac, from anywhere, with no password and no SSH keys to manage.
+I want to reach my homelab when I'm not sitting next to it, without opening any ports on my router. Today I did that by installing **Tailscale** inside a small **LXC container** on my Proxmox server. By the end of the day I could SSH into that container from my Mac, from anywhere, with no password and no SSH keys to manage.
 
-It wasn't a straight line. Along the way I hit a missing template, a storage setting that hid the disk I wanted to use, and a disk that turned out to be shared with my TrueNAS VM in a way that could have corrupted my data. Then, at the very end, a pair of backticks made a working SSH session look frozen. I'm writing all of it down, including the mistakes, because the troubleshooting taught me more than the happy path.
+It wasn't a straight line. Along the way I hit a missing template, a setting that hid my local storage, and a disk shared with my TrueNAS VM in a way that could have corrupted my data. Then, at the very end, a pair of backticks made a working SSH session look frozen. I'm writing all of it down, including the mistakes, because the troubleshooting taught me more than the happy path.
 
 I'm still a beginner, so this post explains what each step does and why, in plain English.
 
@@ -23,7 +23,7 @@ Based on [Tailscale's video tutorial](https://www.youtube.com/watch?v=JC63OGSzTQ
 
 > **Skills demonstrated in this homelab**
 >
-> - **Zero-trust remote access:** set up Tailscale to reach my lab without port forwarding on the router.
+> - **Private remote access:** set up Tailscale to reach my lab without port forwarding on the router.
 > - **Linux containers:** created an unprivileged Debian LXC with 512 MB of memory and passed through the TUN device.
 > - **Identity-based authentication:** logged in with Tailscale SSH, compared SSH host fingerprints, and administered the container remotely.
 > - **Linux administration:** installed updates, enabled startup at boot, and confirmed the container reconnected after a reboot.
@@ -71,9 +71,6 @@ A **tailnet** is your private Tailscale network. Every device you sign in gets a
 
 **WireGuard** is the VPN protocol Tailscale is built on. It handles the encryption between devices. Tailscale adds the parts around it: signing in with an identity, handing out addresses, finding a path between devices, and access rules.
 
-![Why your own device shows a dash in tailscale status](/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png)
-**What you're looking at:** My own PC always shows a dash because there's no tunnel to itself. A line only flips to active when I send that device traffic.
-
 ### MagicDNS
 
 **MagicDNS** lets you reach a device by its name instead of its `100.x.x.x` address. It's why I could type `ping remote-access` and `ssh <user>@remote-access` instead of memorizing an IP.
@@ -88,7 +85,7 @@ A **tailnet** is your private Tailscale network. Every device you sign in gets a
 
 ### Key expiry
 
-By default, a device's Tailscale login **expires after a set period** (180 days by default), and the device drops off the tailnet until someone signs it in again. That's good for laptops and phones. For a headless server that nobody sits in front of, it means remote access can silently stop working one day, so people usually disable key expiry on servers.
+A device's Tailscale login **expires after a set period** (180 days by default), and the device drops off the tailnet until someone signs it in again. That's good for laptops and phones. For a headless server that nobody sits in front of, it means remote access can silently stop working one day, so people usually disable key expiry on servers.
 
 ## Set it up
 
@@ -107,7 +104,7 @@ A container is created from a **template**, a prebuilt base system.
 ![Searching the Proxmox template list for debian-12](/assets/img/posts/tailscale-lxc-proxmox/02-template-search-debian-12.png)
 **What you're looking at:** The template list for `local` storage, filtered by a search.
 
-1. The search box with `debian-12` typed in. A **template** is a ready-made base system (here, a minimal Debian 12) that Proxmox unpacks to create a container. You don't install an OS from an ISO like you would for a VM.
+1. The search box with `debian-12` typed in. Proxmox unpacks this minimal Debian 12 template to create a container. You don't install an OS from an ISO like you would for a VM.
 2. The result, `debian-12-standard_12.12-1_amd64.tar.zst`. "standard" means a plain Debian with no extra software, and `.tar.zst` means it's a compressed archive.
 
 **Why it matters:** If this template isn't downloaded, the Template dropdown later is empty and the container can't be created. (Node name blurred.)
@@ -192,9 +189,9 @@ Click **Create CT** (top right of the Proxmox UI) and fill in the tabs:
 2. **Unprivileged** is `1`, meaning yes.
 3. **Start after created** is unchecked.
 
-**Why it matters:** Leaving "Start after created" off is deliberate. The TUN device has to be added before the container's first boot, because device changes don't apply to a container that's already running.
+**Why it matters:** Leaving this off gives me a chance to add the TUN device in step 3.
 
-Under **Options**, I also turned on **nesting** (`nesting=1`), which lets the container run things that need nested features.
+Under **Options**, I also turned on **nesting** (`nesting=1`), which lets the container run its own containers, such as Docker.
 
 ![Container 200 created, TASK OK](/assets/img/posts/tailscale-lxc-proxmox/10-create-ct-200-task-ok.png)
 **What you're looking at:** The task log after clicking **Finish**.
@@ -238,9 +235,9 @@ The `c` at the start means it's a character device, and `10, 200` is the TUN dev
 ![Host shell running pct set, pct start, pct enter, and checking the TUN device file](/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png)
 **What you're looking at:** The Proxmox host shell, where I gave the container access to the TUN device.
 
-1. `pct set 200 --dev0 /dev/net/tun` adds the host's TUN device to container 200 as its first passed-through device (`dev0`).
+1. The `pct set` command that passes through the TUN device.
 2. `pct start 200` boots the container, and `pct enter 200` opens a shell inside it. Notice the prompt changes from the host to `<user>@remote-access`.
-3. `ls -l /dev/net/tun` inside the container. The line starts with `c` (a character device) and shows `10, 200`, the TUN device's major and minor numbers.
+3. The TUN device, now visible inside the container.
 
 **Why it matters:** This is the one extra step an unprivileged container needs. Without this device file, Tailscale can't create its `tailscale0` network interface. (Node name blurred.)
 
@@ -259,7 +256,7 @@ curl -fsSL https://tailscale.com/install.sh | sh
 ![Installing curl inside the container](/assets/img/posts/tailscale-lxc-proxmox/14-install-curl.png)
 **What you're looking at:** The shell inside the container.
 
-1. `apt install curl -y`. `curl` is a command-line tool for downloading files, and the fresh Debian template doesn't include it.
+1. The command that installs `curl`.
 
 **Why it matters:** The next command downloads Tailscale's install script with `curl`, so this has to come first. The `-y` answers "yes" to apt's confirmation automatically.
 
@@ -285,7 +282,7 @@ The command prints a login link. Open it in a browser and sign in.
 ![tailscale up --ssh printing a login URL](/assets/img/posts/tailscale-lxc-proxmox/16-tailscale-up-login-url.png)
 **What you're looking at:** The output of `tailscale up --ssh`.
 
-1. `tailscale up` starts the connection, and `--ssh` turns on Tailscale SSH for this machine.
+1. The `tailscale up --ssh` command.
 2. The login link. Opening it in a browser ties this container to my Tailscale account.
 
 **Why it matters:** Tailscale doesn't use a password typed into the terminal. It uses your existing account login in the browser to approve the new device. (Link blurred, since anyone with it could try to add a device.)
@@ -293,7 +290,7 @@ The command prints a login link. Open it in a browser and sign in.
 ![Tailscale Login successful page](/assets/img/posts/tailscale-lxc-proxmox/17-tailscale-login-successful.png)
 **What you're looking at:** The browser page after signing in.
 
-1. "Your device ... has been logged in to" my tailnet. The container is now a member of my private Tailscale network and has its own `100.x.x.x` address.
+1. "Your device ... is logged in to the ... tailnet." The container is now a member of my private Tailscale network and has its own `100.x.x.x` address.
 
 **Why it matters:** From this point the container can talk to my other Tailscale devices, like my Mac, wherever they are, without any port forwarding on my router. (Tailnet name removed.)
 
@@ -311,7 +308,7 @@ In the [Tailscale admin console](https://login.tailscale.com/admin/machines), th
 3. **Connected**: the device is online on my tailnet right now.
 4. The **⋯** menu, where **Disable key expiry** lives.
 
-**Why it matters:** This one row confirms three things at once: the device joined, it's reachable, and it accepts Tailscale SSH. (Account and IP redacted.)
+**Why it matters:** This one row confirms three things at once: the device joined, it's online, and it accepts Tailscale SSH. (Account and IP redacted.)
 
 > **Why disable key expiry?** This container is a headless server. If its key expired, it would drop off my tailnet and I'd lose remote access until I signed it in again from somewhere. For laptops and phones, leave expiry on.
 {: .prompt-info }
@@ -362,7 +359,11 @@ It showed the container reconnected to the tailnet automatically. That's the pro
 1. The container itself, listed by name with its `100.x.x.x` tailnet address.
 2. Another device on my tailnet, shown as offline or idle.
 
-**Why it matters:** The container shows up and is connected without me running `tailscale up` again. That's the proof that the Tailscale service starts automatically on boot. (IPs and other device names redacted.)
+**Why it matters:** After a reboot, I don't have to run anything by hand to get the container back on my tailnet. (IPs and other device names redacted.)
+
+![Why your own device shows a dash in tailscale status](/assets/img/posts/tailscale-lxc-proxmox/tailscale-status-dash.png)
+
+*It's a bit like checking which friends are online: being connected doesn't mean anyone is sending messages right now.*
 
 ### 8. Test from my Mac
 
@@ -400,14 +401,14 @@ Three things happened:
 3. **Success:** `Authentication checked with Tailscale SSH.` and the prompt `<user>@remote-access:~#`.
 
 ![SSH login succeeding on remote-access over Tailscale](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
-**What you're looking at:** My successful SSH login from the Mac.
+**What you're looking at:** My SSH login from the Mac. Boxes 1–3 are from my first attempt, the one with the backticks (see [Troubleshooting](#the-ssh-session-looked-stuck)), and box 4 is from the successful retry.
 
 1. The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).
 2. Tailscale's extra browser check, which I approved.
-3. `Authentication checked with Tailscale SSH.`: Tailscale confirmed who I am, with no SSH key or password.
+3. `Authentication checked with Tailscale SSH.` means Tailscale confirmed who I am, with no SSH key or password.
 4. The prompt `<user>@remote-access:~#`: I'm now inside the container.
 
-**Why it matters:** This is the goal of the whole setup: a shell on my home lab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)
+**Why it matters:** This is the goal of the whole setup: a shell on my homelab from anywhere, authenticated by my Tailscale identity. (Username and IP redacted.)
 
 > **Tip:** If the prompt doesn't appear right after "Authentication checked", press Enter once.
 {: .prompt-tip }
@@ -431,7 +432,7 @@ It returned `0 upgraded`, because the earlier `apt upgrade` had already brought 
 **What you're looking at:** Updating the container over that remote SSH session.
 
 1. The first try, `pt update`: the `a` got cut off, so the shell said `command not found`.
-2. The corrected `apt update && apt full-upgrade -y`. `apt update` refreshes the list of available packages, and `full-upgrade` installs them.
+2. The corrected `apt update && apt full-upgrade -y`.
 3. `0 upgraded, 0 newly installed`: everything was already up to date from the earlier upgrade.
 
 **Why it matters:** Even with nothing to install, this proves I can administer the container remotely over Tailscale. (IP redacted.)
@@ -462,11 +463,11 @@ With `--ssh`, `tailscaled` itself handles SSH connections coming in over the tai
 
 Tailscale can also run without a TUN device, in **userspace networking mode**. It works, but apps have to go through a proxy to use it. Since I control my own Proxmox host, passing through the TUN device and using kernel mode is the simpler and more complete option.
 
-|  | Kernel mode (TUN) | Userspace mode |
+| | Kernel mode (TUN) | Userspace mode |
 | --- | --- | --- |
 | **Host access** | Needs `/dev/net/tun` | Needs none |
-| **How apps connect** | Any app works, through a normal interface | Apps connect out through a SOCKS5 or HTTP proxy |
-| **Good fit** | Your own Proxmox server | Platforms where you can't add devices |
+| **Apps** | Any app, through a normal interface | Through a SOCKS5 or HTTP proxy |
+| **Good fit** | Your own Proxmox server | No access to host devices |
 
 ## Troubleshooting
 
@@ -485,7 +486,7 @@ When I got to the Disks tab, the only storage offered was **WD**.
 
 **Why it matters:** Proxmox only lists storage that is allowed to hold container disks. `local` wasn't, and `local-lvm` had been deleted earlier, so the only option left was WD, which turned out to be the TrueNAS disk.
 
-**Cause:** I had deleted `local-lvm` earlier (a tip from a YouTube video), and `local` (the directory `/var/lib/vz`) wasn't allowed to hold the **Container** content type. Proxmox only lists storage that is allowed to hold container disks.
+**Cause:** I had deleted `local-lvm` earlier (a tip from a YouTube video), and `local` (the directory `/var/lib/vz`) wasn't allowed to hold the **Container** content type.
 
 **Fix:** **Datacenter** > **Storage** > **local** > **Edit** > **Content**, and add **Container**.
 
@@ -495,7 +496,7 @@ When I got to the Disks tab, the only storage offered was **WD**.
 1. The **Content** dropdown, which controls what kinds of things a storage is allowed to hold.
 2. **Container** in that list. Adding it lets `local` store container disks.
 
-**Why it matters:** A storage can exist and still be hidden from the Disks tab if its content types don't include Container. This one checkbox was the fix.
+**Why it matters:** A storage can exist and still be hidden from the Disks tab if its content types don't include Container. Adding Container was the fix.
 
 After that, `local` showed up on the Disks tab.
 
@@ -592,7 +593,7 @@ I had copied the backticks and the comma along with the command. In zsh (the def
 
 1. The prompt shows `ssh <user>@remote-access` with backticks around it, left over from copying formatted text.
 
-**Why it matters:** In zsh, backticks mean **command substitution**: run what's inside and replace it with its output. SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)
+**Why it matters:** SSH did connect, but its output was captured instead of shown, which made the session look frozen. (Username and IPs redacted.)
 
 ![Authentication checked but the session appears stuck](/assets/img/posts/tailscale-lxc-proxmox/24-ssh-auth-checked-stuck.png)
 **What you're looking at:** The same attempt, after authentication.
