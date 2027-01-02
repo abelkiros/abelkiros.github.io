@@ -39,17 +39,33 @@ Before touching anything, these are the ideas that made the rest make sense to m
 
 An **LXC container** is an isolated Linux system that shares the Proxmox host's kernel. It runs a full init system (systemd), so it feels like a small VM, but it's much lighter: my container got 512 MB of RAM and was up in seconds. A **virtual machine** virtualizes the hardware and boots its own kernel, which gives stronger isolation but costs more memory and disk. For one small networking service, a container is the right size.
 
+![LXC container sharing the Proxmox host kernel compared with a virtual machine running its own kernel](/assets/img/posts/tailscale-lxc-proxmox/concept-lxc-vs-vm.png)
+
+*It's a bit like choosing between an apartment in a shared building and a separate house with its own foundation.*
+
 ### Unprivileged container
 
 In an **unprivileged** container, the container's default admin account is mapped to an ordinary, unprivileged user on the Proxmox host. If something ever broke out of the container, it wouldn't land with administrator privileges on my hypervisor. The trade-off is that host devices are off limits by default, which is exactly why Tailscale needs one extra step (the TUN device, below).
+
+![UID mapping in privileged and unprivileged LXC containers](/assets/img/posts/tailscale-lxc-proxmox/concept-privileged-vs-unprivileged.png)
+
+*Think of a hotel guest who can use everything in their own room, but whose key card won't open the staff offices.*
 
 ### TUN device
 
 A **TUN device** is a virtual network interface whose "other end" is a program instead of a physical network card. Programs ask the kernel for one through the file `/dev/net/tun`. Tailscale uses it to create its own interface, `tailscale0`. An unprivileged container doesn't get `/dev/net/tun` unless you pass it through from the host.
 
+![Outbound packet path through the TUN device and tailscaled to a WireGuard peer](/assets/img/posts/tailscale-lxc-proxmox/concept-tun-device.png)
+
+*It's like dropping a letter in the mailbox by your door and letting the post office figure out how to deliver it.*
+
 ### Tailnet
 
 A **tailnet** is your private Tailscale network. Every device you sign in gets an address in the `100.64.0.0/10` range (the `100.x.x.x` addresses in my screenshots), and traffic between devices is encrypted.
+
+![Tailscale coordination server and encrypted WireGuard tunnels between tailnet devices](/assets/img/posts/tailscale-lxc-proxmox/concept-tailnet.png)
+
+*Think of an invitation-only group chat where friends can talk privately even when they're in different cities.*
 
 ### WireGuard
 
@@ -61,6 +77,10 @@ A **tailnet** is your private Tailscale network. Every device you sign in gets a
 ### MagicDNS
 
 **MagicDNS** lets you reach a device by its name instead of its `100.x.x.x` address. It's why I could type `ping remote-access` and `ssh <user>@remote-access` instead of memorizing an IP.
+
+![MagicDNS resolving the name remote-access with the local resolver](/assets/img/posts/tailscale-lxc-proxmox/concept-magicdns.png)
+
+*It's like tapping a friend's name in your phone contacts, which already has their number saved.*
 
 ### Tailscale SSH
 
@@ -215,7 +235,7 @@ crw-rw-rw- 1 <user> <group> 10, 200 ... /dev/net/tun
 
 The `c` at the start means it's a character device, and `10, 200` is the TUN device's major and minor number. If you see that, the container can create its Tailscale interface.
 
-![Host shell running pct set, pct start, pct enter, and ls -l /dev/net/tun](/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png)
+![Host shell running pct set, pct start, pct enter, and checking the TUN device file](/assets/img/posts/tailscale-lxc-proxmox/13-pct-set-tun-device.png)
 **What you're looking at:** The Proxmox host shell, where I gave the container access to the TUN device.
 
 1. `pct set 200 --dev0 /dev/net/tun` adds the host's TUN device to container 200 as its first passed-through device (`dev0`).
@@ -355,17 +375,17 @@ ping -c 4 remote-access
 - `-c 4` sends exactly four pings.
 - `remote-access` is the container's name, resolved by MagicDNS to its `100.x.x.x` address.
 
-Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the next ones were about 6 ms once a direct connection was established.
+Result: 4 of 4 replies, 0% packet loss. The first reply took about 86 ms while Tailscale set up the path between the two devices, and the rest came back in about 6, 6 and 16 ms.
 
 ![Ping from the Mac to remote-access](/assets/img/posts/tailscale-lxc-proxmox/22-ping-from-mac.png)
 **What you're looking at:** Four pings from my Mac to the container, by name.
 
 1. `ping -c 4 remote-access`. The name `remote-access` was turned into a `100.x.x.x` address by **MagicDNS**, so I didn't need to know the IP.
 2. The first reply took about 86 ms, while Tailscale was still working out a path between the two devices.
-3. The next replies were about 6 ms, once a direct connection was set up.
+3. The next three replies took about 6, 6 and 16 ms.
 4. `4 packets transmitted, 4 packets received, 0.0% packet loss`.
 
-**Why it matters:** Ping proves the two devices can reach each other over the tailnet. The drop from 86 ms to 6 ms shows Tailscale finding a faster, direct path after the first packet. (Username, computer name, and IPs redacted.)
+**Why it matters:** Ping proves the two devices can reach each other over the tailnet. The slow first reply is typical while Tailscale sets up the connection; the later replies were much faster. (Username, computer name, and IPs redacted.)
 
 ### 9. SSH in over Tailscale
 
@@ -379,7 +399,7 @@ Three things happened:
 2. **Tailscale SSH check.** Tailscale asked for an extra browser approval (`https://login.tailscale.com/a/...`).
 3. **Success:** `Authentication checked with Tailscale SSH.` and the prompt `<user>@remote-access:~#`.
 
-![SSH success at <user>@remote-access](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
+![SSH login succeeding on remote-access over Tailscale](/assets/img/posts/tailscale-lxc-proxmox/25-ssh-success.png)
 **What you're looking at:** My successful SSH login from the Mac.
 
 1. The SSH host key fingerprint matched the ED25519 key generated when the container was created (step 2).
