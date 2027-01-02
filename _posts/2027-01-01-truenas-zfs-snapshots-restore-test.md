@@ -93,6 +93,10 @@ After saving, the task showed up in the list with the state **PENDING**. That's 
 ![Periodic Snapshot Tasks list showing the Lion task as recursive, daily, 2 weeks retention, with state PENDING boxed in red](/assets/img/posts/truenas-zfs-snapshots/03-task-list-pending.png)
 _The new task, waiting for its first run at midnight._
 
+![ZFS retention timeline: daily snapshots of Lion from January 2 to January 17, 2027, showing the 14-day window moving forward as expired snapshots are destroyed](/assets/img/posts/truenas-zfs-snapshots/concept-retention-window.png)
+
+It's like a security camera that clears out its oldest recordings on its own, so I never have to set aside time to clean up after it.
+
 ### 3. Take a manual snapshot now
 
 Periodic tasks have no "run now" button. I didn't want to wait until midnight to have a restore point, so I took a manual snapshot from **Data Protection > Snapshots > Add**:
@@ -143,6 +147,10 @@ There was nothing in it except an empty `backups` folder. Two reasons, and both 
 - **Cloning a parent snapshot doesn't include the contents of its child datasets**, even when the snapshot was recursive. The empty `backups` folder is just the spot where the child dataset mounts. To get files from the share back, I'd use the `Lion/backups` snapshot.
 
 *Heads up: a clone of an early snapshot can look empty if the dataset had few files when the snapshot was taken. That's expected, not a failure.*
+
+![ZFS hierarchy of the Lion pool with Lion/backups and Lion/.system, their recursive snapshots, and a clone of the parent snapshot](/assets/img/posts/truenas-zfs-snapshots/concept-dataset-tree.png)
+
+Keeping different kinds of files in separate sections means I can restore or change one section without disturbing the others.
 
 ### 6. Run a real restore test
 
